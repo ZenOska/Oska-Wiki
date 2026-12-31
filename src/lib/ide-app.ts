@@ -2196,9 +2196,9 @@ export function bootIdeApp(bundle: IdeBundle) {
       b.addEventListener('click', async () => {
         const uid = b.dataset.adminToggle!;
         const disabled = b.dataset.adminNext === '1';
-        await fetch(`/api/admin/users/${encodeURIComponent(uid)}/status`, {
+        await fetch('/api/admin/users/status', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
-          body: JSON.stringify({ disabled }),
+          body: JSON.stringify({ userId: uid, disabled }),
         });
         loadAdminConsole();
       });
@@ -2206,8 +2206,9 @@ export function bootIdeApp(bundle: IdeBundle) {
     slot.querySelectorAll<HTMLButtonElement>('[data-admin-reset]').forEach((b) => {
       b.addEventListener('click', async () => {
         const uid = b.dataset.adminReset!;
-        const r = await fetch(`/api/admin/users/${encodeURIComponent(uid)}/reset`, {
-          method: 'POST', headers: { 'X-OSKA-CSRF': '1' },
+        const r = await fetch('/api/admin/users/reset', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+          body: JSON.stringify({ userId: uid }),
         });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.temporaryPassword) {

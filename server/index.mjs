@@ -814,11 +814,12 @@ async function handleApi(req, res, urlObj) {
       return sendJson(res, 200, { users });
     }
     const statusMatch = /^\/api\/admin\/users\/([^/]+)\/status$/.exec(p);
-    if (statusMatch && method === 'POST') {
-      const targetId = statusMatch[1].toLowerCase();
-      if (targetId === session.user.id) return sendJson(res, 400, { error: 'Cannot disable your own active superadmin account.' });
+    if ((statusMatch || p === '/api/admin/users/status') && method === 'POST') {
       let body;
       try { body = await readJsonBody(req); } catch { return sendJson(res, 400, { error: 'Invalid JSON body.' }); }
+      const targetId = (statusMatch ? statusMatch[1] : String(body.userId || '')).trim().toLowerCase();
+      if (!targetId) return sendJson(res, 400, { error: 'userId is required.' });
+      if (targetId === session.user.id) return sendJson(res, 400, { error: 'Cannot disable your own active superadmin account.' });
       const users = auth.loadUsers();
       const idx = users.findIndex((u) => u.id === targetId);
       if (idx < 0) return sendJson(res, 404, { error: 'User not found.' });
@@ -832,8 +833,13 @@ async function handleApi(req, res, urlObj) {
       return sendJson(res, 200, { ok: true, user: auth.sanitizeUser(users[idx]) });
     }
     const resetMatch = /^\/api\/admin\/users\/([^/]+)\/reset$/.exec(p);
-    if (resetMatch && method === 'POST') {
-      const targetId = resetMatch[1].toLowerCase();
+    if ((resetMatch || p === '/api/admin/users/reset') && method === 'POST') {
+      let body = {};
+      if (!resetMatch) {
+        try { body = await readJsonBody(req); } catch { return sendJson(res, 400, { error: 'Invalid JSON body.' }); }
+      }
+      const targetId = (resetMatch ? resetMatch[1] : String(body.userId || '')).trim().toLowerCase();
+      if (!targetId) return sendJson(res, 400, { error: 'userId is required.' });
       const users = auth.loadUsers();
       const idx = users.findIndex((u) => u.id === targetId);
       if (idx < 0) return sendJson(res, 404, { error: 'User not found.' });
