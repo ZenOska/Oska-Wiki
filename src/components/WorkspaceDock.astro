@@ -1,0 +1,102 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { isVisibleInBuild } from '../lib/visibility';
+import { WORKSPACE_PROFILES } from '../lib/workspace-types';
+import '@xterm/xterm/css/xterm.css';
+
+const projects = (await getCollection('projects'))
+  .map((e) => e.data)
+  .filter((p) => isVisibleInBuild(p.visibility))
+  .map((p) => ({
+    id: p.id,
+    name: p.name,
+    category: p.category,
+    stage: p.stage,
+    visibility: p.visibility,
+    repoFullName: p.repoFullName,
+    lastVerified: p.lastVerified,
+    pushed: p.pushedAt ? p.pushedAt.slice(0, 10) : '—',
+    summary: p.summary,
+  }));
+
+const projectsJson = JSON.stringify(projects);
+---
+
+<DefaultFooter />
+
+<div id="ws-root" class="ws-root">
+  <!-- Floating launcher button on every page -->
+  <button
+    type="button"
+    id="ws-open-btn"
+    class="ws-launch-btn"
+    aria-expanded="false"
+    aria-controls="ws-panel"
+  >
+    ⊞ Workspace <span id="ws-tab-count" class="ws-launch-count"></span>
+  </button>
+
+  <!-- Docked multi-tab Workspace -->
+  <section
+    id="ws-panel"
+    class="ws-panel"
+    role="region"
+    aria-label="Embedded Project Workspace"
+    hidden
+  >
+    <div id="ws-resize-top" class="ws-resize-top" role="separator" aria-orientation="horizontal" aria-label="Resize workspace height" title="Drag to resize height"></div>
+
+    <header class="ws-header">
+      <div class="ws-header-left">
+        <strong class="ws-brand">⊞ Workspace</strong>
+        <span class="ws-context-pill" id="ws-context-label" title="Current page project context">Global Hub</span>
+        <div class="ws-new-buttons" role="group" aria-label="Open new tab">
+          <button type="button" class="ws-mini-btn" data-ws-new="notepad" title="New Notepad tab">📝 +Note</button>
+          <button type="button" class="ws-mini-btn" data-ws-new="terminal" title="New xterm.js Terminal tab">&gt;_ +Term</button>
+          <button type="button" class="ws-mini-btn" data-ws-new="research" title="New Research tab">🔬 +Research</button>
+          <button type="button" class="ws-mini-btn" data-ws-new="history" title="Open Command History Log">🕒 +Log</button>
+          <button type="button" class="ws-mini-btn" data-ws-new="demo" title="New Demo Workspace tab">▶ +Demo</button>
+        </div>
+      </div>
+
+      <div class="ws-header-right">
+        <label class="ws-profile-label" title="Local profile scoping for workspace persistence (OIDC required for server auth)">
+          <span class="sr-only">Workspace profile</span>
+          <select id="ws-profile-select" class="ws-select">
+            {WORKSPACE_PROFILES.map((u) => (
+              <option value={u}>{u}</option>
+            ))}
+          </select>
+        </label>
+        <label class="ws-restore-label" title="Restore open tabs after refresh">
+          <input type="checkbox" id="ws-restore-chk" checked />
+          <span>Restore</span>
+        </label>
+        <button type="button" id="ws-split-btn" class="ws-mini-btn" aria-pressed="false" title="Toggle split pane">Split</button>
+        <a href="/workspace/" class="ws-mini-btn" title="Open full Workspace documentation page">Full</a>
+        <button type="button" id="ws-close-btn" class="ws-mini-btn" aria-label="Minimize workspace">✕</button>
+      </div>
+    </header>
+
+    <div id="ws-tabs-bar" class="ws-tabs-bar" role="tablist" aria-label="Open workspace tabs"></div>
+
+    <div id="ws-panes" class="ws-panes">
+      <div id="ws-pane-primary" class="ws-pane"></div>
+      <div id="ws-split-divider" class="ws-split-divider" role="separator" aria-orientation="vertical" aria-label="Resize split pane" hidden></div>
+      <div id="ws-pane-secondary" class="ws-pane" hidden></div>
+    </div>
+  </section>
+</div>
+
+<script is:inline define:vars={{ projectsJson }}>
+  window.__WS_PROJECTS__ = JSON.parse(projectsJson);
+</script>
+
+<script>
+  import { initWorkspace } from '../lib/workspace-client';
+  import type { HubProjectRef } from '../lib/workspace-types';
+
+  const list = (window as unknown as { __WS_PROJECTS__: HubProjectRef[] }).__WS_PROJECTS__ || [];
+  initWorkspace(list);
+</script>

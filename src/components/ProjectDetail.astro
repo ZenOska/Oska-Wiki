@@ -1,0 +1,97 @@
+---
+import { getEntry } from 'astro:content';
+import { formatDate, isStale } from '../lib/visibility';
+
+interface Props {
+  projectId: string;
+}
+
+const { projectId } = Astro.props;
+const entry = await getEntry('projects', projectId);
+
+if (!entry) {
+  throw new Error(`Project record not found for id: ${projectId}`);
+}
+
+const p = entry.data;
+const stale = isStale(p.pushedAt, 60);
+
+const categoryLabels = {
+  oska: '★ OSKA Projects',
+  eozkahq: 'eOzkahq Projects',
+  independent: 'Independent Projects',
+};
+
+const healthIcons = {
+  healthy: '✓ Healthy',
+  'at-risk': '⚠ At Risk',
+  blocked: '✕ Blocked',
+  unknown: '? Unknown',
+};
+---
+
+<div class="hub-badges" role="group" aria-label="Project status indicators">
+  <span class={`hub-badge ${p.category === 'oska' ? 'hub-badge--oska' : ''}`}>
+    {categoryLabels[p.category]}
+  </span>
+  <span class="hub-badge">● Stage: {p.stage}</span>
+  <span class="hub-badge">◈ Status: {p.status}</span>
+  <span class={`hub-badge ${p.health !== 'unknown' ? `hub-badge--${p.health}` : ''}`}>
+    {healthIcons[p.health]}
+  </span>
+  <span class={`hub-badge ${p.visibility === 'private' ? 'hub-badge--private' : ''}`}>
+    {p.visibility === 'public' ? '🌐 Public' : '🔒 Private'}
+  </span>
+  <span class="hub-badge">◎ Confidence: {p.confidence}</span>
+  {stale && <span class="hub-badge hub-badge--stale">⚠ Stale (&gt;60 days since push)</span>}
+</div>
+
+{(!p.found || p.confidence === 'needs-verification' || stale) && (
+  <div class="hub-stale-note" role="note">
+    <strong>Verification notice:</strong>{' '}
+    {!p.found
+      ? `Repository ${p.repoFullName} was not found or inaccessible during the latest import.`
+      : 'Repository metadata was imported from GitHub, but handoff context (owner, stage, blockers, next step) still needs team verification.'}
+    {stale && ` Last push was ${formatDate(p.pushedAt)}.`}
+  </div>
+)}
+
+<dl class="hub-meta-strip">
+  <div>
+    <dt>Source Org</dt>
+    <dd>{p.sourceOrg}</dd>
+  </div>
+  <div>
+    <dt>Repository</dt>
+    <dd>
+      <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
+        {p.repoFullName}
+      </a>
+    </dd>
+  </div>
+  <div>
+    <dt>Owner Role</dt>
+    <dd>{p.ownerRole}</dd>
+  </div>
+  <div>
+    <dt>Last Push</dt>
+    <dd>{formatDate(p.pushedAt)}</dd>
+  </div>
+  <div>
+    <dt>Last Verified</dt>
+    <dd>{p.lastVerified}</dd>
+  </div>
+  <div>
+    <dt>Provenance</dt>
+    <dd>{formatDate(p.provenance.retrievedAt)} ({p.provenance.sourceFile})</dd>
+  </div>
+</dl>
+
+<div class="ws-project-launch" role="group" aria-label={`Open ${p.name} in Workspace`}>
+  <span class="ws-project-launch__label">Open in Workspace:</span>
+  <button type="button" class="ws-mini-btn" data-ws-project-launch="notepad" data-ws-project-id={p.id}>📝 Project Notepad</button>
+  <button type="button" class="ws-mini-btn" data-ws-project-launch="terminal" data-ws-project-id={p.id}>&gt;_ Project Terminal</button>
+  <button type="button" class="ws-mini-btn" data-ws-project-launch="research" data-ws-project-id={p.id}>🔬 Research Tab</button>
+  <button type="button" class="ws-mini-btn" data-ws-project-launch="history" data-ws-project-id={p.id}>🕒 Command Log</button>
+  <button type="button" class="ws-mini-btn" data-ws-project-launch="demo" data-ws-project-id={p.id}>▶ Demo Workspace</button>
+</div>
