@@ -1,0 +1,112 @@
+[
+  {
+    "id": "inkesk",
+    "githubHandle": "Inkesk-Dozing",
+    "role": "superadmin",
+    "displayLabel": "inkesk (Superadmin)",
+    "description": "Full administrative access across all projects, content, users, settings, imports, audit logs, and infrastructure.",
+    "permissions": [
+      "projects:view",
+      "docs:create",
+      "docs:edit",
+      "status:update",
+      "demos:manage",
+      "decisions:manage",
+      "relationships:manage",
+      "imports:run",
+      "imports:approve",
+      "stale:manage",
+      "changes:review",
+      "users:manage",
+      "permissions:manage",
+      "audit:read",
+      "settings:manage",
+      "infrastructure:manage"
+    ],
+    "mustResetPasswordOnFirstLogin": true
+  },
+  {
+    "id": "harsh",
+    "githubHandle": "Inkesk-Dozing",
+    "role": "team",
+    "displayLabel": "harsh (Team Member)",
+    "description": "Equal team-level contributor access across permitted projects, docs, demos, decisions, relationships, and import reviews.",
+    "permissions": [
+      "projects:view",
+      "docs:create",
+      "docs:edit",
+      "status:update",
+      "demos:manage",
+      "decisions:manage",
+      "relationships:manage",
+      "imports:run",
+      "imports:approve",
+      "stale:manage",
+      "changes:review"
+    ],
+    "mustResetPasswordOnFirstLogin": true
+  },
+  {
+    "id": "kushagra",
+    "githubHandle": "Kush05Bhardwaj",
+    "role": "team",
+    "displayLabel": "kushagra (Team Member)",
+    "description": "Equal team-level contributor access across permitted projects, docs, demos, decisions, relationships, and import reviews.",
+    "permissions": [
+      "projects:view",
+      "docs:create",
+      "docs:edit",
+      "status:update",
+      "demos:manage",
+      "decisions:manage",
+      "relationships:manage",
+      "imports:run",
+      "imports:approve",
+      "stale:manage",
+      "changes:review"
+    ],
+    "mustResetPasswordOnFirstLogin": true
+  },
+  {
+    "id": "anveshna",
+    "githubHandle": "anveshna25",
+    "role": "team",
+    "displayLabel": "anveshna (Team Member)",
+    "description": "Equal team-level contributor access across permitted projects, docs, demos, decisions, relationships, and import reviews.",
+    "permissions": [
+      "projects:view",
+      "docs:create",
+      "docs:edit",
+      "status:update",
+      "demos:manage",
+      "decisions:manage",
+      "relationships:manage",
+      "imports:run",
+      "imports:approve",
+      "stale:manage",
+      "changes:review"
+    ],
+    "mustResetPasswordOnFirstLogin": true
+  },
+  {
+    "id": "vanshika",
+    "githubHandle": "VANSHIKADIXIT16",
+    "role": "team",
+    "displayLabel": "vanshika (Team Member)",
+    "description": "Equal team-level contributor access across permitted projects, docs, demos, decisions, relationships, and import reviews.",
+    "permissions": [
+      "projects:view",
+      "docs:create",
+      "docs:edit",
+      "status:update",
+      "demos:manage",
+      "decisions:manage",
+      "relationships:manage",
+      "imports:run",
+      "imports:approve",
+      "stale:manage",
+      "changes:review"
+    ],
+    "mustResetPasswordOnFirstLogin": true
+  }
+]
