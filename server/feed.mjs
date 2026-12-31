@@ -429,6 +429,7 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
         map.set('decidenso/.github', info);
       }
       if (p.id === 'zenoska-web-foundation') {
+        map.set('zenoska/oska-wiki', info);
         map.set('zenoska/info-website', info);
       }
     }

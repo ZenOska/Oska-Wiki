@@ -3586,13 +3586,13 @@ export function bootIdeApp(bundle: IdeBundle) {
       return;
     }
     if (!ghToken) return;
-    elEditStatus.textContent = 'Creating branch and PR on ZenOska/info-website…';
+    elEditStatus.textContent = 'Creating branch and PR on ZenOska/Oska-Wiki…';
     const headers = {
       Authorization: `Bearer ${ghToken}`,
       Accept: 'application/vnd.github+json',
       'Content-Type': 'application/json',
     };
-    const repo = 'ZenOska/info-website';
+    const repo = 'ZenOska/Oska-Wiki';
     try {
       const refRes = await fetch(`https://api.github.com/repos/${repo}/git/ref/heads/main`, { headers });
       if (!refRes.ok) throw new Error(`Failed to read main branch (${refRes.status})`);
@@ -4552,7 +4552,7 @@ export function bootIdeApp(bundle: IdeBundle) {
     const fd = new FormData(elIssueForm);
     const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' };
     if (ghToken) headers['X-GitHub-Token'] = ghToken;
-    elIssueStatus.textContent = 'Submitting issue to ZenOska/info-website…';
+    elIssueStatus.textContent = 'Submitting issue to ZenOska/Oska-Wiki…';
     const r = await fetch('/api/github/issue', {
       method: 'POST', headers,
       body: JSON.stringify({
