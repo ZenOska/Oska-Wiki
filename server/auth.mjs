@@ -41,6 +41,23 @@ export function sha256(s) {
   return crypto.createHash('sha256').update(String(s)).digest('hex');
 }
 
+export function parseCookies(header) {
+  const out = {};
+  for (const part of String(header || '').split(';')) {
+    const idx = part.indexOf('=');
+    if (idx < 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (!k) continue;
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
 export function createAuthStore({ dataDir, principalsPath, trustedHeader }) {
   const usersPath = path.join(dataDir, 'users.json');
   const sessionsPath = path.join(dataDir, 'sessions.json');
