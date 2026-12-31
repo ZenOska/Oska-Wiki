@@ -798,7 +798,7 @@ export const DEFAULT_CONNECTORS: IdeConnector[] = [
     kind: 'github-org',
     url: 'https://github.com/ZenOska',
     status: 'read-only',
-    description: 'Primary OSKA org hosting info-website, Nous-Oska, Karion-Oska, Monad-Oska, and sibling initiatives.',
+    description: 'Primary OSKA org hosting Oska-Wiki, Nous-Oska, Karion-Oska, Monad-Oska, and sibling initiatives.',
   },
   {
     id: 'conn-eozkahq',
@@ -820,7 +820,7 @@ export const DEFAULT_CONNECTORS: IdeConnector[] = [
     id: 'conn-wiki-repo',
     name: 'OSKA Wiki Repository',
     kind: 'github-repo',
-    url: 'https://github.com/ZenOska/info-website',
+    url: 'https://github.com/ZenOska/Oska-Wiki',
     status: 'connected',
     description: 'Source of truth for OSKA Wiki. Supports live browser Edit → Branch → PR commits when GitHub Auth is active.',
   },

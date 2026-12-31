@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **OSKA Wiki** (`ZenOska/info-website`) are documented here.
+All notable changes to **OSKA Wiki** (`ZenOska/Oska-Wiki`) are documented here.
 
 ## [1.6.0] - 2026-12-31
 

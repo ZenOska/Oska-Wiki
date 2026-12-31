@@ -1,2 +1,2 @@
-# info-website
-information and Wiki for All  Our projects
+# Oska-Wiki
+Information and Wiki for all our projects (`ZenOska/Oska-Wiki`).

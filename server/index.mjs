@@ -45,7 +45,7 @@ const PRINCIPALS_PATH = path.resolve(ROOT, 'src/data/rbac/principals.json');
 const AUTH_REQUIRED = String(process.env.AUTH_REQUIRED || 'false').toLowerCase() === 'true';
 const COOKIE_SECURE = String(process.env.COOKIE_SECURE || 'false').toLowerCase() === 'true';
 const TRUSTED_AUTH_HEADER = process.env.TRUSTED_AUTH_HEADER || '';
-const GITHUB_REPO = process.env.GITHUB_REPO || 'ZenOska/info-website';
+const GITHUB_REPO = process.env.GITHUB_REPO || 'ZenOska/Oska-Wiki';
 const SERVER_GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 
 fs.mkdirSync(PAPERS_DIR, { recursive: true });

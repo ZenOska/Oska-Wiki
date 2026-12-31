@@ -1,6 +1,6 @@
 # About OSKA Wiki
 
-**OSKA Wiki** (`ZenOska/info-website`) serves as a single, calm, searchable, self-hosted knowledge hub for **OSKA Projects**, **eOzkahq Projects**, and **Independent Projects**.
+**OSKA Wiki** (`ZenOska/Oska-Wiki`) serves as a single, calm, searchable, self-hosted knowledge hub for **OSKA Projects**, **eOzkahq Projects**, and **Independent Projects**.
 
 ## Purpose
 
