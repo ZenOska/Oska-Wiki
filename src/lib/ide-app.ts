@@ -4919,6 +4919,10 @@ export function bootIdeApp(bundle: IdeBundle) {
       }
       serverAvailable = true;
       authUser = data.authenticated ? data.user : null;
+      if (data.authRequired && !authUser && !window.location.pathname.startsWith('/login')) {
+        window.location.replace(`/login/?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+        return;
+      }
       updateAuthButton();
       if (authUser?.mustResetPasswordOnFirstLogin) openAuthModal(true);
       await hydrateFromServer();
