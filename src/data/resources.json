@@ -1,0 +1,827 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "skills",
+      "name": "Skills",
+      "description": "Agent skills, UI/UX craft, security workflows, and prompts.",
+      "icon": "star",
+      "color": "purple"
+    },
+    {
+      "id": "papers",
+      "name": "Research Papers & Refs",
+      "description": "Academic papers, arXiv preprints, technical reports, and citations.",
+      "icon": "flask",
+      "color": "amber"
+    },
+    {
+      "id": "repos",
+      "name": "Tools & Repos",
+      "description": "Open-source repositories, SDKs, libraries, and utilities.",
+      "icon": "box",
+      "color": "blue"
+    },
+    {
+      "id": "specs",
+      "name": "Specs & Guides",
+      "description": "Official documentation, standards, RFCs, and governance guides.",
+      "icon": "bookmark",
+      "color": "green"
+    },
+    {
+      "id": "datasets",
+      "name": "Datasets & Media",
+      "description": "Benchmarks, evaluation datasets, demos, and visual assets.",
+      "icon": "layers",
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "id": "design-anti-slop",
+      "name": "Design & Anti-Slop Skills",
+      "description": "UI craft, motion engineering, art direction, and anti-AI-slop review skills.",
+      "icon": "star",
+      "color": "purple",
+      "categoryId": "skills"
+    },
+    {
+      "id": "ai-research-skills",
+      "name": "AI & Research Skills",
+      "description": "Coding agent verification, ML research, paper writing, and code review skills.",
+      "icon": "flask",
+      "color": "blue",
+      "categoryId": "skills"
+    },
+    {
+      "id": "foundational-papers",
+      "name": "Foundational AI & Systems Papers",
+      "categoryId": "papers",
+      "description": "Core transformer, alignment, retrieval, and agent architecture papers referenced across OSKA.",
+      "icon": "flask",
+      "color": "amber"
+    },
+    {
+      "id": "security-ops",
+      "name": "Security & Self-Hosting",
+      "description": "Secret scanning, encrypted IaC secrets, security audits, and homelab backup tools.",
+      "icon": "shield",
+      "color": "green",
+      "categoryId": "repos"
+    },
+    {
+      "id": "visual-graph-3d",
+      "name": "Visual, Graph & 3D",
+      "description": "Node-graph editors, canvas SDKs, and Blender MCP pipelines.",
+      "icon": "layers",
+      "color": "amber",
+      "categoryId": "repos"
+    },
+    {
+      "id": "specs-standards",
+      "name": "Specs & References",
+      "description": "Platform specifications, accessibility guidelines, and governance checks.",
+      "icon": "bookmark",
+      "color": "gray",
+      "categoryId": "specs"
+    }
+  ],
+  "items": [
+    {
+      "id": "skill-emilkowalski",
+      "title": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Design engineering & animation craft skills from Vercel/Linear experience — interruptible ease-out transitions, tactile press states, and UI polish.",
+      "usageNote": "npx skills@latest add emilkowalski/skills",
+      "tags": [
+        "animation",
+        "design-engineering",
+        "micro-interactions",
+        "ui-polish"
+      ],
+      "linkedProjectIds": [
+        "profileo",
+        "eozka-web",
+        "zenoska-web-foundation"
+      ],
+      "starred": true,
+      "starsCount": 69625,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-impeccable",
+      "title": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Design vocabulary for coding agents — steer with polish/bolder, audit layout craft, and eliminate generic AI slop before shipping.",
+      "usageNote": "npx impeccable install",
+      "tags": [
+        "anti-slop",
+        "audit",
+        "critique",
+        "design-system"
+      ],
+      "linkedProjectIds": [
+        "profileo",
+        "eozka-web",
+        "phonix",
+        "vibhu-oska"
+      ],
+      "starred": true,
+      "starsCount": 134534,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-hallmark",
+      "title": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Anti-AI-slop design skill with fifty material themes and strict Floor/Reflex/Finish gates against generic machine-made tells.",
+      "usageNote": "Use /hallmark audit or /hallmark redesign on key pages",
+      "tags": [
+        "anti-slop",
+        "themes",
+        "typography",
+        "audit"
+      ],
+      "linkedProjectIds": [
+        "profileo",
+        "zenoska-web-foundation",
+        "eozka-web"
+      ],
+      "starred": true,
+      "starsCount": 73971,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-taste",
+      "title": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Agent skills giving coding agents taste: art direction, reference checks, and real browser inspection instead of generic pages.",
+      "usageNote": "Apply during hero, landing, and showcase UI sprints",
+      "tags": [
+        "art-direction",
+        "anti-slop",
+        "frontend",
+        "taste"
+      ],
+      "linkedProjectIds": [
+        "profileo",
+        "phonix",
+        "eozka-web"
+      ],
+      "starred": true,
+      "starsCount": 135806,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-ui-ux-pro-max",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Searchable UI/UX design intelligence: palettes, font pairings, WCAG 2.2 accessibility rules, and dashboard/app design systems.",
+      "usageNote": "python search.py \"<query>\" --design-system / --domain ux",
+      "tags": [
+        "design-system",
+        "ux",
+        "a11y",
+        "tokens"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "nous-oska",
+        "codeatlas"
+      ],
+      "starred": true,
+      "starsCount": 177191,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-silk-design",
+      "title": "bendrape1-byte/silk-design",
+      "url": "https://github.com/bendrape1-byte/silk-design",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Smooth scroll, fluid clamp() typography, thin scrollbars, overscroll-behavior hygiene, and refined motion primitives.",
+      "usageNote": "Apply foundation tokens + micro-interactions on web apps",
+      "tags": [
+        "motion",
+        "smooth-scroll",
+        "css",
+        "tokens"
+      ],
+      "linkedProjectIds": [
+        "phonix",
+        "eozka-web",
+        "profileo"
+      ],
+      "starred": false,
+      "starsCount": 146,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-modern-web",
+      "title": "GoogleChrome/modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "kind": "skill",
+      "groupId": "design-anti-slop",
+      "description": "Official Chrome guidance keeping coding agents current on modern HTML, CSS, popover, and Web Platform APIs.",
+      "usageNote": "npx -y modern-web-guidance@latest",
+      "tags": [
+        "web-platform",
+        "css",
+        "performance",
+        "standards"
+      ],
+      "linkedProjectIds": [
+        "nous-oska",
+        "zenoska-web-foundation"
+      ],
+      "starred": false,
+      "starsCount": 32144,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-ai-research",
+      "title": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "Comprehensive open-source library of ML/AI research and training skills (vLLM, GRPO, Megatron, HuggingFace, evaluations).",
+      "usageNote": "Use for model training pipelines, eval harnesses, and fine-tuning",
+      "tags": [
+        "ml",
+        "training",
+        "research",
+        "vllm",
+        "evals"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "ai-trial"
+      ],
+      "starred": false,
+      "starsCount": 15566,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-paper-writing",
+      "title": "Master-cai/Research-Paper-Writing-Skills",
+      "url": "https://github.com/Master-cai/Research-Paper-Writing-Skills",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "Structured academic paper writing skill package for ML/systems papers, clear abstracts, figures, and critical revision.",
+      "usageNote": "Use when drafting or refining OSKA Wiki Research Papers",
+      "tags": [
+        "papers",
+        "academic",
+        "writing",
+        "review"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "nous-oska",
+        "decidenso"
+      ],
+      "starred": true,
+      "starsCount": 9325,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-gravitas",
+      "title": "udaysharmadev/Gravitas",
+      "url": "https://github.com/udaysharmadev/Gravitas",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "Antigravity & Gemini discipline skill: inspect files before editing, plan changes, test thoroughly, and back every done claim with real evidence.",
+      "usageNote": "Apply on complex refactors & verification-heavy sprints",
+      "tags": [
+        "antigravity",
+        "verification",
+        "planning",
+        "discipline"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "codeatlas",
+        "autodeploy"
+      ],
+      "starred": true,
+      "starsCount": 1327,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-gstack",
+      "title": "garrytan/gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "Ship agent-written code you can trust: structured review, QA checks, destructive-command guard, and PRs carrying regression evidence.",
+      "usageNote": "Pair with OSS Triage Skill on PR reviews and release QA",
+      "tags": [
+        "code-review",
+        "qa",
+        "pr-evidence",
+        "safety"
+      ],
+      "linkedProjectIds": [
+        "autodeploy",
+        "edge",
+        "dike"
+      ],
+      "starred": false,
+      "starsCount": 146662,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-unslop",
+      "title": "theclaymethod/unslop",
+      "url": "https://github.com/theclaymethod/unslop",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "Agent skill to strip robotic phrasing and de-AI technical documentation, blog posts, and README prose.",
+      "usageNote": "Run on public READMEs, DevDigest articles, and release notes",
+      "tags": [
+        "writing",
+        "de-ai",
+        "docs",
+        "editorial"
+      ],
+      "linkedProjectIds": [
+        "devdigest",
+        "eozka-help"
+      ],
+      "starred": false,
+      "starsCount": 1415,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-ponytail",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "kind": "skill",
+      "groupId": "ai-research-skills",
+      "description": "YAGNI engineering discipline skill — keeps architectures simple, deletes bloat, and avoids premature abstractions.",
+      "usageNote": "Use during architecture reviews and dependency audits",
+      "tags": [
+        "yagni",
+        "simplicity",
+        "architecture",
+        "refactor"
+      ],
+      "linkedProjectIds": [
+        "codeatlas",
+        "decipher",
+        "dike"
+      ],
+      "starred": false,
+      "starsCount": 223095,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-cf-security-audit",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "kind": "skill",
+      "groupId": "security-ops",
+      "description": "Multi-phase security audit coding-agent skill producing independently verified, machine-readable vulnerability findings.",
+      "usageNote": "Run before exposing any service or auth flow publicly",
+      "tags": [
+        "security-audit",
+        "hardening",
+        "verification",
+        "auth"
+      ],
+      "linkedProjectIds": [
+        "edge",
+        "autodeploy",
+        "vibhu-oska",
+        "xyrun"
+      ],
+      "starred": true,
+      "starsCount": 91506,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-spector",
+      "title": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "kind": "skill",
+      "groupId": "security-ops",
+      "description": "Security scanner for AI agent skills detecting prompt injection, data exfiltration, and supply-chain risks before installing skills/MCPs.",
+      "usageNote": "Audit third-party MCP servers and agent skills prior to install",
+      "tags": [
+        "mcp-security",
+        "supply-chain",
+        "prompt-injection",
+        "scanner"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "lens"
+      ],
+      "starred": true,
+      "starsCount": 31347,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "tool-gitleaks",
+      "title": "gitleaks/gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "kind": "repo",
+      "groupId": "security-ops",
+      "description": "Fast secret scanner for Git repos, pre-commit hooks, and CI pipelines preventing credential leaks.",
+      "usageNote": "gitleaks detect --source . --redact",
+      "tags": [
+        "secret-scanning",
+        "pre-commit",
+        "ci-cd",
+        "security"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "edge",
+        "autodeploy"
+      ],
+      "starred": false,
+      "starsCount": 32287,
+      "addedAt": "2026-12-31",
+      "categoryId": "repos",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "tool-sops",
+      "title": "getsops/sops",
+      "url": "https://github.com/getsops/sops",
+      "kind": "repo",
+      "groupId": "security-ops",
+      "description": "Encrypted YAML/JSON/ENV secrets management paired with age keys for GitOps infrastructure.",
+      "usageNote": "sops -e -i secrets.enc.yaml",
+      "tags": [
+        "secrets",
+        "gitops",
+        "encryption",
+        "iac"
+      ],
+      "linkedProjectIds": [
+        "edge",
+        "homelab-skill"
+      ],
+      "starred": false,
+      "starsCount": 24199,
+      "addedAt": "2026-12-31",
+      "categoryId": "repos",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "tool-restic",
+      "title": "restic/restic",
+      "url": "https://github.com/restic/restic",
+      "kind": "repo",
+      "groupId": "security-ops",
+      "description": "Fast, deduplicated, encrypted backup engine for self-hosted servers and NAS volumes.",
+      "usageNote": "restic backup /srv/data --tag daily",
+      "tags": [
+        "backup",
+        "homelab",
+        "encryption",
+        "ops"
+      ],
+      "linkedProjectIds": [
+        "homelab-skill",
+        "edge"
+      ],
+      "starred": false,
+      "starsCount": 38434,
+      "addedAt": "2026-12-31",
+      "categoryId": "repos",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "tool-xyflow",
+      "title": "xyflow/xyflow",
+      "url": "https://github.com/xyflow/xyflow",
+      "kind": "repo",
+      "groupId": "visual-graph-3d",
+      "description": "React Flow / Svelte Flow node-based graph & workflow editor SDK for interactive architecture maps.",
+      "usageNote": "npm i @xyflow/react",
+      "tags": [
+        "node-graph",
+        "flowchart",
+        "visualization",
+        "react"
+      ],
+      "linkedProjectIds": [
+        "codeatlas",
+        "nous-oska"
+      ],
+      "starred": false,
+      "starsCount": 39562,
+      "addedAt": "2026-12-31",
+      "categoryId": "repos",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "skill-blender",
+      "title": "arjun988/blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "kind": "skill",
+      "groupId": "visual-graph-3d",
+      "description": "94 specialist Blender MCP skills covering modeling, shading, lighting, and asset export workflows.",
+      "usageNote": "Pair with Blender MCP for 3D product renders",
+      "tags": [
+        "blender",
+        "3d",
+        "mcp",
+        "rendering"
+      ],
+      "linkedProjectIds": [
+        "phonix"
+      ],
+      "starred": false,
+      "starsCount": 10495,
+      "addedAt": "2026-12-31",
+      "categoryId": "skills",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "tool-tldraw",
+      "title": "tldraw/tldraw",
+      "url": "https://github.com/tldraw/tldraw",
+      "kind": "repo",
+      "groupId": "visual-graph-3d",
+      "description": "Infinite collaborative canvas SDK for interactive diagrams, spatial boards, and visual thinking.",
+      "usageNote": "npm i tldraw",
+      "tags": [
+        "canvas",
+        "diagrams",
+        "whiteboard",
+        "spatial"
+      ],
+      "linkedProjectIds": [
+        "decidenso",
+        "elysian-oska"
+      ],
+      "starred": false,
+      "starsCount": 52008,
+      "addedAt": "2026-12-31",
+      "categoryId": "repos",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "spec-astro-docs",
+      "title": "Astro Content Collections Reference",
+      "url": "https://docs.astro.build/en/guides/content-collections/",
+      "kind": "spec",
+      "groupId": "specs-standards",
+      "description": "Primary technical reference for typed schemas, static generation, and content pipelines.",
+      "usageNote": "",
+      "tags": [
+        "astro",
+        "schemas",
+        "docs"
+      ],
+      "linkedProjectIds": [
+        "zenoska-web-foundation"
+      ],
+      "starred": false,
+      "addedAt": "2026-12-31",
+      "categoryId": "specs",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "spec-wcag",
+      "title": "W3C WCAG 2.2 Guidelines",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "kind": "spec",
+      "groupId": "specs-standards",
+      "description": "Accessibility baseline for keyboard focus appearance, contrast, landmarks, and reduced motion.",
+      "usageNote": "",
+      "tags": [
+        "a11y",
+        "wcag",
+        "standards"
+      ],
+      "linkedProjectIds": [
+        "profileo",
+        "eozka-web"
+      ],
+      "starred": false,
+      "addedAt": "2026-12-31",
+      "categoryId": "specs",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "link-agentscan",
+      "title": "AgentScan Profile Check",
+      "url": "https://agentscan.tools/user/inkesk-dozing",
+      "kind": "link",
+      "groupId": "specs-standards",
+      "description": "Public GitHub 300-event window guardrail reference (verify locally via @unveil/identity).",
+      "usageNote": "Check local @unveil/identity before bursts on public repos",
+      "tags": [
+        "agentscan",
+        "github",
+        "governance"
+      ],
+      "linkedProjectIds": [
+        "lens",
+        "automation-description"
+      ],
+      "starred": false,
+      "addedAt": "2026-12-31",
+      "categoryId": "specs",
+      "linkedPageIds": [],
+      "relatedResourceIds": []
+    },
+    {
+      "id": "paper-attention-2017",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "kind": "paper",
+      "categoryId": "papers",
+      "groupId": "foundational-papers",
+      "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin",
+      "year": "2017",
+      "venue": "NeurIPS 2017 · arXiv:1706.03762",
+      "description": "Introduces the Transformer architecture built purely on multi-head self-attention — foundational reference for Vibhu-Oska Worker A/B-D small-model pretraining.",
+      "usageNote": "Vaswani et al. (2017). Attention Is All You Need. NeurIPS. https://arxiv.org/abs/1706.03762",
+      "tags": [
+        "transformers",
+        "architecture",
+        "llm",
+        "attention"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "nous-oska"
+      ],
+      "linkedPageIds": [
+        "vibhu-oska-worker-notes"
+      ],
+      "relatedResourceIds": [
+        "paper-dpo-2023",
+        "paper-rag-2020"
+      ],
+      "starred": true,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "paper-dpo-2023",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "kind": "paper",
+      "categoryId": "papers",
+      "groupId": "foundational-papers",
+      "authors": "Rafailov, Sharma, Mitchell, Ermon, Manning, Finn",
+      "year": "2023",
+      "venue": "NeurIPS 2023 · arXiv:2305.18290",
+      "description": "Closed-form preference optimization replacing RLHF PPO loops — directly informs Vibhu-Oska DPO alignment and Decidenso preference weighting.",
+      "usageNote": "Rafailov et al. (2023). Direct Preference Optimization. NeurIPS. https://arxiv.org/abs/2305.18290",
+      "tags": [
+        "dpo",
+        "alignment",
+        "post-training",
+        "preference"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "decidenso"
+      ],
+      "linkedPageIds": [
+        "vibhu-oska-worker-notes",
+        "decidenso-architecture-notes"
+      ],
+      "relatedResourceIds": [
+        "paper-attention-2017",
+        "paper-constitutional-ai"
+      ],
+      "starred": true,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "paper-rag-2020",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "kind": "paper",
+      "categoryId": "papers",
+      "groupId": "foundational-papers",
+      "authors": "Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, Küttler, et al.",
+      "year": "2020",
+      "venue": "NeurIPS 2020 · arXiv:2005.11401",
+      "description": "Combines parametric memory with dense non-parametric retrieval — architecture baseline for Vibhu-Oska PrivateVault RAG and CodeAtlas indexing.",
+      "usageNote": "Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS.",
+      "tags": [
+        "rag",
+        "retrieval",
+        "memory",
+        "grounding"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "codeatlas"
+      ],
+      "linkedPageIds": [
+        "vibhu-oska-worker-notes"
+      ],
+      "relatedResourceIds": [
+        "paper-attention-2017"
+      ],
+      "starred": true,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "paper-constitutional-ai",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "kind": "paper",
+      "categoryId": "papers",
+      "groupId": "foundational-papers",
+      "authors": "Bai, Kadavath, Kundu, Askell, Kernion, Jones, Chen, et al.",
+      "year": "2022",
+      "venue": "arXiv:2212.08073",
+      "description": "Principle-driven critique and revision for transparent safety refusals and rule-guided decision trade-offs.",
+      "usageNote": "Bai et al. (2022). Constitutional AI: Harmlessness from AI Feedback. arXiv:2212.08073.",
+      "tags": [
+        "safety",
+        "alignment",
+        "decision-theory",
+        "policy"
+      ],
+      "linkedProjectIds": [
+        "vibhu-oska",
+        "decidenso",
+        "ethos-oska"
+      ],
+      "linkedPageIds": [
+        "decidenso-architecture-notes"
+      ],
+      "relatedResourceIds": [
+        "paper-dpo-2023"
+      ],
+      "starred": false,
+      "addedAt": "2026-12-31"
+    }
+  ]
+}
