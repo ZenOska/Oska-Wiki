@@ -1,5 +1,7 @@
 # OSKA Wiki (`ZenOska/Oska-Wiki`)
 
+> **Live Deployment:** [https://oska-wiki.vercel.app/feed/](https://oska-wiki.vercel.app/feed/)
+>
 > A calm, self-hosted, Git-first engineering knowledge hub, **62-project portfolio**, **live GitHub PR/issue tracker**, **research paper archive**, **Tasks hub**, **Resources Library**, **Pages / Notes** workspace, and **Knowledge Graph** — built on **Astro 5 + TypeScript + zero-dependency Node 22**.
 
 ---
