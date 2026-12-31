@@ -1,0 +1,27 @@
+services:
+  oska-wiki:
+    build:
+      context: .
+      args:
+        BUILD_VISIBILITY: ${BUILD_VISIBILITY:-team}
+    ports:
+      - "4321:4321"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      GITHUB_REPO: ${GITHUB_REPO:-ZenOska/info-website}
+    volumes:
+      - oska_wiki_data:/app/data
+      - ./papers:/app/papers
+      - ./src/data/projects:/app/src/data/projects
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  oska_wiki_data:
