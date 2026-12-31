@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "core",
+      "label": "Core",
+      "brand": "",
+      "description": "Core flagship projects ending with Oska / OSKA.",
+      "icon": "star",
+      "pinned": true,
+      "collapsedByDefault": false,
+      "projectIds": [
+        "nous-oska",
+        "karion-oska",
+        "monad-oska",
+        "elysian-oska",
+        "lucent-oska",
+        "eunoia-oska",
+        "ethos-oska",
+        "kratos-oska",
+        "vibhu-oska",
+        "voi-oska"
+      ]
+    },
+    {
+      "id": "anex",
+      "label": "Anex",
+      "brand": "",
+      "description": "Sub-projects, pilots, companion editions, Edge control plane, and Decidenso.",
+      "icon": "layers",
+      "pinned": true,
+      "collapsedByDefault": false,
+      "projectIds": [
+        "edge",
+        "decidenso",
+        "alisa",
+        "network-parallel",
+        "vibhu-pilot",
+        "karionoska-ce",
+        "letheos",
+        "zenoska-web-foundation"
+      ]
+    },
+    {
+      "id": "eozkahq",
+      "label": "eOzkahq Projects",
+      "brand": "",
+      "description": "Includes CodeAtlas, eOzkahq/DevBuildz, Avenza Aesthetics, and Xyrun. The separate devbuildz catalog is excluded.",
+      "icon": "folder",
+      "pinned": false,
+      "collapsedByDefault": false,
+      "projectIds": [
+        "homelab-skill",
+        "autodeploy",
+        "lens",
+        "decipher",
+        "kelvin",
+        "devbuildz",
+        "codeatlas",
+        "phonix",
+        "eozka-web",
+        "eozka-connect",
+        "eozka-help",
+        "devdigest",
+        "stress-calculator",
+        "vaastuinfrabuild",
+        "automation-description",
+        "avenzaaesthetics",
+        "xyrun"
+      ]
+    },
+    {
+      "id": "omu-sora",
+      "label": "Omu-Sora",
+      "brand": "",
+      "description": "Decoupled media aggregation platform & 4-stage ecosystem: Ania (anime), Yomik + yomik-parser (manga), Move-watt (cinema), and omu (unified shell).",
+      "icon": "play",
+      "pinned": false,
+      "collapsedByDefault": false,
+      "projectIds": [
+        "omu",
+        "ania",
+        "yomik",
+        "yomik-parser",
+        "move-watt"
+      ]
+    },
+    {
+      "id": "independent",
+      "label": "Independent",
+      "brand": "",
+      "description": "Standalone and supporting repositories outside Core, Anex, eOzkahq, and Omu-Sora.",
+      "icon": "folder",
+      "pinned": false,
+      "collapsedByDefault": true,
+      "projectIds": [
+        "profileo",
+        "ai-trial",
+        "dike",
+        "entab-d",
+        "doss",
+        "beam",
+        "mindspace",
+        "echomind",
+        "navraah",
+        "amicare",
+        "awaaz",
+        "resume-and-thread",
+        "vinculo",
+        "eos",
+        "paradigm-shift",
+        "tbrls",
+        "origin-ai",
+        "imposter-game",
+        "gitwatcher",
+        "github-visitor-counter",
+        "devtrackr",
+        "pseudo-os"
+      ]
+    }
+  ],
+  "pinnedProjectIds": [
+    "profileo"
+  ],
+  "hiddenProjectIds": [],
+  "projectRenames": {}
+}
