@@ -139,6 +139,22 @@ cp .env.example .env   # Configure AUTH_REQUIRED, COOKIE_SECURE, GITHUB_REPO, op
 docker compose up --build
 ```
 
+**Deploy on Vercel (static hosting via [`vercel.json`](vercel.json)):**
+1. Import `ZenOska/Oska-Wiki` in **Vercel → Add New Project** (Framework: `Astro`, Root Directory: `.`, Node.js `22.x`).
+2. `vercel.json` defaults safely to **`BUILD_VISIBILITY=public`** (only confirmed public projects are emitted unless overridden).
+3. To view all **62** projects safely on Vercel:
+   - First enable **Settings → Deployment Protection → Vercel Authentication** (never rely on `X-Robots-Tag: noindex` as access control).
+   - Then set Environment Variable **`BUILD_VISIBILITY=team`** (and optionally `SITE_URL=https://<your-project>.vercel.app`).
+4. Or deploy from CLI:
+   ```bash
+   npm i -g vercel
+   vercel login
+   vercel link
+   vercel --prod
+   ```
+
+> **Static Vercel limitation:** Because `server/index.mjs` uses local disk storage (`data/auth-runtime/`, `src/data/*.json`, `src/data/pages/*.md`, `papers/<id>/`) and optional local `gh` CLI fallback, `/api/*` write/auth/tracker/PDF-upload routes are **not** active on static Vercel deploys. For full live read/write + RBAC, self-host with **Docker Compose** above (or migrate `/api/*` to Vercel Functions + Marketplace Postgres + Vercel Blob).
+
 **Refresh local discovery inventories (read-only):**
 ```bash
 node scripts/scan-all-archives.mjs
