@@ -1,0 +1,365 @@
+---
+title: "Nous-Oska"
+description: "Next-generation high-performance desktop web browser engineered with Electron, Chromium, TypeScript, and modern privacy-first architecture."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="nous-oska" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/nous-oska/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Open-source desktop web browser built on Electron and Chromium, focused on profile isolation, local-first storage, capability-gated extensibility, encrypted sync, and sandboxed page workflows.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | ★ OSKA Projects |
+| **Repository** | [`ZenOska/Nous-Oska`](https://github.com/ZenOska/Nous-Oska) |
+| **Primary Language** | [TypeScript](/platforms/typescript/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 11,804 B · **13** `/docs` & root docs |
+| **Conversation History** | **11** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 17 issue(s) · 3 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 28 root entries, README 11,804 B, 13 /docs & root docs, last commit 2026-12-26. | GitHub (ZenOska/Nous-Oska) |
+| Recent active development | `Verified` | Last commit 2026-12-26 (1d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `scripts/`, `src/` |
+| **Config / Manifests** | `.editorconfig`, `.env.example`, `.gitignore`, `package.json`, `pnpm-lock.yaml`, `tsconfig.json` |
+| **Documentation** | `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `.npmrc`, `.nvmrc`, `.prettierignore`, `.prettierrc`, `eslint.config.mjs`, `pnpm-workspace.yaml`, `tsconfig.build.json`, `tsconfig.main.json`, `tsconfig.preload.json`, `tsconfig.renderer.json`, `tsconfig.shared.json` |
+
+### README Functional Sections
+
+- **Nous**
+  - **About**
+  - **Vision**
+  - **Features**
+    - **Best-of-Every-Browser (Pros Kept, Cons Removed)**
+    - **Market-First Innovations ("Yet to See" Features)**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `TypeScript`, `browser`, `ai-browser`, `chromium`, `cross-platform`, `desktop-app`, `electron`
+- **Discussed in conversations:** `Rust` (9), `Go` (6), `React` (4), `Docker` (4), `LLM` (4), `TypeScript` (3), `JavaScript` (3), `Python` (3), `Redis` (3), `Pytest` (3)
+- **CI Workflows:** `Copilot cloud agent`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CHANGELOG.md`](https://github.com/ZenOska/Nous-Oska/blob/main/CHANGELOG.md) | 799 B | All notable changes to this project will be documented in this file. |
+| [`CONTRIBUTING.md`](https://github.com/ZenOska/Nous-Oska/blob/main/CONTRIBUTING.md) | 2,285 B | Thanks for helping build Nous. By participating, you agree to follow our Code of Conduct. |
+| [`SECURITY.md`](https://github.com/ZenOska/Nous-Oska/blob/main/SECURITY.md) | 995 B | Nous is in Phase 0 and does not yet ship an application. Security principles for the planned Electron application are documented in the secu |
+| [`docs/architecture/flows-security.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/flows-security.md) | 1,428 B | Portable workflow security model (`.nousflow.json`) |
+| [`docs/architecture/ipc.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/ipc.md) | 1,330 B | IPC is the explicit boundary between renderer UI and privileged main-process operations. Define a small set of named operations with typed r |
+| [`docs/architecture/main-process.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/main-process.md) | 565 B | The Electron main process is the trusted coordinator for application lifecycle and privileged desktop capabilities. Planned responsibilities |
+| [`docs/architecture/overview.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/overview.md) | 3,215 B | Nous is a desktop browser application built around Chromium through Electron. Nous owns browser UI, lifecycle, settings, and the application |
+| [`docs/architecture/portability-format.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/portability-format.md) | 1,576 B | `.nouspack` is a profile-scoped ZIP format implemented in `src/main/portability/` to export and restore user-owned Nous data without dependi |
+| [`docs/architecture/profiles.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/profiles.md) | 2,715 B | Nous separates browsing identities through `src/main/profiles/`. Each profile receives an immutable internal identifier (`^[a-z0-9][a-z0-9_- |
+| [`docs/architecture/renderer.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/renderer.md) | 543 B | The renderer hosts the browser interface: toolbar, tabs, address bar, window controls, and new-tab dashboard. Renderer code is treated as an |
+| [`docs/architecture/security.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/security.md) | 2,413 B | Nous loads arbitrary websites, so security boundaries are part of the product architecture from day one. Follow Electron's current security |
+| [`docs/architecture/sync-security.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/architecture/sync-security.md) | 2,670 B | Cryptographic primitives (`src/main/sync/crypto.ts`) |
+| [`docs/components/address-bar.md`](https://github.com/ZenOska/Nous-Oska/blob/main/docs/components/address-bar.md) | 3,505 B | The Address Bar component coordinates user input, destination validation, protocol classification, and navigation event dispatch within the |
+
+### `CHANGELOG.md`
+**Sections:** Changelog · [Unreleased] · Added · Changed · Deprecated · Removed
+
+<details>
+<summary>Inspect excerpt of <code>CHANGELOG.md</code></summary>
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Phase 0 repository and browser architecture documentation.
+- Team Git workflow, issue templates, and pull request guidance.
+- Node.js 24 and pnpm 12 tooling policy with lint, type-check, test, and build commands.
+- CI checks for pull requests and pushes to `main` and `develop`.
+
+### Changed
+
+- Updated project identity and license references to Nous and Apache License 2.0.
+- Replaced template contribution and security guidance with project-specific policies.
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Nous · Before you start · Team workflow · Development setup · Commits · Pull requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Nous
+
+Thanks for helping build Nous. By participating, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Before you start
+
+Check existing issues and pull requests. For a substantial change, open an issue first so the team can agree on scope. Use the task template for implementation work.
+
+## Team workflow
+
+~~~text
+Clone → create feature branch → implement → validate → push → pull request → review → merge
+~~~
+
+1. Clone the shared repository and update `develop`.
+2. Create a branch from `develop` using `feature/<name>`, `fix/<name>`, `refactor/<name>`, or `docs/<name>`.
+3. Make a focused change and add or update documentation and tests when applicable.
+4. Run the checks applicable to your change and describe their results in the pull request.
+5. Push your branch and open a pull request against `develop`.
+6. Address review feedback. At least one approval and passing CI are expected before merge.
+7. Release changes from `develop` to `main` through a reviewed pull request.
+
+Do not push directly to `main`. See the [Git workflow](docs/development/git-workflow.md).
+
+## Development setup
+
+Use Git, Node.js 24 LTS, and pnpm 12.9.1. Run `corepack pnpm install` to install the Phase 0 tooling and use the lint, type-check, test, and build scripts before opening a pull request. The Electron + Vite + React application is still planned for Phase 1. See [development setup](docs/development/setup.md).
+
+## Commits
+
+Use Conventional Commits and keep changes small and focused. Examples: `feat: add browser shell`, `fix: prevent invalid navigation`, `docs: add architecture overview`, `chore: configure eslint`.
+
+## Pull requests
+
+- Use the pull request template.
+- Link the issue the change addresses.
+- Explain the change and its user or project impact.
+- Include validation performed and note anything still outstanding.
+- Request review from a maintainer and respond to review comments.
+- Keep each pull request focused; do not merge until required CI checks pass.
+
+## Issues and labels
+
+Use bug reports for defects, feature requests for product proposals, and tasks for scoped implementation work. Suggested label names are listed in [issue labels](docs/development/issue-labels.md); repository maintainers apply these in GitHub.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Project status · Reporting a vulnerability · Supported versions
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Project status
+
+Nous is in Phase 0 and does not yet ship an application. Security principles for the planned Electron application are documented in [the security architecture](docs/architecture/security.md).
+
+## Reporting a vulnerability
+
+Please do not report security vulnerabilities in public issues. Use GitHub's private vulnerability reporting / Security Advisories for this repository if enabled. If private reporting is unavailable, contact a repository maintainer privately through the contact channel listed on the GitHub organization profile. Do not include exploit details in a public post while arranging private contact.
+
+We will acknowledge reports as soon as practicable and coordinate a fix and disclosure with the reporter. A response-time commitment will be published once the project has an active security response team.
+
+## Supported versions
+
+There are no released application versions yet. Once releases begin, supported versions will be listed here.
+```
+
+</details>
+
+### `docs/architecture/flows-security.md`
+**Sections:** Portable workflow security model (`.nousflow.json`) · Declarative AST and untrusted input policy (`src/shared/flows/types.ts`) · Quarantine, grants, and runtime enforcement
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/flows-security.md</code></summary>
+
+```markdown
+# Portable workflow security model (`.nousflow.json`)
+
+## Declarative AST and untrusted input policy (`src/shared/flows/types.ts`)
+
+Imported `.nousflow.json` files are treated as untrusted input:
+
+- Strict `schemaVersion: 1` validation, SemVer check, explicit `https:` or `http:` `allowedOrigins` (wildcards `*` and `<all_urls>` forbidden), bounded `limits.maxSteps <= 100`, and `limits.timeoutMs <= 60000`.
+- Arbitrary JavaScript is rejected: schemas forbid `eval(`, `new Function`, `<script`, `javascript:`, `import(`, `require(`, and code/script keys anywhere in the payload.
+
+## Quarantine, grants, and runtime enforcement
+
+`ProfileFlowStore` puts imported or updated workflows into `quarantined` state after running static risk checks (`FlowRiskAnalyzer`), clearing prior grants whenever a workflow changes. `SandboxedFlowRunner` supports a dry-run mode that resolves selectors and reports planned actions without clicking, typing, submitting forms, or exporting data.
+
+Steps that submit forms, touch password/payment/authentication/OTP/account selectors via `fillInput` or `click`, or navigate sensitive targets always pause for chrome confirmation. Right after user confirmation, the runner re-checks the active origin and target element fingerprint (`tag|type|action|text`) so TOCTOU page changes abort execution. `FlowAuditLogger` writes per-profile execution logs with sensitive input values replaced by `[REDACTED]`.
+```
+
+</details>
+
+### `docs/architecture/ipc.md`
+**Sections:** Inter-process communication · Implemented IPC architecture
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/ipc.md</code></summary>
+
+```markdown
+# Inter-process communication
+
+IPC is the explicit boundary between renderer UI and privileged main-process operations. Define a small set of named operations with typed request and response shapes. Validate all input in the main process, authorize operations there, and return only the data the renderer needs.
+
+Do not expose generic `send`, `invoke`, or arbitrary channel selection to the renderer. Do not trust renderer input merely because the bundled UI sent it.
+
+## Implemented IPC architecture
+
+`IPC_CHANNELS` (`src/shared/ipc/channels.ts`) lists every permitted channel across `app`, `platform`, `shell`, `window`, `navigation`, `profiles`, `portability`, `extensions`, `sync`, and `flows`. On every call, `ValidatedIpcRouter` runs the channel schema validator from `src/shared/validation/schema.ts` and attaches an `IpcInvocationContext` containing the `senderId` and the owning window's `profileId`.
+
+Two preload entry points separate browser chrome from extensions:
+
+- `src/preload/api.ts` exposes frozen `window.electronAPI` namespaces over `contextBridge` after checking payload types and URL schemes, and bundles into `dist/preload/index.cjs` for sandboxed renderers.
+- `src/preload/extension-bridge.ts` exposes only the frozen `window.nous` (`nous.v1`) API to extension pages without exposing `window.electronAPI`.
+```
+
+</details>
+
+### `docs/architecture/main-process.md`
+**Sections:** Main process
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/main-process.md</code></summary>
+
+```markdown
+# Main process
+
+The Electron main process is the trusted coordinator for application lifecycle and privileged desktop capabilities. Planned responsibilities include creating application windows, managing browser sessions, mediating downloads and permissions, and enforcing navigation and security policies.
+
+Keep privileged work here. Do not pass Node.js or unrestricted Electron APIs to web content. Expose renderer capabilities through the preload bridge and validated IPC contracts. This document records the intended boundary; implementation begins in Phase 1.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-29` (chat `#f6ad0928`, `Conversation-derived`):** - **B)** Pull/inspect `origin/main` in `nous-oska` and audit which `phase-11` task is missing + clean up duplicate Milestone `#9`.
+- **`2026-12-29` (chat `#f6ad0928`, `Conversation-derived`):** **Six real engineering tracks were still missing** from the 240 count if Nous-Oska is going to be a true cross-platform, production-grade browser.
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** - Launched sequential in-order merges for the remaining **CodeAtlas** PRs (`#226`–`#317`) and **Nous-Oska** PRs (`#25`–`#477`).
+
+### Supporting Conversation Citations
+Connected **11** accessible conversation(s) (**3** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `nous-oska`, `zenoska/nous-oska`, `nous`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-29` | `#f6ad0928` | Yes | `Go`, `Rust`, `Electron`, `LLM` |
+| `2026-12-02` | `#41a5fe00` | Yes | `TypeScript`, `Go`, `Rust`, `Electron`, `React`, `Tailwind` |
+| `2026-12-30` | `#34e53906` | Referenced | `Rust` |
+| `2026-12-30` | `#094011f6` | Referenced | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+| `2026-12-30` | `#5b494c54` | Referenced | `JavaScript`, `Rust`, `Nginx` |
+| `2026-12-29` | `#f43a83d6` | Referenced | `Rust` |
+| `2026-12-29` | `#4d6096ce` | Referenced | `Go`, `Rust` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-26` | `8c7e36d` | docs: update README for implemented browser runtime and subsystems |
+| `2026-12-26` | `cbea0d7` | Merge pull request #521 from ZenOska/fix/main-epipe-guard |
+| `2026-12-26` | `db214a1` | fix: guard main process stdout and stderr against EPIPE errors |
+| `2026-12-26` | `f2f5583` | Merge pull request #520 from ZenOska/test/pr-41-e2e-playwright-electron |
+| `2026-12-26` | `5b825e6` | Merge pull request #519 from ZenOska/docs/pr-42-architecture-and-compat-docs |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-26 (`8c7e36d`): docs: update README for implemented browser runtime and subsystems
+- **Recommended next step:** No formal GitHub release published yet — define a milestone release target.
+- **Full handoff checklist:** **[Nous-Oska — What's Left / Where We Left Off →](/projects/nous-oska/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>ZenOska/Nous-Oska</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Nous
+
+> Open-source desktop web browser built on Electron and Chromium, focused on profile isolation, local-first storage, capability-gated extensibility, encrypted sync, and sandboxed page workflows.
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+## About
+
+Nous builds a privacy-focused desktop browser shell and extension/automation runtime on top of Electron 34 and Chromium, written in strict TypeScript across main, preload, shared, and renderer layers.
+
+## Vision
+
+Nous treats browser data isolation, untrusted web content, extensions, remote sync storage, and imported page automations as explicit security boundaries enforced in the main process rather than opt-in UI conventions.
+
+## Features
+
+Nous combines the Electron browser shell (`src/main/`, `src/preload/`, `src/renderer/`, `src/shared/`) with a main-process `WebContentsView` tab runtime, startup `EPIPE` stdio protection (`src/main/stdio-guard.ts`), a Control Hub modal UI, and five integrated subsystems:
+
+- Browser profiles and session isolation ([profiles.md](docs/architecture/profiles.md)): create, rename, switch, and delete independent profiles with deterministic `persist:profile-<id>` Electron partitions, window-bound IPC authorization, isolated storage directories, and legacy single-profile migration.
+- Profile data portability ([portability-format.md](docs/architecture/portability-format.md)): export and restore profile-scoped `.nouspack` v1 archives with SHA-256 checksums, bounded ZIP extraction (`SafeZipCodec`), dry-run conflict previews, automatic rollback on failed restores, and strict credential/private-tab exclusion.
+- Extension support and MV3 matrix ([compatibility-matrix.md](docs/extensions/compatibility-matrix.md)): load unpacked Manifest V3 extensions per profile, inspect manifests with static risk checks, gate `nous.v1` calls through a capability broker (`src/preload/extension-bridge.ts`), and test actual MV3 API behavior against Electron 34.
+- Encrypted sync and device trust ([sync-security.md](docs/architecture/sync-security.md)): manage Ed25519/X25519 device identities and signed rosters, pair devices via visual verification matrix and SAS confirmation, rotate epoch keys on revocation, encrypt private keys and WebDAV credentials at rest with Electron `safeStorage`, queue offline mutations with exponential backoff, and resolve WebDAV `ETag` concurrency conflicts.
+- Portable workflow sandbox ([flows-security.md](docs/architecture/flows-security.md)): import versioned `.nousflow.json` AST workflows into quarantine (rejecting embedded JavaScript), review static risk flags, simulate executions in dry-run mode, grant origin/capability scopes, gate sensitive actions with TOCTOU origin/target verification, and record redacted execution audit logs.
+
+Additional roadmap phases 2 to 11 are documented in [the backlog index](docs/issues/README.md).
+
+### Best-of-Every-Browser (Pros Kept, Cons Removed)
+
+| Browser                       | Strengths Adopted in Nous                                                                                            | Cons Eliminated                                                                                            |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| **Arc / Zen**                 | Vertical tabs, collapsible sidebar, Spaces/Workspaces, Split View, Command Palette (`Ctrl+K`), Glance/Peek previews  | No hidden-UI confusion (instant Horizontal ↔ Vertical toggle), no OS lock-in, no Swift/proprietary runtime |
+| **Brave / Firefox**           | Native network-level ad/tracker/CNAME blocker, Canvas/WebGL/Audio fingerprint mitigation, strict container isolation | Zero crypto/rewards/sponsored-tile bloat; Chromium engine compatibility without sluggish JS                |
+| **Microsoft Edge**            | Automatic Tab Hibernation / Memory Saver, Smart Collections & Visual Clipper, clean Split View                       | Zero telemetry, zero Bing/Copilot upsell popups, zero forced Microsoft account sign-in                     |
+| **Vivaldi / Opera**           | Pinned Web Panels, optional Mouse Gestures, per-site customization                                                   | Clean, focused UI without 200-option settings mazes or ad-funded speed dials                               |
+| **Chrome**                    | Manifest V3 extension compatibility layer, PWA Site-as-App mode, DevTools & WebGPU                                   | Zero Google telemetry/Topics tracking, zero RAM-hogging un-slept background tabs                           |
+| **AI Browsers (Dia / Comet)** | Native AI Sidebar, page summarization, RAG Q&A with citations, multi-tab synthesis                                   | 100% local-first (Ollama / `llama.cpp` / ONNX) or user-owned BYOK keys — never cloud-forced                |
+
+### Market-First Innovations ("Yet to See" Features)
+
+- **Live Semantic Memory Graph & Time-Travel Recall (`#80`):** Local-only vector index of pages you've read and highlighted — ask _"find that async Rust diagram from last Tuesday"_ and jump straight to the exact scroll offset.
+- **Visual Research Trails (`#81`):** Automatically maps how tabs branch from Search → Article → Paper → Repo into an interactive, replayable breadcrumb tree.
+- **Tab-Decay Auto-Archiver & Daily Digest (`#82`):** Idle tabs (>48h) auto-summarize into 2-line searchable Digest cards instead of piling up into 80 dead tabs.
+- **Zero-Account Multiplayer WebRTC Co-Browsing (`#83`):** Instant P2P shared rooms with synced scroll, live cursors, and ephemeral ink annotations for pair-debugging or study sessions.
+- **Programmable Page Automations & Smart Flows (`#84`):** Record or describe multi-tab extraction/form workflows once and pin them as 1-click sideb
+```
+
+</details>

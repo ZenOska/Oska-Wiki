@@ -1,0 +1,79 @@
+---
+title: Conversation History Research Report
+description: Staged analysis of all accessible Antigravity conversation history cross-checked against GitHub repositories.
+hubType: research
+lastVerified: "2026-12-31"
+---
+
+Synthesized from the **7-stage research pipeline** across genuinely accessible Antigravity conversations. **No raw conversation logs are dumped into this wiki.**
+
+## 1. Coverage & Honest Access Disclosure
+
+| Metric | Observed Value |
+| :--- | :--- |
+| **Total brain session directories** | 317 (excluding current session) |
+| **Transcripts accessible & scanned** | **231** (`transcript.jsonl`) |
+| **Directories without compact transcript** | 86 *(not claimed as searched)* |
+| **Read errors** | 0 |
+| **Total steps parsed** | 77,498 |
+| **User messages parsed (`USER_INPUT`)** | **3,036** |
+| **Assistant messages parsed (`PLANNER_RESPONSE`)** | **5,576** |
+| **Date range covered** | `2026-05-20` → `2026-12-31` |
+| **`recovered_chat_history.md` accessible** | Yes (90,935 B, 3 project/candidate hits) |
+| **External / off-machine chats** | Not accessible — export archive required to include them |
+
+> **Why `USER_INPUT` + `PLANNER_RESPONSE` only?** Excluding raw `GENERIC` tool-output blobs eliminates false-positive directory-listing matches and keeps citations grounded in genuine discussions.
+
+## 2. Conflicts & Anomalies Flagged
+
+| Project | Aspect | Status | Evidence |
+| :--- | :--- | :---: | :--- |
+| [Monad-Oska](/projects/monad-oska/) | Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-10-04 (87d ago), but conversations mention this project as recently as 2026-12-30. |
+| [Monad-Oska](/projects/monad-oska/) | Single canonical repository | `Conflicting` | Two repositories exist: ZenOska/Monad-Oska (mapped here) and Inkesk-Dozing/Monad-Oska (private C++, flagged in Candidates, not merged). |
+| [Elysian-Oska](/projects/elysian-oska/) | Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-09-11 (110d ago), but conversations mention this project as recently as 2026-12-30. |
+| [Lucent-Oska](/projects/lucent-oska/) | Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-09-11 (110d ago), but conversations mention this project as recently as 2026-12-29. |
+| [EthOS-Oska](/projects/ethos-oska/) | Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-09-11 (110d ago), but conversations mention this project as recently as 2026-12-02. |
+| [AI-trial](/projects/ai-trial/) | Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-10-22 (69d ago), but conversations mention this project as recently as 2026-12-30. |
+
+## 3. Mapped Project Discussion Volume
+
+| Project | Category | Chats | Direct User Mentions | Decisions | Open Tasks | Date Span |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| [CodeAtlas](/projects/codeatlas/) | eOzkahq Projects | 23 | 18 | 3 | 6 | `2026-11-01` → `2026-12-30` |
+| [Kelvin](/projects/kelvin/) | eOzkahq Projects | 19 | 10 | 0 | 6 | `2026-11-11` → `2026-12-30` |
+| [Edge](/projects/edge/) | eOzkahq Projects | 16 | 16 | 6 | 5 | `2026-11-11` → `2026-12-30` |
+| [Vibhu-Oska](/projects/vibhu-oska/) | ★ OSKA Projects | 15 | 10 | 4 | 6 | `2026-12-02` → `2026-12-30` |
+| [AutoDeploy](/projects/autodeploy/) | eOzkahq Projects | 13 | 7 | 1 | 6 | `2026-11-29` → `2026-12-30` |
+| [HomeLab-Skill](/projects/homelab-skill/) | eOzkahq Projects | 12 | 8 | 0 | 5 | `2026-12-21` → `2026-12-30` |
+| [entab-D](/projects/entab-d/) | Independent Projects | 12 | 3 | 0 | 2 | `2026-11-25` → `2026-12-30` |
+| [DOSS](/projects/doss/) | Independent Projects | 12 | 4 | 1 | 5 | `2026-12-02` → `2026-12-30` |
+| [Nous-Oska](/projects/nous-oska/) | ★ OSKA Projects | 11 | 3 | 0 | 3 | `2026-12-02` → `2026-12-30` |
+| [Lens](/projects/lens/) | eOzkahq Projects | 9 | 5 | 2 | 1 | `2026-12-22` → `2026-12-30` |
+| [Decipher](/projects/decipher/) | eOzkahq Projects | 9 | 4 | 0 | 1 | `2026-12-24` → `2026-12-30` |
+| [Xyrun](/projects/xyrun/) | Independent Projects | 9 | 2 | 0 | 1 | `2026-12-02` → `2026-12-30` |
+| [DIKE](/projects/dike/) | Independent Projects | 8 | 2 | 2 | 4 | `2026-11-01` → `2026-12-30` |
+| [DevBuildz](/projects/devbuildz/) | eOzkahq Projects | 7 | 2 | 0 | 2 | `2026-11-29` → `2026-12-30` |
+| [beam](/projects/beam/) | Independent Projects | 7 | 7 | 2 | 5 | `2026-12-02` → `2026-12-30` |
+| [Alisa](/projects/alisa/) | Independent Projects | 6 | 6 | 0 | 3 | `2026-11-29` → `2026-12-30` |
+| [Monad-Oska](/projects/monad-oska/) | ★ OSKA Projects | 5 | 0 | 0 | 0 | `2026-12-02` → `2026-12-30` |
+| [Elysian-Oska](/projects/elysian-oska/) | ★ OSKA Projects | 4 | 2 | 0 | 0 | `2026-12-29` → `2026-12-30` |
+| [Lucent-Oska](/projects/lucent-oska/) | ★ OSKA Projects | 4 | 0 | 0 | 0 | `2026-12-27` → `2026-12-29` |
+| [AI-trial](/projects/ai-trial/) | Independent Projects | 3 | 2 | 0 | 0 | `2026-12-02` → `2026-12-30` |
+| [vibhu-pilot](/projects/vibhu-pilot/) | Independent Projects | 3 | 0 | 0 | 1 | `2026-12-27` → `2026-12-30` |
+| [Karion-Oska](/projects/karion-oska/) | ★ OSKA Projects | 2 | 2 | 1 | 0 | `2026-12-29` → `2026-12-29` |
+| [EthOS-Oska](/projects/ethos-oska/) | ★ OSKA Projects | 2 | 0 | 0 | 0 | `2026-10-29` → `2026-12-02` |
+| [KarionOska-CE](/projects/karionoska-ce/) | ★ OSKA Projects | 1 | 1 | 0 | 0 | `2026-12-29` → `2026-12-29` |
+| [Eunoia-Oska](/projects/eunoia-oska/) | ★ OSKA Projects | 0 | 0 | 0 | 0 | `—` → `—` |
+| [KratOS-Oska](/projects/kratos-oska/) | ★ OSKA Projects | 0 | 0 | 0 | 0 | `—` → `—` |
+| [network-parallel](/projects/network-parallel/) | Independent Projects | 0 | 0 | 0 | 0 | `—` → `—` |
+
+## 4. Candidate Projects Surfaced from Conversations
+
+See the full **[Candidate Projects for Approval →](/research/candidates/)** staging table (**28** candidates backed by conversation references — none auto-added to main categories).
+
+## 5. Methodology Notes
+
+1. Parsed all 231 accessible `transcript.jsonl` logs in full.
+2. Resolved known aliases (e.g., `novus-browser` ↔ `Nous-Oska`, `oska:vibhu` / `vibhu` ↔ `Vibhu-Oska`, `oska:monad` ↔ `Monad-Oska`) without silently merging distinct repositories.
+3. Extracted technology mentions, decision statements, and unfinished-task statements using strict sentence filters and secret redaction.
+4. Cross-checked every conversation finding against live GitHub deep-scan evidence and tagged each item with an explicit evidence label (see [Glossary](/reference/glossary/)).

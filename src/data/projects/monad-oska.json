@@ -1,0 +1,41 @@
+{
+  "id": "monad-oska",
+  "name": "Monad-Oska",
+  "summary": "Coding Language",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/Monad-Oska",
+  "repoUrl": "https://github.com/ZenOska/Monad-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "active",
+  "health": "at-risk",
+  "stage": "CI-Backed Active Build",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-10-04 (`97ef6ed`): docs: add initial phasewise implementation plans and roadmap (#4)",
+  "currentFocus": "CI-Backed Active Build",
+  "whereWorkStopped": "Last commit on `main` was `97ef6ed` (2026-10-04): \"docs: add initial phasewise implementation plans and roadmap (#4)\". Open issues: 10, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "coding-language",
+    "custom-made"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-10-04T18:41:38Z",
+  "updatedAt": "2026-10-09T06:59:27Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Monad-Oska",
+    "sourceUrl": "https://github.com/ZenOska/Monad-Oska",
+    "sourceFile": "README + 13 /docs + 5 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.693Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

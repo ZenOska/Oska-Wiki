@@ -1,0 +1,29 @@
+---
+title: Team Conventions
+description: Authoring guide, schemas, branch/PR conventions, and source-of-truth rules.
+hubType: convention
+---
+
+Standards that keep the Project Knowledge Hub accurate, searchable, and reviewable as the portfolio grows.
+
+## Adding or Updating a Project
+
+1. Ensure the project has a **stable lowercase ID** (never rely on display name alone).
+2. Add or edit its typed record in `src/data/projects/<id>.json`.
+3. If overriding an imported field (such as `summary`), add that field name to `"manualOverrides": ["summary"]` so future imports never overwrite it.
+4. Edit narrative documentation, setup commands, architecture notes, and handoff details in `src/content/docs/projects/<id>.mdx`.
+5. Run `pnpm check` and `pnpm build` before committing.
+
+## Source-of-Truth Precedence
+
+1. **Manual edits & `manualOverrides`** — always authoritative for human context (handoff, blockers, next step, owner role, architecture).
+2. **Generated GitHub metadata** (`src/data/generated/github-inventory.json`) — authoritative for repository URL, visibility, default branch, license, primary language, and last push timestamp.
+3. **Missing facts** — explicitly mark `Not yet documented`, `Unknown`, or `Needs verification`. Never invent project status.
+
+## Issue, Branch & PR Conventions
+
+- Use **conventional, imperative titles**: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`.
+- Search for duplicate issues before opening a new one.
+- Keep PRs scoped and reviewable; separate generated import refreshes from manual documentation edits.
+- Never commit `.env`, tokens, passwords, `data/auth-runtime/`, or private repo data into a public branch.
+- Run `pnpm check` and `pnpm build` and record exact verification evidence in the PR body.

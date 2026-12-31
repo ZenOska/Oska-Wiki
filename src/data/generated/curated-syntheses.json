@@ -1,0 +1,301 @@
+{
+  "vibhu-oska": {
+    "sources": ["357b872f-8609-430d-8978-4b070f7d6a4e", "bb8d7862-03b6-4e0c-b172-ea02ba1abd58", "70b6cbb4-cfe1-4d0c-b172-ea02ba1abd58", "Extras/ZenOska/stubvi", "Extras/ZenOska/.issues"],
+    "overviewSummary": "Flagship OSKA sovereign personal AI & multi-agent operating platform combining a Next.js 16 frontend (/admin, /atlas, /beam), FastAPI Gateway with strict owner-to-visitor RBAC, encrypted SQLite PrivateVault, ZeroMQ OrchestratorCore, McpHub/Connectors plugin layer, and an in-house 17.1M-parameter model training pipeline.",
+    "highlights": [
+      "Unified companion folders: merged early prototype Extras/ZenOska/stubvi and Vibhu-Oska Master Issue Registry Extras/ZenOska/.issues.",
+      "Normalized RBAC taxonomy: owner (100) > admin (80) > operator (60) > self_updater (50) > sub_agent (40) > user (20) > visitor (10), backed by owner-only PrivateVault (Data/private_vault/vault.sqlite3, /v1/vault/*).",
+      "Built Supertool Hub & App Connectors API (McpHub.py, WebScraper.py, /v1/hub/*, /v1/connectors/*) plus the /admin UI tab, cataloging 3,528 entries in the Global Supertool Warehouse.",
+      "Scoped Atlas (/atlas) Geospatial & God's-Eye plan (234 links across 17 categories: awesome-frontend-gis, osiris, gods-eye-view, Shadowbroker, Protomaps PMTiles, DuckDB-Wasm).",
+      "Wave A stabilization split into 16 focused S-series issues (#751–#766), master-system-architecture.md, ZmqGatewayBridge.py, Backend/EntryPoint.py, verify_contracts.py (0 violations / 10 subsystems), audit_docs_leakage.py (0 leaks / 108 files), and 143 passing unit tests."
+    ],
+    "trainedModels": [
+      { "run": "run_002", "size": "Byte-level M1", "data": "2.7 MB (26 docs)", "result": "Test BPB 4.0771", "status": "Frozen legacy baseline" },
+      { "run": "run_003", "size": "~14M params (8K BPE)", "data": "11.7 MB (67 docs)", "result": "Test BPB ~1.666", "status": "Frozen baseline (Drive)" },
+      { "run": "run_004_m1_bpe_16k", "size": "17.10M params (67 MB)", "data": "79.46 MB (153 Gutenberg + 16 Wiki EN)", "result": "val_bpb 1.5522 · test BPB 1.4960", "status": "Frozen winner (Drive + ghost-node)" },
+      { "run": "run_005b_m7_lr1e4", "size": "17.10M params (67 MB)", "data": "58 sovereign chat rows", "result": "val_loss 7.0591 → 4.2941 · 12/12 EOS", "status": "Frozen smoke test" },
+      { "run": "run_006a_chat_v2 (Worker A)", "size": "17.10M params (67 MB)", "data": "3,000 rows (2,942 Dolly + 58 sovereign)", "result": "eval_240 loss 6.1004 → 4.8083 · QA pass 14.29% → 37.14% · EOS 31.25% · loops 61.25%", "status": "Completed & backed up (inference-safe)" },
+      { "run": "run_006b_code_tools (Worker B)", "size": "17.10M target", "data": "100 verified Python/JSON/safety rows", "result": "0% trained", "status": "Staged (PR #905 + ghost-node)" },
+      { "run": "run_006c_en_technical (Worker C)", "size": "17.10M target", "data": "351 CS/math/technical Wikipedia rows", "result": "0% trained", "status": "Staged (PR #905 + ghost-node)" },
+      { "run": "run_006d_hi_sa (Worker D)", "size": "17.10M target", "data": "221 Hindi/Sanskrit Devanagari rows", "result": "0% trained", "status": "Staged (PR #905 + ghost-node)" }
+    ],
+    "exactStoppingPoint": "Paused cleanly on 2026-12-30 during Colab L4 staging (~45% staged: ref_0_scorer.py, ref_1a_banks.py, ref_1b_banks.py ready; ref_2_build_cd.py and ref_3_train_and_merge.py pending). Worker A (run_006a_chat_v2) is complete (~142 tok/s, ~2.1 GB VRAM), while Workers B/C/D and eval_and_merge_specialists.py are 0% trained. Also flagged: disconnect idle L4 runtime and rotate Tailscale key / EOI_API_TOKEN before reusing ghost-node.",
+    "modelRealism": "Current 17.1M-param Worker A generates readable English (~142 tok/s) with 37.14% general QA pass rate, but loops on 61.25% of eval prompts, stops cleanly 31.25% of the time, and scores 0% on tool calling, coding, safety refusal, and Hindi/Sanskrit until Workers B–D + DPO/RAG/scaling land."
+  },
+  "nous-oska": {
+    "sources": ["f6ad0928", "34e53906", "Extras/zenoska-browser-blueprint"],
+    "overviewSummary": "ZenOska's privacy-first desktop browser initiative uniting the main Nous-Oska repository (163 Markdown docs) with the independent Zenoska Browser Blueprint (PDD FR-01–FR-16, architecture, 8 Mermaid flows, memory/battery, security/privacy, and AI/automation specs).",
+    "highlights": [
+      "Unified blueprint merge: linked Extras/zenoska-browser-blueprint (01-research-synthesis through 08-ai-and-automation) directly into Nous-Oska.",
+      "Typed IPC & policy architecture: Electron/Rust desktop shell communicating via oska-ipcgen schemas gated by policy.toml.",
+      "Multi-repo coordination blueprint prepared via zenoska.lock manifest design covering the broader ZenOska ecosystem.",
+      "Strong OSS automation setup discussed in session #f6ad0928 (real cargo test / Vitest PR checks rather than stub PRs)."
+    ],
+    "exactStoppingPoint": "Architecture blueprints and OSS automation specs are complete; next step is scaffolding initial manifest/RFC starter templates (zenoska.lock, policy.toml, oska-ipcgen schema drafts) and executing verified code milestones.",
+    "modelRealism": "Documentation depth is high (163+ docs plus 8 blueprint specifications); focus shifts from design to runnable desktop shell milestones."
+  },
+  "elysian-oska": {
+    "sources": ["Extras/ZenOska/elysian-oska-plan", "Extras/ZenOska/elysian-oska-org"],
+    "overviewSummary": "Master engineering, search-crawler, index-ranking, and compliance initiative under ZenOska — combining the GitHub repository with the local 8-document Master Engineering, Product & Compliance Blueprint.",
+    "highlights": [
+      "Merged companion blueprint folder Extras/ZenOska/elysian-oska-plan covering Executive Summary, Reference Research, PDD, System Architecture, Integration Plan, Crawler Pipeline, Index/Query/Ranking Spec, and Privacy/Legal/Security Model.",
+      "Linked Extras/ZenOska/elysian-oska-org as companion workspace reference (currently minimal/empty)."
+    ],
+    "exactStoppingPoint": "Architecture and compliance specification pack exists locally; GitHub repository remains at early scaffold stage awaiting crawler & indexing implementation.",
+    "modelRealism": "Planning/blueprint complete relative to code implementation — needs concrete starter packages and CI tests."
+  },
+  "codeatlas": {
+    "sources": ["04896394", "10125006", "3fe09030", "a524c948", "Extras/pending-projects/CodeAtlas"],
+    "overviewSummary": "Codebase mapping, AST indexing, and visual repository intelligence platform (originating in Inkesk-Dozing, intentionally categorized under eOzkahq Projects) with v0.1.0 released and Milestone M1 closed.",
+    "highlights": [
+      "Milestone M1 closed and v0.1.0 released on GitHub with CodeAtlas OSS label taxonomy established (#10–#14, #26) and 19 tests verified for #10.",
+      "62 Markdown documentation & atomic issue specification files indexed from the local clone.",
+      "Acts as the reference OSS Issue/PR labeling taxonomy adopted across OSKA and eOzkahq repos."
+    ],
+    "exactStoppingPoint": "Post-v0.1.0 backlog planning recorded ~260 pending atomic issues in docs/.issues/ (257 if deduplicating Phase 9 overlap #192/#155/#185); coordinate issue creation carefully under AgentScan rate limits.",
+    "modelRealism": "Active, well-specified build with real tests and M1 release; primary bottleneck is disciplined rollout of remaining Phase 2+ modules."
+  },
+  "autodeploy": {
+    "sources": ["3fe09030", "Extras/pending-projects/AutoDeploy", "Extras/pending-projects/AutoDeploy-test-anveshna"],
+    "overviewSummary": "eOzkahq automated release & zero-downtime deployment orchestration platform built on a Go monolith engine (ADR-0001), React + Vite dashboard (ADR-0002), and SQLite/PostgreSQL storage (ADR-0003).",
+    "highlights": [
+      "Architecture formally captured in ADRs (#68): ADR-0001 (Go monolith), ADR-0002 (React + Vite), ADR-0003 (SQLite + PostgreSQL).",
+      "41 Markdown docs indexed locally plus 25 session artifacts — highest artifact count among eOzkahq repos.",
+      "Team member fork Extras/pending-projects/AutoDeploy-test-anveshna cross-referenced as companion verification workspace."
+    ],
+    "exactStoppingPoint": "Main branch active with Phase 1 engine milestones; label cleanup on docs/feature issues (#54, #70, #72) and PR event pacing flagged during AgentScan audits.",
+    "modelRealism": "Public, actively developed orchestration platform with strong ADR discipline."
+  },
+  "edge": {
+    "sources": ["Extras/Edge"],
+    "overviewSummary": "Provider-agnostic infrastructure control plane and homelab/cloud orchestration platform for eOzkahq combining Go control plane, OpenTofu/Ansible IaC, Tailscale mesh, Prometheus/Grafana observability, and Kaggle scrape integration.",
+    "highlights": [
+      "75 Markdown files indexed locally spanning infrastructure, control-plane, and operations documentation.",
+      "Recent main activity includes PR #213 (kaggle-prom-scrape) integrating remote compute telemetry into Prometheus/Grafana.",
+      "Also defines the canonical Edge Issue/PR template standard reused across the team."
+    ],
+    "exactStoppingPoint": "Control-plane observability progressing; 20 open issues need triage alongside unit/integration test documentation and container runbooks.",
+    "modelRealism": "Rich infrastructure specification and active private build; human owner verification and test docs remain open."
+  },
+  "homelab-skill": {
+    "sources": ["a524c948", "Extras/eOzkull/HomeLab-Skill"],
+    "overviewSummary": "Public eOzkahq agent/operator provisioning skill repository automating NAS ACL isolation, Restic backups, Tailscale mesh setup, and cloud compute (Colab/Kaggle) wiring with CI validation.",
+    "highlights": [
+      "All 3 CI checks green (notify, lint-scripts, validate-docs).",
+      "Shipped PR #70 (Closes #41, fix/setup-nas-acl-isolation) ensuring re-running setup preserves team-internal NAS permissions.",
+      "Identified fail-fast improvement: validate RESTIC_REPOSITORY before running database dumps."
+    ],
+    "exactStoppingPoint": "Core provisioning scripts healthy (90% completeness score); follow-up improvements center on backup preflight validation.",
+    "modelRealism": "Clean, public, CI-backed operational tooling ready for reuse."
+  },
+  "kelvin": {
+    "sources": ["8cfffd20", "Extras/pending-projects/kelvin"],
+    "overviewSummary": "Kelvin Security Platform monorepo (npm workspaces + Go workspace) with 516 Markdown files discovered across its GitHub tree, Docker self-hosting, and active security/assessment workflows.",
+    "highlights": [
+      "95% engineering completeness score — highest documentation volume among eOzkahq repos (516 *.md discovered; 45 fetched remotely via GitHub API).",
+      "Session #744/#748 wired isLocalSession() routing across env.ts, assessmentApi.ts, and dashboardApi.ts for local JWT demo sessions.",
+      "Vector branding assets (kelvin-logo.svg) and Issue #40 UI fixes merged into main."
+    ],
+    "exactStoppingPoint": "Core monorepo active; next step is verifying production vs. demo session separation and refreshing local docs index if cloned locally.",
+    "modelRealism": "Mature private monorepo; remote doc sampling capped at 45/516 Markdown files to respect GitHub API limits."
+  },
+  "lens": {
+    "sources": ["10125006", "Extras/eOzkull/lens"],
+    "overviewSummary": "Public eOzkahq activity-signal & anomaly detection engine featuring a 22-detector suite in packages/engine/src/signals.ts and planned deterministic Detection Replay runner (#13).",
+    "highlights": [
+      "Public repository with 85% completeness score and CI checks active.",
+      "Houses the 22-detector signal analysis engine discussed alongside AgentScan evaluation workflows.",
+      "Issue #13 defines a deterministic Detection Replay regression suite under tests/regression/ + CI."
+    ],
+    "exactStoppingPoint": "22-detector suite active; remaining priority is landing the deterministic Detection Replay CI runner (#13) and keeping public PR cadence spaced.",
+    "modelRealism": "Focused, testable detection engine with clear roadmap."
+  },
+  "decipher": {
+    "sources": ["094011f6", "Extras/eOzkull/Decipher"],
+    "overviewSummary": "Public eOzkahq CLI/analysis toolkit featuring normalized terminal formatting, contributor governance (CONTRIBUTING.md via Issue #48 → PR #49), and multi-language tooling.",
+    "highlights": [
+      "11 Markdown docs indexed locally plus 4 session artifacts.",
+      "Issue #48 → PR #49 updated CONTRIBUTING.md and normalized onboarding workflow.",
+      "Consistent terminal output formatting across commands."
+    ],
+    "exactStoppingPoint": "Detailed architecture design spec pending; next step is formalizing architecture RFC and extending automated tests.",
+    "modelRealism": "Public, active toolkit (75% completeness score) transitioning into deeper architecture documentation."
+  },
+  "dike": {
+    "sources": ["c8ab7b38", "4588574e", "Extras/pending-projects/DIKE"],
+    "overviewSummary": "Distributed Idempotency Key Engine (DIKE) — public backend reliability & storage engine (Apache-2.0 PR #99) with concurrency integration tests.",
+    "highlights": [
+      "Public repository with 80% completeness score and 16 Markdown docs fetched from GitHub.",
+      "Integration test suite covers concurrency (tests/integration/concurrency.test.ts).",
+      "Open-source readiness advanced via Apache-2.0 licensing PR (#99)."
+    ],
+    "exactStoppingPoint": "Review/verify PR #99 license & open Dependabot/advisory checks from session #c8ab7b38.",
+    "modelRealism": "Focused, well-tested public engine; ensure README stays strictly aligned with DIKE vs. unrelated search-DB notes from multi-repo chats."
+  },
+  "doss": {
+    "sources": ["Extras/pending-projects/DOSS"],
+    "overviewSummary": "Public developer/OSS scoring & workflow dashboard with React/Vite frontend, Express backend, MongoDB store, Docker support, CI, Vercel deployment, and recorded H.264 presentation demo.",
+    "highlights": [
+      "74 Markdown files indexed locally from Extras/pending-projects/DOSS.",
+      "Fixed frontend build failure breaking CI & Vercel, squash-merged PR #261 into main (a2574e2).",
+      "Recorded DOSS-Presentation-Demo.mp4 (1280×720 H.264) for walkthroughs."
+    ],
+    "exactStoppingPoint": "Main build passing post-PR #261; next steps are updating demo/doc links and reviewing AgentScan public event pacing.",
+    "modelRealism": "Public, deployed app (75% completeness score) with verified CI builds."
+  },
+  "beam": {
+    "sources": ["60cbcbc7", "04896394", "bb8d7862", "Extras/ZenOska/beam"],
+    "overviewSummary": "High-completeness (100%) peer-to-peer / relay transfer engine (engine=oska-beam-v1) shared across desktop clients and Vibhu-Oska's BeamTransferDomain.",
+    "highlights": [
+      "100% engineering completeness score (README, docs, CI, tests, Docker, license, release).",
+      "Verified desktop relay smoke test (smoke-test.mjs returning engine=oska-beam-v1).",
+      "Swiss-grid 256×256 twin-beam geometric logo finalized cleanly."
+    ],
+    "exactStoppingPoint": "Core relay smoke tests green; continue tightening integration with Vibhu-Oska /beam surface.",
+    "modelRealism": "Tight, focused component with verified smoke tests and cross-repo integration."
+  },
+  "xyrun": {
+    "sources": ["25515faa", "bb8d7862"],
+    "overviewSummary": "Forensic file-carving & drive sanitization platform combining evidence recovery (confidence-threshold staging, C >= 70%) with verified drive wiping in one workflow.",
+    "highlights": [
+      "42/43 Markdown files fetched remotely from GitHub tree (1 skipped/large).",
+      "Documents unified carving pipeline + drive-wipe sanitization flow with Mermaid pipeline diagrams."
+    ],
+    "exactStoppingPoint": "Core documentation present remotely; clone locally only if doing hands-on forensic testing, and verify human owner & test commands.",
+    "modelRealism": "Private repository with solid docs (43 files); requires local verification of carving/wipe safety tests."
+  },
+  "voi-oska": {
+    "sources": ["Extras/ZenOska/voi-oska"],
+    "overviewSummary": "Local-first personal research notebook and knowledge engine built with SolidJS and Tauri (Rust desktop shell, pnpm workspace).",
+    "highlights": [
+      "Directly complements OSKA Wiki and Vibhu-Oska as a desktop local-first notebook.",
+      "Uses SolidJS UI + @tauri-apps/api + src-tauri native shell."
+    ],
+    "exactStoppingPoint": "Local workspace present without .git metadata or remote URL — initialize Git remote and document build/test commands.",
+    "modelRealism": "Verified local source scaffold; needs Git tracking and verification notes."
+  },
+  "letheos": {
+    "sources": ["Extras/ZenOska/letheOs"],
+    "overviewSummary": "Context-aware clipboard intelligence desktop application powered by Electron-Vite with Docker & docker-compose support and docs/ folder.",
+    "highlights": [
+      "Built on electron-vite + electron-builder with containerization (Dockerfile, docker-compose.yml).",
+      "Dedicated session titled 'Building LetheOS Desktop Application' recovered from archive."
+    ],
+    "exactStoppingPoint": "No .git remote detected locally; confirm window-launch troubleshooting from Electron-Vite dev sessions and initialize repository tracking.",
+    "modelRealism": "Local prototype with real Electron + Docker config; verify dev runtime on Windows."
+  },
+  "phonix": {
+    "sources": ["Extras/Phonix"],
+    "overviewSummary": "PHONIX — 3D Smartphone Intelligence & Hardware Inspector hub combining Blender 5.3 models, Three.js interactive viewer, GSAP/Lenis motion, and Vite multi-page build.",
+    "highlights": [
+      "GitHub repo eOzkahq/eozka-phonix with multi-page Vite app (index.html, phone.html, compare.html) and blender/ asset pipeline.",
+      "Latest commit 9170393 (2026-12-27): ci(github): add Vite multi-page build workflow."
+    ],
+    "exactStoppingPoint": "CI build workflow added 2026-12-27; continue expanding 3D device comparisons and mobile performance checks.",
+    "modelRealism": "Active 3D web product under eOzkahq with real CI."
+  },
+  "awaaz": {
+    "sources": ["Extras/pending-projects/Awaaz"],
+    "overviewSummary": "Real-time audio DSP & voice web application powered by React, PeerJS (WebRTC), Tone.js, SoundTouchJS, and Zustand (23 chats, merged through PR #98).",
+    "highlights": [
+      "Active Inkesk-Dozing/Awaaz repo with PR #98 merged on 2026-12-24.",
+      "Full audio DSP spec stored in docs/05-audio-dsp-spec.md plus issue registry in issues/."
+    ],
+    "exactStoppingPoint": "Post-PR #98 feature expansion planning active; ensure DSP spec and PR templates stay synced.",
+    "modelRealism": "Very active audio/WebRTC product with substantive engineering history."
+  },
+  "amicare": {
+    "sources": ["Extras/pending-projects/Amicare"],
+    "overviewSummary": "Student stress self-assessment & support referral platform combining Python backend, web frontend, 60fps live canvas HUD vision pipeline, and Community Service report (CS002).",
+    "highlights": [
+      "Active Inkesk-Dozing/Amicare repo with commit a32519e (2026-11-24): perf(vision): 60fps live canvas HUD.",
+      "Includes formal report AmiCare_Community_Service_Project_Report_CS002.md and 22 related chat threads."
+    ],
+    "exactStoppingPoint": "60fps vision HUD landed; next step is verifying Vercel deployment stability and clinical referral copy.",
+    "modelRealism": "Working full-stack health-tech project with real performance engineering."
+  },
+  "mindspace": {
+    "sources": ["Extras/eOzkull/Mindspace"],
+    "overviewSummary": "Student burnout analytics platform (71 conversation mentions!) with Python backend API, analytical documents, and modernized frontend UI.",
+    "highlights": [
+      "Highest conversation mention count among newly added projects (71 sessions, incl. backend improvements & internship report evaluation).",
+      "Commit 43fb38e (2026-07-28): Frontend Modernization: Premium UI Redesign."
+    ],
+    "exactStoppingPoint": "Review execution errors & backend improvements noted in archive sessions; verify local startup & live deployment.",
+    "modelRealism": "Rich history; stale push (>5 months since 2026-07-28) — mark as active-review / needs verification."
+  },
+  "tbrls": {
+    "sources": ["Extras/pending-projects/TBRLS"],
+    "overviewSummary": "Token Bucket & Sliding Window Rate Limiter Service built with Fastify, PostgreSQL, TypeBox validation, Docker, and load tests.",
+    "highlights": [
+      "Production-style backend architecture including Dockerfile, docker-compose.yml, AGENTS.md, docs/, and load-tests/.",
+      "PR #1 merged (e386e18, 2026-10-26)."
+    ],
+    "exactStoppingPoint": "Core rate limiter & Docker harness present; next step is documenting load-test benchmarks and CI checks.",
+    "modelRealism": "Clean, self-contained backend engineering service."
+  },
+  "cp-loggers": {
+    "sources": ["Extras/pending-projects/LeetLogger", "Extras/pending-projects/GFGLogger", "Extras/pending-projects/CodeforcesLogger"],
+    "overviewSummary": "Unified Chrome Extension suite combining LeetLogger (React + TypeScript + Jest, active through 2026-10-20), GFGLogger, and CodeforcesLogger to sync competitive programming submissions to GitHub.",
+    "highlights": [
+      "Merged 3 sibling CP logger repos cleanly under one workspace entry with full combined docs.",
+      "LeetLogger includes Jest test suite, dist/ build, and XSS escaping fix (c9e1fd4)."
+    ],
+    "exactStoppingPoint": "Consolidate shared GitHub sync logic across GFGLogger/CodeforcesLogger and verify Chrome Web Store listing metadata.",
+    "modelRealism": "Practical developer tooling suite; LeetLogger is most mature while GFGLogger/CodeforcesLogger are docs/early scaffolds."
+  },
+  "omu": {
+    "sources": ["Extras/Omu-Sora/.github/profile/readme.md", "Extras/Omu-Sora/.github.wiki/ecosystem-architecture.md", "Extras/Omu-Sora/.github.wiki/roadmap-phases.md"],
+    "overviewSummary": "Stage 4 unified governance shell for the Omu-Sora Decoupled Media Aggregation Platform (MIT). Connects Ania (anime), Yomik + yomik-parser (manga), and Move-watt (cinema) via manifest.json parser contracts, AniList/Trakt.tv sync, and LWW-Element CRDT multi-device merges.",
+    "highlights": [
+      "Multi-repository architecture keeping visual clients strictly decoupled from scraping runtimes (core-parsers, yomik-parsers, QuickJS JNI bridge).",
+      "Ecosystem specs verified inside Omu-Sora/.github.wiki (ecosystem-architecture, parser-specification, roadmap-phases, local-setup-guide).",
+      "GitHub repo omu-sora/omu initialized with community standards, security policy, and action config (commit 7ca1009, 2026-06-03)."
+    ],
+    "exactStoppingPoint": "Architecture wiki & repo policies complete; README is still 'Work in Progress' pending Stage 4 CRDT/marketplace code.",
+    "modelRealism": "Well-documented ecosystem blueprint; implementation code across sub-repos is pending."
+  },
+  "ania": {
+    "sources": ["Extras/Omu-Sora/Ania", "Extras/Omu-Sora/.github.wiki/roadmap-phases.md"],
+    "overviewSummary": "Omu-Sora Stage 1 Android anime streaming client (Kotlin, Jetpack Compose, Media3 ExoPlayer) engineered for ad-free 120Hz playback with client-side .m3u8 mirror interception and SQLite WAL bookmarking.",
+    "highlights": [
+      "Active Mirror Interception extracts clean .m3u8 streams client-side without tracking scripts or popups.",
+      "Custom ExoPlayer UI skin with skip-intro macros, Sub/Dub switching, and frame-accurate scrubbing.",
+      "SQLite WAL multi-threaded bookmark sync to keep UI smooth at 120Hz."
+    ],
+    "exactStoppingPoint": "Repo baseline created (commit 159302c, 2026-05-30); implementation pending after README 'Work in Progress'.",
+    "modelRealism": "Specification complete inside .github.wiki; app source code not yet populated."
+  },
+  "yomik": {
+    "sources": ["Extras/Omu-Sora/yomik", "Extras/Omu-Sora/.github.wiki/roadmap-phases.md"],
+    "overviewSummary": "Omu-Sora Stage 2 Android manga reader (Kotlin, Jetpack Compose LazyColumn recycler, Coil bitmap isolation) integrated with AniList GraphQL and decoupled yomik-parser library.",
+    "highlights": [
+      "Caps active GPU bitmap allocations at 3 layout sheets simultaneously to prevent OOM crashes on high-res pages.",
+      "Decoupled from scraping logic by consuming yomik-parser as an external JVM .jar dependency.",
+      "AniList GraphQL API integration for discovery matrices and progress tracking."
+    ],
+    "exactStoppingPoint": "Repo baseline & workflows committed (781c5ea, 2026-06-05); Compose reader source pending.",
+    "modelRealism": "Detailed wiki spec; source implementation still pending."
+  },
+  "yomik-parser": {
+    "sources": ["Extras/Omu-Sora/yomik-parser", "Extras/Omu-Sora/.github.wiki/parser-specification.md"],
+    "overviewSummary": "Decoupled native Kotlin/JVM manga scraping engine library (Jsoup + OkHttp) implementing OmuMangaParser contracts and compiled into an independent .jar imported by Yomik.",
+    "highlights": [
+      "Isolated from UI so site DOM breakages only require patching yomik-parser without rebuilding the Android app.",
+      "Implements standardized search(), getChapters(), and getPageImages() contracts on background JVM thread pools."
+    ],
+    "exactStoppingPoint": "Baseline structure & setup specs committed (4463404, 2026-06-06); Kotlin scraper implementations pending.",
+    "modelRealism": "Clear parser interface contract in .github.wiki; Gradle/Kotlin code pending."
+  },
+  "move-watt": {
+    "sources": ["Extras/Omu-Sora/Move-watt", "Extras/Omu-Sora/.github.wiki/roadmap-phases.md"],
+    "overviewSummary": "Omu-Sora Stage 3 decentralized P2P cinema client (Kotlin, Tauri/Rust + React) using sequential libtorrent/WebTorrent engines, a local HTTP loopback proxy, TMDB metadata bridge, and headless QuickJS JNI extension runtime.",
+    "highlights": [
+      "Sequential chunk fetching streams magnet links directly without pre-downloading full files.",
+      "Localized HTTP loopback server maps torrent feeds onto standard media players.",
+      "Headless QuickJS engine runs JS/TS scraping extensions inside background pools without WebViews."
+    ],
+    "exactStoppingPoint": "Repo structure & workflows committed (fb0526f, 2026-06-01); client/torrent source implementation pending.",
+    "modelRealism": "Full architectural spec ready inside .github.wiki; code scaffold still pending."
+  }
+}

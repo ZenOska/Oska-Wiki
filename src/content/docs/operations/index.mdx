@@ -1,0 +1,65 @@
+---
+title: Runbooks and Operations
+description: Self-hosting, RBAC bootstrap, GitHub synchronization, security, and backup/restore runbooks.
+hubType: operation
+---
+
+Operational procedures for running, securing, updating, and recovering the Project Knowledge Hub.
+
+## RBAC Accounts & Permissions Matrix
+
+| Account | User ID | Role | Permissions |
+| :--- | :--- | :--- | :--- |
+| Superadmin | `inkesk` | `superadmin` | Full access: all projects, docs, status, demos, decisions, relationships, imports, stale notices, review, **users/permissions**, **audit logs**, settings, infrastructure |
+| Team member | `harsh` | `team` | Equal team access: view permitted projects, create/edit docs, update status, manage demos/decisions/relationships, run/approve imports, manage stale notices, review changes |
+| Team member | `kushagra` | `team` | Identical to `harsh` |
+| Team member | `anveshna` | `team` | Identical to `harsh` |
+| Team member | `vanshika` | `team` | Identical to `harsh` |
+
+### First-Time RBAC Bootstrap (No Hardcoded Passwords)
+
+Run once on a secure operator terminal:
+
+```bash
+pnpm rbac:bootstrap
+```
+
+- Generates cryptographically secure one-time temporary passwords and prints each **once** to stdout.
+- Stores **only salted `scrypt` hashes** in gitignored `data/auth-runtime/users.json` (mode `0600`).
+- Sets `mustResetPasswordOnFirstLogin: true` for all five accounts.
+- Appends an audit event (without credentials) to `data/auth-runtime/audit.log.jsonl`.
+- In network-accessible self-hosted deployments, place the hub behind **Caddy/Traefik + OIDC** (Authentik or Keycloak) mapping these exact user IDs.
+
+## GitHub Import & Synchronization
+
+```bash
+# Safe dry-run (no files modified)
+pnpm import:dry-run
+
+# Refresh read-only snapshot from GitHub
+pnpm import:github
+
+# Re-hydrate project JSON + MDX while preserving manualOverrides
+node scripts/hydrate-projects.mjs
+```
+
+- Uses least-privilege read-only access (`gh` CLI or `GITHUB_TOKEN`).
+- Separate `devbuildz` source is **never** imported.
+- Failed lookups preserve the previous valid snapshot.
+
+## Self-Hosting with Docker Compose
+
+Build and serve the static hub behind Caddy:
+
+```bash
+docker compose up -d --build
+```
+
+Configuration files: `Dockerfile`, `docker-compose.yml`, and `Caddyfile` at the repository root. Set `BUILD_VISIBILITY=team` behind authentication for internal use, or `BUILD_VISIBILITY=public` for a public-only bundle.
+
+## Backup & Restore
+
+1. **Content & schemas:** Backed up automatically by Git (`src/content/`, `src/data/projects/`, `src/data/graph/`, `src/data/rbac/principals.json`).
+2. **Runtime RBAC state (if used locally):** Encrypted backup of `data/auth-runtime/users.json` and `data/auth-runtime/audit.log.jsonl` stored outside the repo.
+3. **Restore:** Clone repo at desired commit/tag, restore encrypted `data/auth-runtime/`, run `pnpm install && pnpm build` (or `docker compose up -d --build`).
+4. **Rollback:** `git checkout <previous-tag>` and rebuild.

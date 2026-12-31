@@ -1,0 +1,54 @@
+{
+  "id": "decidenso",
+  "name": "Decidenso",
+  "category": "anex",
+  "org": "Decidenso",
+  "repoFullName": "Decidenso/Deciden",
+  "orgUrl": "https://github.com/Decidenso",
+  "repoUrl": "https://github.com/Decidenso/Deciden",
+  "visibility": "private",
+  "defaultBranch": "main",
+  "primaryLanguage": "Unknown",
+  "license": "Not specified",
+  "pushedAt": "2026-10-19T21:59:44Z",
+  "description": "Decidenso — \"The Weight Of Choosing\" (GitHub organization hosting Decidenso/Deciden, Decidenso/.github, and Decidenso/wiki).",
+  "tagline": "Decidenso - The Weight Of Choosing",
+  "companionRepos": [
+    { "fullName": "Decidenso/Deciden", "visibility": "private", "pushedAt": "2026-10-02T19:07:35Z", "defaultBranch": "main" },
+    { "fullName": "Decidenso/.github", "visibility": "public", "pushedAt": "2026-10-02T15:22:39Z", "defaultBranch": "main" },
+    { "fullName": "Decidenso/wiki", "visibility": "public", "pushedAt": "2026-10-19T21:59:44Z", "defaultBranch": "main" }
+  ],
+  "rootEntries": ["README.md"],
+  "commits": [
+    { "sha": "d77c3f4", "date": "2026-10-19", "message": "[Decidenso/wiki] Initial commit" },
+    { "sha": "9af82a0", "date": "2026-10-02", "message": "[Decidenso/Deciden] Update README.md" },
+    { "sha": "f83101d", "date": "2026-10-02", "message": "[Decidenso/Deciden] Initial commit" },
+    { "sha": "5bdba03", "date": "2026-10-02", "message": "[Decidenso/.github] Update project name in README" },
+    { "sha": "a2ecfe2", "date": "2026-10-02", "message": "[Decidenso/.github] Initial commit" }
+  ],
+  "docs": [
+    {
+      "path": "Decidenso/.github/profile/README.md",
+      "size": 621,
+      "source": "GitHub API (Decidenso org)",
+      "content": "## Decidenso - The Weight Of Choosing\n\nOrganization profile README for [Decidenso](https://github.com/Decidenso) (`Decidenso/Deciden`, `Decidenso/wiki`, `Decidenso/.github`)."
+    },
+    {
+      "path": "Decidenso/Deciden/README.md",
+      "size": 11,
+      "source": "GitHub API (Decidenso org)",
+      "content": "# Deciden\n\nPrimary private repository under the Decidenso organization (`Decidenso/Deciden`). Initial scaffold only — architecture, specification, and implementation details not yet documented."
+    },
+    {
+      "path": "Decidenso/wiki/README.md",
+      "size": 6,
+      "source": "GitHub API (Decidenso org)",
+      "content": "# wiki\n\nPublic documentation/wiki repository under `Decidenso/wiki` (initial commit `d77c3f4`, 2026-10-19)."
+    }
+  ],
+  "openIssues": [],
+  "openPRs": [],
+  "workflows": [],
+  "releases": [],
+  "retrievedAt": "2026-12-31"
+}

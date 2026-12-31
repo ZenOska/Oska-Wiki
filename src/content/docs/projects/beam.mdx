@@ -1,0 +1,372 @@
+---
+title: "beam"
+description: "Zero-cloud, end-to-end encrypted P2P & blind-relay chunked file transfer engine (AES-256-GCM, HKDF-SHA256, BLAKE2b)."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="beam" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/beam/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Zero-cloud, end-to-end encrypted peer-to-peer & blind-relay file transfer.** &gt; Stream any file—from a 10 KB config to a 50 GB archive—directly between devices with zero accounts, zero server-side plaintext, and crash-safe chunk resume.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Released / Active** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/beam`](https://github.com/Inkesk-Dozing/beam) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `other` |
+| **Documentation Depth** | README 5,071 B · **2** `/docs` & root docs |
+| **Conversation History** | **7** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | `v1.1.0` (2026-12-26) |
+| **Open Issues / PRs** | 0 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 14 root entries, README 5,071 B, 2 /docs & root docs, last commit 2026-12-29. | GitHub (Inkesk-Dozing/beam) |
+| Recent active development | `Verified` | Last commit 2026-12-29 (1d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (2) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-12-02–2026-12-30); confirm alignment with current codebase. | 2026-12-29 #60cbcbc7, 2026-12-29 #60cbcbc7 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | None at root |
+| **Config / Manifests** | `.gitignore`, `pyproject.toml` |
+| **Documentation** | `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/`, `Dockerfile`, `docker-compose.yml` |
+| **Other** | `apps/`, `assets/`, `beam/` |
+
+### README Functional Sections
+
+- **Beam**
+  - **Why Beam?**
+  - **Architecture**
+  - **Installation**
+  - **Quick Start**
+    - **1. Direct LAN Peer-to-Peer (No Server Needed)**
+    - **2. Via Self-Hosted Zero-Knowledge Relay**
+    - **3. Device Pairing & Discovery Inspection**
+    - **4. Python SDK**
+  - **Cryptographic Specification**
+  - **Development & Contributing**
+  - **Security**
+  - **License**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`, `aes-256-gcm`, `blake2b`, `cli`, `e2ee`, `file-transfer`, `open-source`
+- **Discussed in conversations:** `Go` (6), `React` (5), `MCP` (4), `Python` (4), `Pytest` (4), `LLM` (4), `Rust` (3), `Docker` (3), `Vitest` (3), `RAG` (2)
+- **CI Workflows:** `Beam CI`, `Publish Subtree Package Tag`, `Dependabot Updates`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/beam/blob/main/CONTRIBUTING.md) | 2,273 B | Thank you for contributing to **Beam**! Whether you are fixing a bug, improving CLI ergonomics, hardening cryptography, or adding tests, we |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/beam/blob/main/SECURITY.md) | 480 B | Please do not open public GitHub issues for cryptographic or authentication vulnerabilities. Report security findings privately to the maint |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Beam · 1. Local Setup · 2. Architecture Rules · 3. Commit & Pull Request Guidelines · 4. Good Places to Start
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Beam
+
+Thank you for contributing to **Beam**! Whether you are fixing a bug, improving CLI ergonomics, hardening cryptography, or adding tests, we want contributing to be fast, welcoming, and predictable.
+
+---
+
+## 1. Local Setup
+
+~~~bash
+git clone https://github.com/Inkesk-Dozing/beam.git
+cd beam
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+~~~
+
+Run the full verification suite before and after your changes:
+
+~~~bash
+python -m black --check beam tests
+python -m ruff check beam tests
+python -m mypy --strict beam tests
+python -m pytest -q
+~~~
+
+---
+
+## 2. Architecture Rules
+
+1. **Relative Imports Inside `beam/`:**  
+   All modules inside `beam/` **must** use relative imports (e.g., `from .BeamCrypto import ...`) so the `beam/` package stays self-contained and cleanly embeddable.
+2. **Minimal Runtime Dependencies:**  
+   Keep `dependencies` in `pyproject.toml` minimal (`cryptography>=42.0.0`). Prefer Python standard library modules (`urllib.request`, `socket`, `http.server`, `hashlib`, `hmac`, `secrets`) for transport and CLI features.
+3. **Wire Protocol Compatibility:**  
+   Do not alter the `HKDF-SHA256`, `BLAKE2b`, or `AES-256-GCM` nonce/AAD layout in `BeamCrypto.py` without an RFC/issue discussion, as web and CLI clients depend on deterministic interoperability.
+4. **Clean-Room Policy:**  
+   All contributions must be original work licensed under Apache-2.0. Do not copy code from third-party repositories.
+
+---
+
+## 3. Commit & Pull Request Guidelines
+
+- **Conventional Commits:** Use `feat(<scope>): ...`, `fix(<scope>): ...`, `docs(<scope>): ...`, `refactor(<scope>): ...`, `test(<scope>): ...`, `chore(<scope>): ...`.
+- **Link an Issue:** Every PR should reference an open issue (`Closes #<number>`).
+- **Tests Required:** New features and bug fixes must include unit/regression tests in `tests/`.
+- **All Checks Green:** `black --check`, `ruff check`, `mypy --strict`, and `pytest` must all pass.
+
+---
+
+## 4. Good Places to Start
+
+- Check open issues tagged `good first issue` or `help wanted`.
+- Improvements to `DirectTransport.py` (async streams, progress callbacks, multi-file direct transfer) and `cli.py` (resume flags, progress bars) are always welcome!
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Reporting a Vulnerability · Cryptographic & Storage Hygiene
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Reporting a Vulnerability
+
+Please do not open public GitHub issues for cryptographic or authentication vulnerabilities. Report security findings privately to the maintainers with reproduction steps and affected versions.
+
+## Cryptographic & Storage Hygiene
+
+- Never log or persist raw `join_code` values on relay or staging paths.
+- Local pairing records and staged chunks live under `.beam-data/` / `~/.beam/` and must never be committed to source control.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** If you want, I can open a batch of these as properly formatted issues in `Inkesk-Dozing/beam` using your Edge/DeepLense template and CodeAtlas labels.
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** **Create the 6 issues** using the full Edge + DeepLense template and CodeAtlas labels (`3` in `Inkesk-Dozing/beam`, `3` in `Vibhu-Oska`).
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#357b872f`, `Conversation-derived`):** **Next step for your open tab:** Press `Ctrl+Shift+R` on `http://localhost:3000/playground`, sign in if needed, and try `/beam` or `/beam status`.
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** Here’s the full status of **Beam** (standalone OSS) and its **Vibhu-Oska** integration, plus what’s pending next: ### 1.
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** ### Remaining Phase 1 Items - **`Inkesk-Dozing/beam`:** 1.
+- **`2026-12-27` (chat `#bb8d7862`, `Conversation-derived`):** Here is the honest breakdown of why `altersend` has so many files compared to our `Beam`, what already works in `Beam`, and what is still missing if you want full AlterSend parity: --- ### 1.
+- **`2026-12-27` (chat `#bb8d7862`, `Conversation-derived`):** **QR Code Share & Scan:** Currently `/beam` shows a copyable 64-char join code; it does not yet render a scannable QR code or scan QR codes from `/live`'s camera.
+
+### Supporting Conversation Citations
+Connected **7** accessible conversation(s) (**7** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `inkesk-dozing/beam`, `beam`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#357b872f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Playwright` |
+| `2026-12-29` | `#60cbcbc7` | Yes | `Python`, `Go`, `Electron`, `React`, `Docker`, `Pytest` |
+| `2026-12-29` | `#04896394` | Yes | `MCP` |
+| `2026-12-29` | `#f6ad0928` | Yes | `Go`, `Rust`, `Electron`, `LLM` |
+| `2026-12-27` | `#bb8d7862` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `SQLite` |
+| `2026-12-27` | `#a0dc6a40` | Yes | `Python`, `Go`, `React`, `Vitest`, `Pytest`, `LLM` |
+| `2026-12-02` | `#31ab5934` | Yes | `Go`, `React`, `Tailwind` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-29` | `1bfa0b8` | Merge pull request #19 from Inkesk-Dozing/chore/relay-dockerfile |
+| `2026-12-29` | `a6bd130` | chore(deploy): add Dockerfile and docker-compose.yml for self-hosted relay |
+| `2026-12-29` | `48ce004` | Merge pull request #17 from Inkesk-Dozing/feat/storage-transfer-history |
+| `2026-12-29` | `8d98119` | feat(storage): add local TransferHistory log with BLAKE2b digests |
+| `2026-12-29` | `d91c96f` | Merge pull request #15 from Inkesk-Dozing/feat/engine-transfer-queue |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-29 (`1bfa0b8`): Merge pull request #19 from Inkesk-Dozing/chore/relay-dockerfile
+- **Recommended next step:** Confirm human owner role, verified local setup commands, and live demo link.
+- **Full handoff checklist:** **[beam — What's Left / Where We Left Off →](/projects/beam/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/beam</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+<p align="center">
+  <img src="assets/beam-logo.svg" alt="Beam Logo" width="84" height="84" />
+</p>
+
+# Beam
+
+> **Zero-cloud, end-to-end encrypted peer-to-peer & blind-relay file transfer.**  
+> Stream any file—from a 10 KB config to a 50 GB archive—directly between devices with zero accounts, zero server-side plaintext, and crash-safe chunk resume.
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](pyproject.toml)
+[![Typed: mypy strict](https://img.shields.io/badge/types-mypy%20strict-success.svg)](pyproject.toml)
+[![Code style: ruff + black](https://img.shields.io/badge/style-ruff%20%2B%20black-000000.svg)](pyproject.toml)
+
+---
+
+## Why Beam?
+
+Most file-sharing tools upload unencrypted files to third-party cloud buckets, cap file sizes, or require accounts on both devices. **Beam** streams encrypted chunks directly from sender to receiver:
+
+- **Zero Cloud Storage:** Direct LAN TCP (`DirectTransport`) and WebRTC DataChannel P2P streaming—with a **zero-knowledge blind relay** fallback only when NAT blocks direct connections.
+- **True End-to-End Encryption:** Every 256 KiB chunk is encrypted client-side with `AES-256-GCM` using an `HKDF-SHA256` key derived from a 256-bit (64-char hex) join code. The raw join code **never** leaves your devices.
+- **Non-Reversible Discovery:** Relays only see a `BLAKE2b-128` discovery handle, never the join code or file contents.
+- **Crash-Safe Resume & Integrity:** Per-chunk `BLAKE2b-256` verification and chunk resume bitmaps let interrupted multi-GB transfers pick up from the exact missing chunk.
+- **Remembered Device Pairing & Inbox Push:** Pair trusted devices once and push transfer offers directly to their inbox without copying join codes.
+- **Self-Hostable & Lightweight:** Pure Python 3.11+ with a single runtime dependency (`cryptography>=42.0.0`), including a built-in `beam relay` command.
+
+---
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    CODE["64-char Join Code (Client Only)"] --> HKDF["HKDF-SHA256 -> 256-bit AES Key"]
+    CODE --> DISC["BLAKE2b-128 -> discovery_id"]
+    FILE["Input File(s)"] --> CHUNK["256 KiB Fixed Chunks"]
+    CHUNK --> AEAD["AES-256-GCM + BLAKE2b-256"]
+    HKDF --> AEAD
+    AEAD -->|"LAN Direct TCP / WebRTC"| PEER["Receiving Peer"]
+    AEAD -.->|"NAT Fallback (Blind Relay)"| RELAY["Self-Hosted Blind Relay"] -.-> PEER
+~~~
+
+---
+
+## Installation
+
+~~~bash
+pip install -e ".[dev]"
+~~~
+
+Requires **Python 3.11+** and `cryptography>=42.0.0`.
+
+---
+
+## Quick Start
+
+### 1. Direct LAN Peer-to-Peer (No Server Needed)
+
+**Sender:**
+~~~bash
+beam send ./archive.tar.zst --direct-port 9443
+~~~
+
+**Receiver:**
+~~~bash
+beam receive <64-char-join-code> --direct-host <sender-lan-ip> --direct-port 9443 --out ./downloads
+~~~
+
+### 2. Via Self-Hosted Zero-Knowledge Relay
+
+**Start a blind relay:**
+~~~bash
+beam relay --host 0.0.0.0 --port 8765
+~~~
+
+**Sender:**
+~~~bash
+beam send ./dataset.tar.zst --relay http://127.0.0.1:8765
+~~~
+
+**Receiver:**
+~~~bash
+beam receive <64-char-join-code> --relay http://127.0.0.1:8765 --out ./downloads
+~~~
+
+### 3. Device Pairing & Discovery Inspection
+
+~~~bash
+# Pair a remembered device
+beam pair "Workstation" --platform desktop
+beam peers
+
+# Derive the non-reversible discovery ID for a join code
+beam info <64-char-join-code>
+~~~
+
+### 4. Python SDK
+
+~~~python
+from pathlib import Path
+from beam import (
+    BeamFileMeta,
+    BeamTransferEngine,
+    decrypt_chunk,
+    derive_session_key,
+    encrypt_chunk,
+)
+
+engine = BeamTransferEngine(data_dir=Path("./.beam-data"))
+meta = BeamFileMeta(name="demo.bin", size_bytes=12, total_chunks=1)
+join_code, session = engine.create_send_session([meta])
+
+key = derive_session_key(join_code)
+ciphertext = encrypt_chunk(key, 0, b"hello world!")
+engine.write_chunk(session.discovery_id, 0, ciphertext)
+
+raw, _digest = engine.read_chunk(session.discovery_id, 0)
+assert decrypt_chunk(key, 0, raw) == b"hello world!"
+~~~
+
+---
+
+## Cryptographic Specification
+
+| Primitive | Specification |
+| :--- | :--- |
+| **Join Code** | `secrets.token_hex(32)` (64 lowercase hex chars, never sent to relay) |
+| **Discovery ID** | `BLAKE2b-128` keyed personalization (`digest_size=16`) |
+| **Session Key** | `HKDF-SHA256` (`length=32`) derived from UTF-8 join code |
+| **Chunk AEAD** | `AES-256-GCM` with 12-byte nonce `b"beam" \|\| uint64_be(chunk_index)` and 8-byte AAD `uint64_be(chunk_index)` |
+| **Chunk Size** | `262144` bytes (256 KiB fixed) |
+| **Chunk Integrity** | `BLAKE2b-256` digest verified via `X-Chunk-Blake2b` |
+
+---
+
+## Development & Contributing
+
+~~~bash
+python -m black --check beam tests
+python -m ruff check beam tests
+python -m mypy --strict beam tests
+python -m pytest -q
+~~~
+
+We welcome contributors! Read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening an issue or pull request.
+
+## Security
+
+Please report security vulnerabilities responsibly—see [SECURITY.md](SECURITY.md).
+
+## License
+
+Licensed under the [Apache-2.0 License](LICENSE).
+```
+
+</details>

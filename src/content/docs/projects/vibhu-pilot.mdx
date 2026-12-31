@@ -1,0 +1,140 @@
+---
+title: "vibhu-pilot"
+description: "Standalone installable and compilable distribution of **Vibhu-Oska Pilot Mode**. Control your desktop by voice or text with numbered window inspection, `PilotGuard` approval gates,"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="vibhu-pilot" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/vibhu-pilot/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Standalone installable and compilable distribution of **Vibhu-Oska Pilot Mode**. Control your desktop by voice or text with numbered window inspection, `PilotGuard` approval gates, 100% local sovereign planning by default, and an optional OpenAI-compatible / Ollama API connector.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Early Concept / Scaffold** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/vibhu-pilot`](https://github.com/Inkesk-Dozing/vibhu-pilot) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `Not specified` |
+| **Documentation Depth** | README 907 B · **0** `/docs` & root docs |
+| **Conversation History** | **3** thread(s) (2026-12-27 → 2026-12-30) |
+| **Latest Release** | `v0.1.0` (2026-12-27) |
+| **Open Issues / PRs** | 0 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 9 root entries, README 907 B, 0 /docs & root docs, last commit 2026-12-27. | GitHub (Inkesk-Dozing/vibhu-pilot) |
+| Recent active development | `Verified` | Last commit 2026-12-27 (3d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `scripts/` |
+| **Config / Manifests** | `.gitignore`, `pyproject.toml` |
+| **Documentation** | `README.md` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `src-tauri/`, `ui/`, `vibhu_pilot/` |
+
+### README Functional Sections
+
+- **Vibhu-Oska Pilot (`vibhu-pilot`)**
+  - **Install Standalone (Without Full Vibhu-Oska)**
+  - **Run Standalone**
+  - **Compile Standalone Executable (Distro Binary)**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`
+- **Discussed in conversations:** `Python` (3), `Go` (3), `Rust` (3), `React` (3), `Docker` (3), `Pytest` (3), `LLM` (3), `RAG` (3), `MCP` (3), `Vitest` (2)
+- **CI Workflows:** `Build and Release Multi-OS Installers`, `Publish Subtree Package Tag`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+No `/docs/*.md` or root documentation files (`ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `AGENTS.md`) were found.
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#357b872f`, `Conversation-derived`):** Updated Root Backlog ([TODO.md](file:///C:/Users/USER/Desktop/Extras/ZenOska/Vibhu-Oska/TODO.md)) - **Section 1:** Standalone `vibhu-pilot` distro packaging & floating `src-tauri` hotkey bar.
+
+### Supporting Conversation Citations
+Connected **3** accessible conversation(s) (**0** direct user mention(s)) spanning `2026-12-27` → `2026-12-30`. Aliases matched: `vibhu-pilot`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#357b872f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Playwright` |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-27` | `#bb8d7862` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `SQLite` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-27` | `ce960ad` | feat(overlay,ci): add Tauri Oska Bar hotkey overlay and multi-OS release workflow |
+| `2026-12-26` | `04861cd` | feat: initial standalone vibhu-pilot v0.1.0 distro package |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-27 (`ce960ad`): feat(overlay,ci): add Tauri Oska Bar hotkey overlay and multi-OS release workflow
+- **Recommended next step:** Create structured `docs/` documentation (architecture, setup, API/CLI reference).
+- **Full handoff checklist:** **[vibhu-pilot — What's Left / Where We Left Off →](/projects/vibhu-pilot/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/vibhu-pilot</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Vibhu-Oska Pilot (`vibhu-pilot`)
+
+Standalone installable and compilable distribution of **Vibhu-Oska Pilot Mode**. Control your desktop by voice or text with numbered window inspection, `PilotGuard` approval gates, 100% local sovereign planning by default, and an optional OpenAI-compatible / Ollama API connector.
+
+## Install Standalone (Without Full Vibhu-Oska)
+
+~~~bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+~~~
+
+## Run Standalone
+
+~~~bash
+# Inspect numbered desktop windows
+vibhu-pilot inspect
+
+# Plan and dry-run a desktop instruction
+vibhu-pilot run "open notepad then type hello" --dry-run
+
+# Launch standalone Pilot local API server (http://127.0.0.1:8765)
+vibhu-pilot serve --port 8765
+~~~
+
+## Compile Standalone Executable (Distro Binary)
+
+~~~bash
+python scripts/build_binary.py
+# Produces dist/vibhu-pilot.exe (Windows) or dist/vibhu-pilot (Linux/macOS)
+~~~
+```
+
+</details>

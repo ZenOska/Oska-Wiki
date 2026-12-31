@@ -1,0 +1,522 @@
+---
+title: "Decipher"
+description: "Offline-first CLI & YAML error registry that explains cryptic Git, Docker, npm, pip, and Linux terminal errors with plain-English causes and safety-classified fixes."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="decipher" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/decipher/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Universal CLI / Shell Error Explainer &amp; Fixer Registry Fast, offline-first terminal error matching with plain-English causes and safety-classified fixes — powered by a deterministic YAML rule registry.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Released / Active** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/Decipher`](https://github.com/eOzkahq/Decipher) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `other` |
+| **Documentation Depth** | README 8,360 B · **3** `/docs` & root docs |
+| **Conversation History** | **9** thread(s) (2026-12-24 → 2026-12-30) |
+| **Latest Release** | `v0.1.0-alpha` (2026-12-24) |
+| **Open Issues / PRs** | 11 issue(s) · 2 PR(s) |
+| **Homepage / Demo** | [https://eozkahq.github.io/Decipher/](https://eozkahq.github.io/Decipher/) |
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 20 root entries, README 8,360 B, 3 /docs & root docs, last commit 2026-12-28. | GitHub (eOzkahq/Decipher) |
+| Recent active development | `Verified` | Last commit 2026-12-28 (2d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `cmd/`, `internal/`, `scripts/`, `web/` |
+| **Config / Manifests** | `.gitignore`, `go.mod` |
+| **Documentation** | `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `conformance/`, `fixtures/`, `python/`, `rules/`, `rust/`, `schemas/`, `ts/` |
+
+### README Functional Sections
+
+- **Decipher (`eOzkahq/Decipher`)**
+  - **Table of Contents**
+  - **Overview**
+  - **Processing Pipeline &amp; Architecture**
+  - **Repository Layout**
+  - **Rule Specification**
+  - **CLI Command Surface & Quick Start**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`, `cli`, `command-line`, `debugging`, `developer-tools`, `devtools`, `error-handling`
+- **Discussed in conversations:** `Go` (9), `Python` (8), `Rust` (7), `React` (7), `Docker` (7), `LLM` (6), `RAG` (5), `Tailscale` (5), `Pytest` (4), `MCP` (4)
+- **CI Workflows:** `CI`, `eOzka Bot`, `eOzka Maintenance`, `eOzka PR Trigger`, `Deploy Web Registry`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/Decipher/blob/main/CONTRIBUTING.md) | 3,641 B | Thanks for helping. This page covers how to pick up work, set up your local track, and what a pull request needs before it can be merged. |
+| [`SECURITY.md`](https://github.com/eOzkahq/Decipher/blob/main/SECURITY.md) | 1,567 B | \| Version \| Supported \| \| :--- \| :--- \| \| `0.1.x` \| Yes \| \| ` / .yaml` that cause exponential matching time on large or malformed terminal l |
+| [`docs/PDD.md`](https://github.com/eOzkahq/Decipher/blob/main/docs/PDD.md) | 7,040 B | DECIPHER ## Universal CLI / Shell Error Explainer & Fixer Registry |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Decipher · Picking up an issue · Before you start · Getting the code · Adding a rule · Setup and checks
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Decipher
+
+Thanks for helping. This page covers how to pick up work, set up your local track, and what a pull request needs before it can be merged.
+
+## Picking up an issue
+
+- Comment on the issue first and wait for maintainer confirmation before you start.
+- One claimed issue per person at a time.
+- A claimed issue with no activity or update for 5 days may be reassigned so others can pick it up.
+
+## Before you start
+
+- Search open issues and pull requests first; someone may already be working on it.
+- If two pull requests fix the same thing, the earlier one gets priority.
+- Open an issue to discuss first before changing `schemas/*.schema.json`, matcher engine behavior, or core CLI flags.
+
+## Getting the code
+
+1. Fork the repository on GitHub, then clone your fork:
+
+   ~~~bash
+   git clone https://github.com/<your-username>/Decipher.git
+   cd Decipher
+   ~~~
+
+2. Add the original repository as `upstream`:
+
+   ~~~bash
+   git remote add upstream https://github.com/eOzkahq/Decipher.git
+   ~~~
+
+3. Create a branch from an up-to-date `main`:
+
+   ~~~bash
+   git checkout main
+   git pull upstream main
+   git checkout -b <your-branch-name>
+   ~~~
+
+## Adding a rule
+
+Every error signature lives in its own standalone file under `rules/<tool>/<error-id>.yaml` (for example, `rules/git/detached-head.yaml`).
+
+- Keep regex patterns RE2-portable and linear-time (no lookarounds `(?=...)`, backreferences `\1`, or nested quantifiers).
+- Provide a clear plain-English cause and safe, copy-pasteable fix commands with accurate `risk` levels.
+- Include a matching anonymized log fixture in `fixtures/<tool>/<error-id>.log`.
+
+## Setup and checks
+
+You only need the toolchain for the track you are modifying:
+
+- **Go CLI (`cmd/`, `internal/`, or `rules/`):**
+
+  ~~~bash
+  go test -v ./...
+  go build ./cmd/decipher
+  ~~~
+
+- **Python (`python/` or rule validation):**
+
+  ~~~bash
+  pip install pyyaml jsonschema
+  python -m unittest discover -s python/tests -v
+  ~~~
+
+- **TypeScript (`ts/`, Node 22+):**
+
+  ~~~bash
+  node --experimental-strip-types --test ts/tests/*.test.ts
+  ~~~
+
+- **Rust (`rust/`):**
+
+  ~~~bash
+  cd rust && cargo test
+  ~~~
+
+- **Web Registry (`web/`, `scripts/`):**
+
+  ~~~bash
+  python scripts/build-web-index.py
+  python -m unittest scripts/test_web_registry.py
+  ~~~
+
+All relevant tests and rule validations must pass before a pull request can be merged.
+
+## Pull requests
+
+- Keep each pull request small and focused: one issue per pull request.
+- Bug fixes and new rules need unit or fixture tests that fail without the change.
+- Use a conventional title, e.g. `feat(rules): add git detached-head rule`, `fix(cli): handle empty stdin`, or `docs: update shell hook setup`.
+- Put `Closes #N` in the description so the issue closes when the pull request is merged.
+- Follow the PR template (`How It Works`, `Files Changed`, `Verification` with actual commands run).
+- Recommended (not mandatory): sign off commits with DCO (`git commit -s`).
+
+## CI, eOzka Bot, and review
+
+- CI for first-time contributors requires maintainer approval before running.
+- `eOzka Bot` runs PR triage, CLA checks, and `/review` feedback on pull requests.
+- When a maintainer is waiting for you to reply or push, the `waiting-on-author` workflow tracks inactivity and posts follow-up reminders. Replying or pushing stops the clock.
+
+## Security and test fixtures
+
+- Never commit real tokens, emails, hostnames, or un-anonymized user paths in `fixtures/`.
+- Do not open public issues for se
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Response Targets · Security Boundaries & In-Scope Threats
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+| :--- | :--- |
+| `0.1.x` | Yes |
+| `< 0.1.0` | No |
+
+## Reporting a Vulnerability
+
+Please **do not** open a public GitHub issue for security vulnerabilities.
+
+Report vulnerabilities privately through GitHub Security Advisories:
+- https://github.com/eOzkahq/Decipher/security/advisories/new
+
+### Response Targets
+- **Acknowledgement:** Within 48 hours of report submission.
+- **Triage & Assessment:** Within 5 business days.
+- **Coordinated Fix & Advisory:** Patched and released before public disclosure.
+
+## Security Boundaries & In-Scope Threats
+
+`eOzkahq/Decipher` parses untrusted terminal output, compiler traces, and community-contributed rule definitions. The following threat classes are explicitly in scope:
+
+1. **Command & Shell Injection:** Any path where raw terminal output or a rule's `fix` suggestion is executed automatically by a shell hook (`zsh`, `bash`, `PowerShell`) without explicit user confirmation, or where unescaped log content breaks out of output formatting.
+2. **Secret & PII Leakage:** Unintended transmission of local environment variables, tokens, or file paths during optional web lookups, or un-anonymized credentials committed inside `tests/fixtures/`.
+3. **ReDoS (Catastrophic Backtracking):** Regex patterns inside `rules/<tool>/<error-id>.yaml` that cause exponential matching time on large or malformed terminal logs.
+4. **Unsafe Rule Payloads:** Rule YAML files that attempt unsafe deserialization, path traversal, or suggest destructive/obfuscated commands.
+```
+
+</details>
+
+### `docs/PDD.md`
+**Sections:** DECIPHER · Universal CLI / Shell Error Explainer & Fixer Registry · 1. Executive Summary · 2. Product Vision & Core Principles · 3. Product Architecture · 4. Shared Contract and Registry
+
+<details>
+<summary>Inspect excerpt of <code>docs/PDD.md</code></summary>
+
+```markdown
+# DECIPHER
+## Universal CLI / Shell Error Explainer & Fixer Registry
+
+**Product Development Document (PDD)**  
+**Version:** 2.0  
+**Status:** Consolidated Product Scope  
+**Development Model:** Open-Source First
+
+---
+
+# 1. Executive Summary
+
+Decipher is an open-source, multi-language developer error intelligence ecosystem designed to identify, explain, diagnose, and recommend solutions for technical errors encountered in developer environments.
+
+Developers frequently encounter cryptic errors originating from Git, Docker, Linux, Python, JavaScript, Rust, Go, package managers, compilers, databases, and other development tools. Decipher simplifies troubleshooting through a centralized, structured, community-maintained Error Registry.
+
+The ecosystem consists of three independently usable components:
+1. **Go CLI (`cmd/decipher/`)** — The primary, fast, standalone command-line application.
+2. **Python Package (`python/`)** — A companion implementation providing CLI functionality, SDK capabilities, rule validation, ReDoS analysis, and advanced matching utilities (`decipher-py`).
+3. **Web Platform (`web/`)** — A browser-based platform providing searchable registry access, rule creation, regex testing, and privacy-conscious usage analytics.
+
+All components consume the same JSON Schema and YAML rule definitions (`schemas/` + `rules/`).
+
+---
+
+# 2. Product Vision & Core Principles
+
+To establish a universal, community-powered error intelligence platform that makes technical errors understandable and actionable across developer environments.
+
+1. Open-source first.
+2. One shared registry.
+3. Multiple independent implementations.
+4. Offline-first diagnosis.
+5. Language-independent rule definitions.
+6. Community-driven development.
+7. Privacy-first telemetry (opt-in only).
+8. Safe remediation (no automatic execution).
+9. Lightweight installation.
+10. Consistent behavior across implementations.
+
+---
+
+# 3. Product Architecture
+
+- **Component A — Go CLI (`cmd/decipher/`, `internal/`):** Primary standalone binary. Terminal error capture, log normalization, error extraction, rule matching, diagnosis, plain-English explanations, fix recommendations, shell integrations (`bash`, `zsh`, `PowerShell`, `fish`), optional telemetry, and controlled command execution. Python is not required to install or operate the Go CLI.
+- **Component B — Python Package (`python/`):** Companion `pip install decipher-py` package. Python CLI, SDK (`from decipher import Decipher`), shared rule loading, schema validator, rule linter, ReDoS static/bounded analysis, and optional fuzzy matching.
+- **Component C — Web Platform (`web/`):** Public searchable error registry, error detail pages, visual/YAML Rule Designer, bounded Live Regex Playground, and opt-in Error Hit Map (`web/frontend/` + `web/backend/`).
+
+---
+
+# 4. Shared Contract and Registry
+
+Primary schemas:
+- `schemas/rule.schema.json`
+- `schemas/diagnosis.schema.json`
+- `schemas/telemetry.schema.json`
+
+Registry:
+- `rules/<tool>/<error-id>.yaml`
+- `fixtures/<tool>/<error-id>.log`
+- `conformance/` (shared deterministic test suite across Go and Python)
+
+### Example Rule Definition
+
+~~~yaml
+id: git-push-rejected-fetch-first
+
+metadata:
+  tool: git
+  category: remote-sync
+  version: 1.0.0
+  severity: warning
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  strategy: regex
+  patterns:
+    - "rejected.*fetch first"
+    - "failed to push some refs"
+
+diagnosis:
+  title: Remote branch is ahead
+  explanation: >
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-28` (chat `#d8d96b5c`, `Conversation-derived`):** --- **Document:** Decipher Product Development Document **Version:** 1.0 **Status:** Complete Initial Product Scope **Architecture:** Proposed; detailed implementation design pending.
+
+### Supporting Conversation Citations
+Connected **9** accessible conversation(s) (**4** direct user mention(s)) spanning `2026-12-24` → `2026-12-30`. Aliases matched: `eozkahq/decipher`, `decipher`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-28` | `#d8d96b5c` | Yes | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+| `2026-12-26` | `#f8005297` | Yes | `Python`, `Go`, `Rust`, `Electron`, `React`, `LLM` |
+| `2026-12-24` | `#dd64d51b` | Yes | `Python`, `Go`, `Rust`, `React` |
+| `2026-12-30` | `#094011f6` | Referenced | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+| `2026-12-30` | `#a524c948` | Referenced | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-30` | `#357b872f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Playwright` |
+| `2026-12-29` | `#8cfffd20` | Referenced | `TypeScript`, `Go`, `Docker`, `Tailscale`, `Caddy` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-28` | `5410b0b` | docs(contributing): add multi-language setup and test commands (#49) |
+| `2026-12-24` | `36353b6` | feat(rust): add decipher-rs CLI subcommands and tests (#40) |
+| `2026-12-24` | `63799f5` | feat(rust): implement deterministic matcher and fixture conformance tests (#38) |
+| `2026-12-24` | `e3462a5` | feat(rust): implement Rule/Fix structs, normalizer, and YAML parser (#36) |
+| `2026-12-24` | `26e8fad` | feat(ts): add decipher-ts CLI entrypoint and tests (#34) |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-28 (`5410b0b`): docs(contributing): add multi-language setup and test commands (#49)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[Decipher — What's Left / Where We Left Off →](/projects/decipher/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/Decipher</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Decipher (`eOzkahq/Decipher`)
+
+<p align="center">
+  <strong>Universal CLI / Shell Error Explainer &amp; Fixer Registry</strong><br />
+  <em>Fast, offline-first terminal error matching with plain-English causes and safety-classified fixes — powered by a deterministic YAML rule registry.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eOzkahq/Decipher/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="CI" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/CLI-Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/SDK-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/CLI-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/CLI-Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" /></a>
+  <a href="https://github.com/eOzkahq/Decipher/issues"><img src="https://img.shields.io/github/issues/eOzkahq/Decipher?style=flat-square&color=22c55e" alt="Issues" /></a>
+  <a href="https://github.com/eOzkahq/Decipher/discussions"><img src="https://img.shields.io/github/discussions/eOzkahq/Decipher?style=flat-square&color=d4b23c" alt="Discussions" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-211a57?style=flat-square" alt="License" /></a>
+</p>
+
+<p align="center">
+  <a href="https://eozka.com" target="_blank">
+    <img src="https://img.shields.io/badge/eOzka-eozka.com-%23d4b23c?style=flat-square&labelColor=%23211a57" alt="eOzka" />
+  </a>
+  &nbsp;
+  <a href="https://discord.gg/yPtqPT9E8T" target="_blank">
+    <img src="https://img.shields.io/badge/Discord-Join%20Community-%23d4b23c?style=flat-square&logo=discord&logoColor=white&labelColor=%23211a57" alt="Discord" />
+  </a>
+</p>
+
+---
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Processing Pipeline &amp; Architecture](#processing-pipeline--architecture)
+3. [Repository Layout](#repository-layout)
+4. [Rule Specification](#rule-specification)
+5. [CLI Command Surface](#cli-command-surface)
+6. [Roadmap](#roadmap)
+7. [Contributing](#contributing)
+8. [Security &amp; License](#security--license)
+
+---
+
+## Overview
+
+Developers regularly hit cryptic terminal errors across Git, Docker, `npm`, `pip`, Linux permissions, compilers, and databases. Sending private stack traces or local paths to external cloud services is slow and often restricted.
+
+**Decipher** provides an offline-first, rule-driven diagnostic system:
+- **Offline-First &amp; Deterministic:** Diagnoses known errors locally with zero internet dependency.
+- **Safety-First:** Fixes are classified by risk (`safe`, `low`, `moderate`, `high`, `critical`) and never execute automatically without explicit user approval.
+- **Zero-Conflict Registry:** Every error signature is a standalone YAML file in `rules/<tool>/<error-id>.yaml`, validated against [schemas/rule.schema.json](./schemas/rule.schema.json) and backed by anonymized fixtures.
+- **Shared Specification, Multi-Language Platform:** [schemas/rule.schema.json](./schemas/rule.schema.json) + `rules/` + `fixtures/` act as the single source of truth, with independent, zero-bloat implementations in **Go** (primary binary), **Python** (`python/`), **TypeScript** (`ts/`), **Rust** (`rust/`), and a **Web Registry & Playground** (`web/`).
+
+For the full specification, see [docs/PDD.md](./docs/PDD.md).
+
+---
+
+## Processing Pipeline &amp; Architecture
+
+~~~mermaid
+flowchart LR
+    Input["Terminal / stdin / File / Shell Hook"] --> Norm["Capture & Normalize"]
+    Norm --> Match["Match (Exact → Regex → Contextual → Fuzzy)"]
+    Registry["rules/<tool>/<error-id>.yaml"] --> Match
+    Match --> Diag["Diagnosis & Explanation (Simple / Technical)"]
+    Diag --> Safety["Remediation & Safety Gate"]
+    Safety --> Out["Terminal / JSON Output"]
+~~~
+
+---
+
+## Repository Layout
+
+~~~text
+Decipher/
+├── .github/                  # Workflows, issue forms, PR template, CODEOWNERS
+├── cmd/decipher/             # Go CLI entrypoint (primary standalone binary)
+├── internal/                 # Go core engine (capture, normalizer, matcher, safety)
+├── python/                   # Python SDK, rule validator, ReDoS linter & fuzzy matcher
+├── ts/                       # TypeScript / Node.js CLI (npx decipher) & shared types
+├── rust/                     # Rust CLI / TUI implementation
+├── web/                      # Web registry explorer, rule playground & opt-in analytics
+├── rules/                    # Standalone YAML error signatures (<tool>/<error-id>.yaml)
+├── fixtures/                 # Anonymized terminal logs verifying each rule
+├── schemas/                  # Formal JSON Schema (rule.schema.json)
+├── docs/                     # Product Development Document (PDD.md)
+├── CONTRIBUTING.md
+├── LICENSE                   # Apache-2.0
+├── SECURITY.md
+└── README.md
+~~~
+
+---
+
+## Rule Specification
+
+Each signature is defined in `rules/<tool>/<error-id>.yaml` and paired with a fixture in `fixtures/<tool>/`:
+
+~~~yaml
+id: git-push-rejected-fetch-first
+
+metadata:
+  tool: git
+  category: remote-sync
+  version: 1.0.0
+  severity: warning
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "rejected.*fetch first"
+    - "failed to push some refs"
+
+diagnosis:
+  title: Remote branch is ahead
+  cause: >
+    The remote branch contains commits that are missing from your local branch.
+
+fixes:
+  - title: Rebase local branch
+    commands:
+      - git pull --rebase origin main
+      - git push origin main
+    risk: low
+
+references:
+  - https://git-scm.com/docs/git-pull
+
+tests:
+  fixtures:
+    - fixtures/git/push-rejected.log
+~~~
+
+---
+
+## CLI Command Surface & Quick Start
+
+Run directly from sourc
+```
+
+</details>

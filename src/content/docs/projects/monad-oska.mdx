@@ -1,0 +1,878 @@
+---
+title: "Monad-Oska"
+description: "Coding Language"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="monad-oska" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/monad-oska/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+“ Monad is the point of unity — the line where many threads converge.”
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | ★ OSKA Projects |
+| **Repository** | [`ZenOska/Monad-Oska`](https://github.com/ZenOska/Monad-Oska) |
+| **Primary Language** | [Unspecified / Scaffold](/platforms/unspecified/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 6,582 B · **13** `/docs` & root docs |
+| **Conversation History** | **5** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 10 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 10 root entries, README 6,582 B, 13 /docs & root docs, last commit 2026-10-04. | GitHub (ZenOska/Monad-Oska) |
+| Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-10-04 (87d ago), but conversations mention this project as recently as 2026-12-30. | GitHub + chats |
+| Single canonical repository | `Conflicting` | Two repositories exist: ZenOska/Monad-Oska (mapped here) and Inkesk-Dozing/Monad-Oska (private C++, flagged in Candidates, not merged). | GitHub org discovery |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | None at root |
+| **Config / Manifests** | `.gitignore` |
+| **Documentation** | `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `samples/` |
+
+### README Functional Sections
+
+- **Monad-Oska**
+  - **Table of Contents**
+  - **About Monad**
+  - **Language Philosophy**
+  - **Syntax & Code Example**
+  - **Getting Started**
+    - **Prerequisites**
+    - **Installation**
+  - **Usage**
+  - **Contributing**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `coding-language`, `custom-made`
+- **Discussed in conversations:** `Go` (3), `Rust` (3), `Python` (2), `React` (2), `Docker` (2), `Vitest` (2), `Pytest` (2), `Redis` (1), `LLM` (1), `RAG` (1)
+- **CI Workflows:** `CI`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CHANGELOG.md`](https://github.com/ZenOska/Monad-Oska/blob/main/CHANGELOG.md) | 384 B | All notable changes to this project will be documented in this file. |
+| [`CONTRIBUTING.md`](https://github.com/ZenOska/Monad-Oska/blob/main/CONTRIBUTING.md) | 1,648 B | Thank you for considering contributing to this project! Please take a moment to review these guidelines. |
+| [`SECURITY.md`](https://github.com/ZenOska/Monad-Oska/blob/main/SECURITY.md) | 1,046 B | \| Version \| Supported \| \| ------- \| ------------------ \| \| latest \| :white_check_mark: \| |
+| [`docs/ARCHITECTURE.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/ARCHITECTURE.md) | 14,603 B | Version: 0.1.0-draft \| Status: Living Document \| Audience: Any engineer |
+| [`docs/DEVELOPMENT_PLAN.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/DEVELOPMENT_PLAN.md) | 37,671 B | From zero to undethronable. Every step. Every metric. Every detail. |
+| [`docs/GITHUB_LINGUIST.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/GITHUB_LINGUIST.md) | 11,480 B | How to get Monad-Oska recognized by GitHub's language detection system |
+| [`docs/Initial-Phasewise-plan/00-IMPLEMENTATION-ROADMAP.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/00-IMPLEMENTATION-ROADMAP.md) | 6,760 B | Status:** Implementation plan &gt; **Baseline:** Vision/specification/architecture already drafted &gt; **Target:** Turn the existing language des |
+| [`docs/Initial-Phasewise-plan/01-PROJECT-FOUNDATION.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/01-PROJECT-FOUNDATION.md) | 4,699 B | Goal:** Convert the specification repository into a real compiler workspace. |
+| [`docs/Initial-Phasewise-plan/02-LEXER.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/02-LEXER.md) | 4,258 B | Goal:** Convert Monad-Oska source text into a deterministic token stream. |
+| [`docs/Initial-Phasewise-plan/03-PARSER-AST.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/03-PARSER-AST.md) | 4,511 B | Goal:** Turn the token stream into a structured, validated syntax tree. |
+| [`docs/Initial-Phasewise-plan/04-SEMANTIC-ANALYSIS.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/04-SEMANTIC-ANALYSIS.md) | 3,941 B | Goal:** Make the compiler understand what the parsed program means. |
+| [`docs/Initial-Phasewise-plan/05-FIRST-EXECUTABLE-LLVM.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/05-FIRST-EXECUTABLE-LLVM.md) | 3,653 B | Goal:** Compile valid Monad-Oska code into a real executable. |
+| [`docs/Initial-Phasewise-plan/06-CAPABILITY-SYSTEM.md`](https://github.com/ZenOska/Monad-Oska/blob/main/docs/Initial-Phasewise-plan/06-CAPABILITY-SYSTEM.md) | 4,933 B | Goal:** Implement Monad-Oska's core differentiator: inferred capabilities/effects. |
+
+### `CHANGELOG.md`
+**Sections:** Changelog · [Unreleased] · Added · Changed · Deprecated · Removed
+
+<details>
+<summary>Inspect excerpt of <code>CHANGELOG.md</code></summary>
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial project template structure
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing · Code of Conduct · How to Contribute · Reporting Bugs · Suggesting Features · Pull Requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing
+
+Thank you for considering contributing to this project! Please take a moment to review these guidelines.
+
+## Code of Conduct
+
+By participating in this project, you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## How to Contribute
+
+### Reporting Bugs
+
+Before submitting a bug report, please check the [existing issues](../../issues) to avoid duplicates.
+
+When filing a bug report, include:
+- A clear, descriptive title
+- Steps to reproduce the problem
+- Expected vs actual behaviour
+- Your environment (OS, language version, etc.)
+
+### Suggesting Features
+
+Open a [feature request issue](../../issues/new?template=feature_request.md) with:
+- A clear description of the proposed feature
+- The motivation / use case behind it
+- Any alternatives you have considered
+
+### Pull Requests
+
+1. Fork the repository and create your branch from `main`:
+   ~~~bash
+   git checkout -b feature/my-new-feature
+   ~~~
+2. Make your changes and add tests where applicable.
+3. Ensure all tests pass.
+4. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/):
+   ~~~
+   feat: add new feature
+   fix: correct a bug
+   docs: update documentation
+   ~~~
+5. Push to your fork and open a Pull Request against `main`.
+6. Fill in the pull request template completely.
+
+## Development Setup
+
+~~~bash
+# Clone your fork
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+
+# Install dependencies
+# (replace with your package manager command)
+~~~
+
+## Style Guide
+
+- Follow the coding conventions already present in the project.
+- Keep commits small and focused.
+- Write clear commit messages.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Disclosure Policy
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported          |
+| ------- | ------------------ |
+| latest  | :white_check_mark: |
+
+## Reporting a Vulnerability
+
+**Please do not report security vulnerabilities through public GitHub issues.**
+
+To report a security vulnerability, please email **security@example.com** with:
+
+- A description of the vulnerability
+- Steps to reproduce the issue
+- Potential impact of the vulnerability
+- Any suggested mitigations (optional)
+
+You should receive a response within **48 hours**. If you do not, please follow up to ensure the original message was received.
+
+After the initial reply, the security team will keep you informed about the progress toward a fix and a full announcement. We may ask for additional information or guidance.
+
+## Disclosure Policy
+
+Once a vulnerability is confirmed and a fix is ready, we will:
+
+1. Prepare a fix and release it as quickly as possible.
+2. Notify you so you can update as soon as the patch is available.
+3. Publish a security advisory in this repository.
+```
+
+</details>
+
+### `docs/ARCHITECTURE.md`
+**Sections:** MONAD-OSKA: COMPLETE ARCHITECTURE · Table of Contents · 1. What Is This Document? · 2. The Big Picture · 2.1 What Monad-Oska Is · 2.2 Three Pillars
+
+<details>
+<summary>Inspect excerpt of <code>docs/ARCHITECTURE.md</code></summary>
+
+```markdown
+# MONAD-OSKA: COMPLETE ARCHITECTURE
+
+> Version: 0.1.0-draft | Status: Living Document | Audience: Any engineer
+
+---
+
+## Table of Contents
+
+1. What Is This Document
+2. The Big Picture
+3. Compiler Architecture
+4. Runtime Architecture
+5. Module and Package Architecture
+6. Tooling Architecture
+7. Formal Verification Architecture
+8. Bootstrapping
+9. Data Structures and Invariants
+10. Glossary
+
+---
+
+# 1. What Is This Document?
+
+Single source of truth for how Monad-Oska is built. Every term defined. Every component explained. No jargon left unexplained.
+
+---
+
+# 2. The Big Picture
+
+
+## 2.1 What Monad-Oska Is
+
+A programming language designed to: solve every domain (web, systems, AI/ML, embedded), be easy to learn, be fast (compile + runtime), be safe (no memory bugs, no data races, no hidden side effects), be verifiable.
+
+
+## 2.2 Three Pillars
+
+
+~~~
+COMPILER:  Transforms source code into machine instructions
+RUNTIME:   Executes compiled code with capabilities, memory, concurrency
+TOOLING:   IDE, REPL, package manager, debugger, AI assistant
+~~~
+
+
+## 2.3 Program Flow
+
+
+~~~
+Source Code
+    |
+PARSER         -- reads characters, produces syntax tree
+    |
+NAME RESOLVER  -- resolves names to definitions
+    |
+TYPE CHECKER   -- figures out types for every node
+    |
+CAPABILITY INFERENCE -- determines required capabilities
+    |
+MLIR OPTIMIZER -- makes code faster/smaller
+    |
+CODE GENERATOR -- translates to machine code (x86/ARM/WASM/GPU)
+    |
+LINKER         -- combines objects + runtime into executable
+~~~
+
+
+## 2.4 File Extensions
+
+Only TWO extensions. That is it.
+
+| Extension | Meaning | Example |
+|-----------|---------|---------|
+| `.moc` | Source code | `main.moc`, `lib.moc`, `test.moc` |
+| `.mole` | Project metadata/envelope (YAML or TOML) | `project.mole` |
+
+That is all. Everything else is just `.moc` files:
+- Test files? `.moc` files.
+- GPU kernels? `.moc` files (with `requires GPU`).
+- Libraries? `.moc` files.
+- Interfaces? Not needed (compiler infers public API from code).
+
+Compiler output goes in `target/` folder (hidden, like Rust). Users never touch it.
+
+**GitHub Recognition:** Both `.moc` and `.mole` will be submitted to GitHub Linguist for official language detection and syntax highlighting. See `docs/GITHUB_LINGUIST.md` for requirements and timeline.
+
+### project.mole (YAML syntax)
+
+~~~yaml
+name: my-project
+version: 0.1.0
+description: A Monad-Oska project
+
+capabilities:
+  FileSystem: "^1.2"
+  Network: "^3.0"
+
+dependencies:
+  std: "0.1.0"
+  serde: "1.0"
+~~~
+
+### project.mole (TOML syntax)
+
+~~~toml
+name = "my-project"
+version = "0.1.0"
+description = "A Monad-Oska project"
+
+[capabilities]
+FileSystem = "^1.2"
+Network = "^3.0"
+
+[dependencies]
+std = "0.1.0"
+serde = "1.0"
+~~~
+
+---
+
+# 3. Compiler Architecture
+
+
+## 3.1 Overview
+
+
+The compiler is a **library** (libmosc). Every tool links against it. Components:
+
+
+~~~
+
+mos-parser         -- reads characters, produces syntax tree
+
+mos-ast            -- syntax tree data structures
+
+mos-hir            -- high-level intermediate representation
+
+mos-query          -- incremental computation engine (Salsa)
+
+mos-infer          -- type + capability inference
+
+mos-comptime       -- compile-time evaluator
+
+mos-mlir           -- MLIR dialects and passes
+
+mos-codegen-llvm   -- x86/ARM/RISC-V code generation
+
+mos-codegen-wasm   -- WebAssembly code generation
+
+mos-codegen-ptx    -- NVIDIA GPU code generation
+
+mos-codegen-spirv  -- AMD/Intel GPU code generation
+
+mos-codegen-c      -- C header generation for em
+```
+
+</details>
+
+### `docs/DEVELOPMENT_PLAN.md`
+**Sections:** Monad-Oska: Complete Development Plan · What This Document Is · PART 1: THE MISSING ELEMENTS · 1.1 Tokens (The Alphabet of the Language) · Token Categories · Complete Token List
+
+<details>
+<summary>Inspect excerpt of <code>docs/DEVELOPMENT_PLAN.md</code></summary>
+
+```markdown
+# Monad-Oska: Complete Development Plan
+
+> From zero to undethronable. Every step. Every metric. Every detail.
+
+---
+
+## What This Document Is
+
+This is the **master plan** for building Monad-Oska. It covers:
+
+1. **Every missing language element** (grammar, types, loops, brackets, operators)
+2. **Step-by-step development phases** (what to build, when, in what order)
+3. **Metrics** (how to measure progress at each phase)
+4. **Success criteria** (what "done" looks like)
+
+---
+
+# PART 1: THE MISSING ELEMENTS
+
+Before we build anything, we need to define EVERYTHING. Here's what's missing and what needs to be defined.
+
+---
+
+## 1.1 Tokens (The Alphabet of the Language)
+
+Every programming language is built from **tokens** — the smallest meaningful units. Think of them as the letters and words of the language.
+
+### Token Categories
+
+| Category | What It Is | Examples |
+|----------|-----------|----------|
+| **Keywords** | Reserved words with special meaning | `fn`, `let`, `mut`, `if`, `else`, `while`, `for`, `return` |
+| **Identifiers** | Names you create | `my_variable`, `User`, `add`, `main` |
+| **Literals** | Fixed values | `42`, `3.14`, `"hello"`, `true` |
+| **Operators** | Symbols that perform operations | `+`, `-`, `*`, `/`, `==`, `!=`, `&&`, `\|\|` |
+| **Delimiters** | Symbols that separate/enclose | `(`, `)`, `{`, `}`, `[`, `]`, `,`, `;` |
+| **Comments** | Ignored by compiler | `// single line`, `/* multi line */` |
+
+### Complete Token List
+
+#### Keywords (33 total)
+
+~~~
+// Declaration
+fn          // function
+let         // immutable binding
+mut         // mutable binding
+const       // compile-time constant
+type        // type alias
+struct      // product type
+enum        // sum type
+trait       // interface/contract
+impl        // implement a trait
+
+// Control Flow
+if          // conditional
+else        // alternative
+match       // pattern matching
+for         // iterator loop
+while       // condition loop
+loop        // infinite loop
+break       // exit loop
+continue    // skip to next iteration
+return      // exit function
+
+// Concurrency
+async       // asynchronous function
+await       // wait for async result
+spawn       // start concurrent task
+actor       // actor definition
+channel     // communication channel
+select      // multiplex channels
+supervisor  // fault tolerance
+
+// Memory
+region      // bulk allocation
+drop        // explicit cleanup
+move        // transfer ownership
+clone       // explicit copy
+
+// Modules
+import      // bring in external code
+export      // make code available externally
+module      // code organization unit
+as          // alias imports
+
+// Metaprogramming
+comptime    // compile-time execution
+macro       // code generation
+emit        // output generated code
+derive      // auto-implement traits
+
+// Testing
+test        // mark test function
+assert      // runtime assertion
+
+// Capabilities
+requires    // declare needed capabilities (optional)
+with        // provide a capability
+capability  // define a capability
+
+// Special
+pub         // public visibility
+private     // private visibility (default)
+self        // current instance
+super       // parent module
+crate       // current crate
+~~~
+
+#### Operators (30 total)
+
+~~~
+// Arithmetic
++           // addition
+-           // subtraction / negation
+*           // multiplication
+/           // division
+%           // modulo
+**          // power
+
+// Comparison
+==          // equal
+!=          // not equal
+<           // less than
+>           // greater
+```
+
+</details>
+
+### `docs/GITHUB_LINGUIST.md`
+**Sections:** MONAD-OSKA: GitHub Linguist Recognition Plan · Table of Contents · 1. What Is GitHub Linguist? · 2. Why It Matters · 3. Requirements · Usage Requirements
+
+<details>
+<summary>Inspect excerpt of <code>docs/GITHUB_LINGUIST.md</code></summary>
+
+```markdown
+# MONAD-OSKA: GitHub Linguist Recognition Plan
+
+> How to get Monad-Oska recognized by GitHub's language detection system
+
+---
+
+## Table of Contents
+
+1. What Is GitHub Linguist
+2. Why It Matters
+3. Requirements
+4. What We Need to Prepare
+5. The `.moc` Extension Entry
+6. The `.mole` Extension Entry
+7. Grammar (Syntax Highlighting)
+8. Sample Files
+9. Heuristics (If Needed)
+10. PR Process
+11. Timeline and Milestones
+12. Post-Merge Impact
+
+---
+
+# 1. What Is GitHub Linguist?
+
+GitHub Linguist is the Ruby library that powers:
+
+- **Language detection** on GitHub.com (the colored bar in repos)
+- **Syntax highlighting** in the web editor
+- **Language statistics** in repo insights
+- **Code search** filtering by language
+
+When someone pushes `.moc` files to GitHub, Linguist is what tells GitHub "this is Monad-Oska code."
+
+**Repository:** https://github.com/github-linguist/linguist
+
+---
+
+# 2. Why It Matters
+
+| Benefit | Impact |
+|---------|--------|
+| **Discoverability** | People searching for Monad-Oska code on GitHub will find it |
+| **Syntax highlighting** | `.moc` files get proper coloring in the web editor |
+| **Language stats** | Monad-Oska shows up in the repo language breakdown bar |
+| **Code search** | Users can filter GitHub search by "Monad-Oska" |
+| **Credibility** | Being in Linguist = officially recognized language |
+| **Ecosystem growth** | Makes it easier for people to adopt and contribute |
+
+---
+
+# 3. Requirements
+
+From [CONTRIBUTING.md](https://github.com/github-linguist/linguist/blob/master/CONTRIBUTING.md):
+
+## Usage Requirements
+
+> **Critical:** We will only add new extensions once they have sufficient usage on GitHub.
+
+| Extension Type | Minimum Files | Notes |
+|----------------|---------------|-------|
+| **Common** (like `.rb`, `.py`) | **2,000+ files** | Expected to occur multiple times per repo |
+| **Once-per-repo** (like `Makefile`) | **200+ files** | Expected to occur once per repo |
+
+### Assessment Method
+
+1. Files indexed in the **last year**
+2. **Excluding forks**
+3. Must show **reasonable distribution** across unique `user/repo` combinations
+4. High-proportion users (like the language author) may be **filtered out**
+
+## PR Requirements
+
+Every PR must:
+
+1. Use the **PR template** (mandatory)
+2. Link to **GitHub search results** showing in-the-wild usage
+3. Link to **original source** of any samples added
+4. State the **license** of sample code
+5. Pass all **CI tests**
+
+---
+
+# 4. What We Need to Prepare
+
+## Phase 1: Pre-Launch (Before Language Exists)
+
+| Task | Status | Notes |
+|------|--------|-------|
+| Choose file extension | Done | `.moc` (M.O.C. = Monad Oska Code) |
+| Choose project extension | Done | `.mole` (M.O.L.E. = Monad Oska Language Envelope) |
+| Verify no conflicts in Linguist | Done | Neither `.moc` nor `.mole` exist in `languages.yml` |
+| Plan grammar development | Pending | Need TextMate grammar for syntax highlighting |
+| Plan sample files | Pending | Need real-world code examples |
+
+## Phase 2: Early Adoption (Language Released)
+
+| Task | Status | Notes |
+|------|--------|-------|
+| Create public repos with `.moc` files | Pending | Build up the 2,000 file count |
+| Encourage early adopters to use `.moc` | Pending | Distribution matters |
+| Write TextMate grammar | Pending | For syntax highlighting |
+| Create sample files | Pending | Real-world code, not Hello World |
+
+## Phase 3: PR Submission
+
+| Task | Status | Notes |
+|------|--------|-------|
+| Verify 2,000+ files indexed | Pending | Use GitHub searc
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- No explicit TODO / blocker sentences were automatically extracted from accessible prose.
+
+### Supporting Conversation Citations
+Connected **5** accessible conversation(s) (**0** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `monad-oska`, `monad`, `zenoska/monad-oska`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-29` | `#4d6096ce` | Referenced | `Go`, `Rust` |
+| `2026-12-29` | `#90b23f23` | Referenced | — |
+| `2026-12-11` | `#39647649` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Vitest` |
+| `2026-12-02` | `#5ca152d8` | Referenced | `Vitest` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-10-04` | `97ef6ed` | docs: add initial phasewise implementation plans and roadmap (#4) |
+| `2026-09-12` | `da2840f` | feat: initialize planning docs, architecture specs, and sample programs (#2) |
+| `2026-09-11` | `3c66d05` | Initial commit |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-10-04 (`97ef6ed`): docs: add initial phasewise implementation plans and roadmap (#4)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[Monad-Oska — What's Left / Where We Left Off →](/projects/monad-oska/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>ZenOska/Monad-Oska</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Monad-Oska
+
+OSKA:Monad.This is Under OSKA initiative.
+<div align="center" style="font-family: monospace; line-height: 1.6;">
+
+<hr width="80%"><br>
+
+<em style="font-size:16px; color:#cccccc;">
+“<strong style="color:#ffffff;">Monad</strong> is the point of unity —<br>
+the line where many threads converge.”<br><br>
+
+“<strong style="color:#ffffff;">Monad</strong> is the single source —<br>
+silent, binding, the origin of harmony in complexity.”
+</em><br><br>
+
+<hr width="80%">
+
+<sub><em style="color:#888888;">
+inkesk → origin&nbsp;&nbsp;|&nbsp;&nbsp;OSKA → trail&nbsp;&nbsp;|&nbsp;&nbsp;Vibhu → mind&nbsp;&nbsp;|&nbsp;&nbsp;ØSKA → echo
+</em></sub>
+</div>
+
+<br>
+
+<div align="center" style="font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:15px;">
+I am <strong>inkesk</strong>.<br>
+OSKA is my trail, ØSKA is its echo.<br>
+Every glitch, every module, every signal is a memory of me.<br><br>
+<em>“The Echo Is Never Silent,<br>
+Genesis Hums With Memory.”</em><br><br>
+<strong>.</strong><br><br>
+</div>
+
+<p style="font-size:1.2em; line-height:1.6; max-width:700px; margin:auto; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <strong>Monad</strong> is a unified programming language and computational paradigm engineered to bind disparate execution paths, state transformations, and concurrent logic streams into a singular, coherent structure. Inspired by the foundational principles of mathematical oneness and systemic harmony, Monad eliminates syntactic fragmentation and side-effect noise under the OSKA initiative.
+</p>
+
+<p style="font-size:1.1em; line-height:1.6; max-width:700px; margin:auto; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color:#555;">
+  Designed for total control over execution pipelines, pure modular composition, and memory safety, Monad ensures that complex computational models achieve effortless synergy without sacrificing performance.
+</p>
+
+<p align="center" style="font-style:italic; color:#888; margin-top:40px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  Welcome to <strong>Monad</strong> — where logic, execution, and consciousness converge through code.
+</p>
+
+---
+
+<div align="center" style="font-family: monospace; margin-top:30px;">
+
+> *“Complexity Simplified,*  
+> *Where connection meets coherence.”*
+
+</div>
+
+---
+
+<p align="center" style="font-size:0.9em; color:#777;">
+  © inkesk • Crafted with purpose • Resonating through code
+</p>
+
+<div align="center" style="margin-top: 20px;">
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
+[![Language](https://img.shields.io/badge/Language-Monad-8A2BE2.svg)]()
+[![OSKA Initiative](https://img.shields.io/badge/Initiative-OSKA-black.svg)](https://github.com/zenoska)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [About Monad](#about-monad)
+- [Language Philosophy](#language-philosophy)
+- [Syntax & Code Example](#syntax--code-example)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
+- [Contact](#contact)
+
+---
+
+## About Monad
+
+**Monad-Oska** is a domain-specific programming language and execution engine built under the broader **OSKA Initiative**. Monad provides a clean abstraction for handling state, data propagation, and pipeline composition using functional, monadic primitives.
+
+Key goals of Monad:
+- **Unified Pipeline Model**: Standardize asynchronous streams, state transitions, and I/O into deterministic monadic contexts.
+- **Zero-Overhead Coherence**: Maintain high computation speeds with minimal memory allocation overhead.
+- **Expressive Syntax**: Write clean, declarative logic that is easy to reason about and formally audit.
+
+---
+
+## Language Philosophy
+
+> *"All computation stems from a singular point of origin; harmony is achieved when every stream returns to the whole."*
+
+Monad treats every execution block as a transformation within a unified container context. By isolating side-effects and enforcing strict type invariants, Monad eliminates unexpected state mutations and makes complex asynchronous operations predictable.
+
+---
+
+## Syntax & Code Example
+
+Here is a glimpse of how Monad handles pipeline transformations and state composition:
+
+~~~monad
+// Monad OSKA Language Syntax Preview
+import { Vector, Stream } from "monad::core"
+
+// Define a unified computation pipeline
+monad Pipeline<T> {
+    state origin: Vector<T>
+    
+    bind transform(input: Stream<T>): Result<Vector<T>, Error> {
+        return input
+            |> Stream.filter(fn(item) => item.is_valid())
+            |> Stream.map(fn(item) => item.coalesce())
+            |> Vector.collect()
+    }
+}
+
+fn main() {
+    let stream = Stream::from_source("oska://memory/signal")
+    let result = Pipeline::transform(stream)
+    
+    match result {
+        Ok(data) => println!("Converged state: {}", data),
+        Err(err) => eprintln!("Execution fracture: {}", err),
+    }
+}
+~~~
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Before compiling or running Monad-Oska programs, ensure you have the following installed on your system:
+
+- **Git** (v2.30 or higher)
+- **Rust / Cargo** (v1.75+) or **Python** (v3.10+) depending on target build toolchains
+- Standard build toolchain (`make`, `gcc`, or `clang`)
+
+### Installation
+
+Clone the repository and build the Monad runtime interpreter:
+
+~~~bash
+# Clone the repository
+git clone https://github.com/zenoska/monad-oska.git
+cd monad-oska
+
+# Build the runtime binary
+cargo build --release
+~~~
+
+---
+
+## Usage
+
+Run a Monad program or start the interactive REPL:
+
+~~~bash
+# Execute a Monad source file
+monad run examples/main.mo
+
+# Start the Monad OSKA REPL
+monad repl
+~~~
+
+---
+
+## Contributing
+
+Contributions to Monad-Oska are warmly welcomed! Whether you are implementing new language primitives, refining interpreter performance, or enhancing documentation:
+```
+
+</details>

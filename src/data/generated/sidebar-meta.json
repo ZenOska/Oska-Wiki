@@ -1,0 +1,106 @@
+{
+  "recentProjects": [
+    {
+      "id": "homelab-skill",
+      "name": "HomeLab-Skill",
+      "category": "eozkahq",
+      "pushed": "2026-12-30"
+    },
+    {
+      "id": "autodeploy",
+      "name": "AutoDeploy",
+      "category": "eozkahq",
+      "pushed": "2026-12-30"
+    },
+    {
+      "id": "lens",
+      "name": "Lens",
+      "category": "eozkahq",
+      "pushed": "2026-12-30"
+    },
+    {
+      "id": "vibhu-oska",
+      "name": "Vibhu-Oska",
+      "category": "oska",
+      "pushed": "2026-12-30"
+    },
+    {
+      "id": "nous-oska",
+      "name": "Nous-Oska",
+      "category": "oska",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "beam",
+      "name": "beam",
+      "category": "independent",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "codeatlas",
+      "name": "CodeAtlas",
+      "category": "eozkahq",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "karionoska-ce",
+      "name": "KarionOska-CE",
+      "category": "oska",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "karion-oska",
+      "name": "Karion-Oska",
+      "category": "oska",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "alisa",
+      "name": "Alisa",
+      "category": "independent",
+      "pushed": "2026-12-29"
+    },
+    {
+      "id": "edge",
+      "name": "Edge",
+      "category": "eozkahq",
+      "pushed": "2026-12-28"
+    },
+    {
+      "id": "decipher",
+      "name": "Decipher",
+      "category": "eozkahq",
+      "pushed": "2026-12-28"
+    }
+  ],
+  "platformsNav": [
+    {
+      "slug": "unspecified",
+      "label": "Unspecified / Scaffold (9)"
+    },
+    {
+      "slug": "python",
+      "label": "Python (7)"
+    },
+    {
+      "slug": "typescript",
+      "label": "TypeScript (4)"
+    },
+    {
+      "slug": "go",
+      "label": "Go (3)"
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript (2)"
+    },
+    {
+      "slug": "shell",
+      "label": "Shell (1)"
+    },
+    {
+      "slug": "rust",
+      "label": "Rust (1)"
+    }
+  ]
+}

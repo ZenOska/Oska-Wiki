@@ -1,0 +1,40 @@
+{
+  "id": "alisa",
+  "name": "Alisa",
+  "summary": "ALISA OS (Artificial Lifeform & Integrated Super-Assistant)",
+  "category": "independent",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/Alisa",
+  "repoUrl": "https://github.com/ZenOska/Alisa",
+  "visibility": "private",
+  "found": true,
+  "status": "active",
+  "health": "healthy",
+  "stage": "CI-Backed Active Build",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-12-29 (`be0171e`): Merge pull request #1071 from ZenOska/feat/gap-18-interactive-canvas-xyflow",
+  "currentFocus": "CI-Backed Active Build",
+  "whereWorkStopped": "Last commit on `main` was `be0171e` (2026-12-29): \"Merge pull request #1071 from ZenOska/feat/gap-18-interactive-canvas-xyflow\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Clarify and commit an explicit software license.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "Python"
+  ],
+  "defaultBranch": "main",
+  "license": "Not specified",
+  "pushedAt": "2026-12-29T20:37:03Z",
+  "updatedAt": "2026-11-11T17:03:25Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Alisa",
+    "sourceUrl": "https://github.com/ZenOska/Alisa",
+    "sourceFile": "README + 11 /docs + 6 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.776Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}
