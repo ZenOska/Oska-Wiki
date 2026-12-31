@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "pages": [
+    {
+      "id": "oska-engineering-playbook",
+      "title": "OSKA Engineering Playbook",
+      "icon": "book",
+      "group": "Playbooks",
+      "summary": "Living team guide for branching, slash-command docs, task triage, and public vs private boundaries.",
+      "projectId": "",
+      "linkedProjectIds": [],
+      "topics": ["playbook", "workflow", "governance"],
+      "tags": ["playbook", "workflow", "governance"],
+      "linkedResourceIds": ["skill-impeccable", "spec-wcag-22"],
+      "linkedPageIds": ["decidenso-architecture-notes", "vibhu-oska-worker-notes"],
+      "pinned": true,
+      "locked": false,
+      "visibility": "public",
+      "createdAt": "2026-12-31T16:00:00Z",
+      "updatedAt": "2026-12-31T16:00:00Z",
+      "updatedBy": "inkesk"
+    },
+    {
+      "id": "decidenso-architecture-notes",
+      "title": "Decidenso — Architecture & Choice Notes",
+      "icon": "layers",
+      "group": "Architecture",
+      "summary": "Working design notebook for Decidenso (The Weight Of Choosing) covering core entities and open questions.",
+      "projectId": "decidenso",
+      "linkedProjectIds": ["decidenso", "edge"],
+      "topics": ["decidenso", "architecture", "decision-theory"],
+      "tags": ["decidenso", "architecture", "decision-theory"],
+      "linkedResourceIds": ["paper-dpo-2023", "paper-constitutional-ai"],
+      "linkedPageIds": ["oska-engineering-playbook"],
+      "pinned": true,
+      "locked": false,
+      "visibility": "team",
+      "createdAt": "2026-12-31T16:05:00Z",
+      "updatedAt": "2026-12-31T16:05:00Z",
+      "updatedBy": "inkesk"
+    },
+    {
+      "id": "vibhu-oska-worker-notes",
+      "title": "Vibhu-Oska — Worker Scaling & Eval Log",
+      "icon": "flask",
+      "group": "Research Notes",
+      "summary": "Structured experiment notes tracking Worker A evaluation baselines and next-step Worker B–D training.",
+      "projectId": "vibhu-oska",
+      "linkedProjectIds": ["vibhu-oska", "nous-oska"],
+      "topics": ["vibhu", "llm-training", "evals", "rag"],
+      "tags": ["vibhu", "llm-training", "evals", "rag"],
+      "linkedResourceIds": ["paper-attention-2017", "paper-dpo-2023", "paper-rag-2020"],
+      "linkedPageIds": ["oska-engineering-playbook"],
+      "pinned": false,
+      "locked": false,
+      "visibility": "team",
+      "createdAt": "2026-12-31T16:10:00Z",
+      "updatedAt": "2026-12-31T16:10:00Z",
+      "updatedBy": "inkesk"
+    }
+  ]
+}
