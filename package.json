@@ -1,0 +1,39 @@
+{
+  "name": "zenoska-info-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted project knowledge hub for OSKA, eOzkahq, and Independent projects.",
+  "scripts": {
+    "dev": "node scripts/build-ide-bundle.mjs && astro dev",
+    "start": "node scripts/build-ide-bundle.mjs && astro dev",
+    "build": "node scripts/build-ide-bundle.mjs && astro build",
+    "build:public": "cross-env BUILD_VISIBILITY=public node scripts/build-ide-bundle.mjs && cross-env BUILD_VISIBILITY=public astro build",
+    "build:team": "cross-env BUILD_VISIBILITY=team node scripts/build-ide-bundle.mjs && cross-env BUILD_VISIBILITY=team astro build",
+    "preview": "astro preview",
+    "serve": "node server/index.mjs",
+    "test": "node --test tests/server.test.mjs",
+    "check": "astro check",
+    "bundle": "node scripts/build-ide-bundle.mjs",
+    "import:github": "node scripts/import-github.mjs",
+    "import:dry-run": "node scripts/import-github.mjs --dry-run",
+    "rbac:bootstrap": "node scripts/bootstrap-rbac.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.32.0",
+    "@milkdown/crepe": "^7.28.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "astro": "^5.4.0",
+    "cytoscape": "^3.30.4",
+    "mermaid": "^13.0.0",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.13.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.7.3"
+  }
+}

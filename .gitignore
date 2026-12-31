@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.cache/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Runtime RBAC state (salted hashes, sessions, audit logs, one-time setup artifacts)
+data/auth-runtime/
+bootstrap-secrets.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
