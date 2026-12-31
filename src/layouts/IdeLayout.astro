@@ -566,14 +566,17 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`;
                   <option value="low">Low</option>
                 </select>
               </div>
-              <div class="form-field"><label>Assignee</label><select class="ide-select" name="assignee" id="task-edit-assignee-select"></select></div>
+              <div class="form-field" style="grid-column:1 / -1;">
+                <label>Assignees (select one or more)</label>
+                <div id="task-edit-assignees-box" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;"></div>
+              </div>
             </div>
             <label class="ide-check"><input type="checkbox" name="starred" /><span>Starred (high focus)</span></label>
           </div>
           <div class="modal-footer">
             <button type="button" id="task-editor-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
             <div class="modal-footer__right">
-              <button type="submit" class="ide-btn ide-btn--primary">Save Task</button>
+              <button type="submit" id="task-editor-submit-btn" class="ide-btn ide-btn--primary">Save Task</button>
             </div>
           </div>
         </form>

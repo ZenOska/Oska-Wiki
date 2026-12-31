@@ -61,6 +61,17 @@ function priorityRank(p: TaskPriority): number {
   return 0;
 }
 
+function getAssignees(t: TaskItem): string[] {
+  if (Array.isArray(t.assignees) && t.assignees.length > 0) return t.assignees.filter(Boolean);
+  return t.assignee ? [t.assignee] : [];
+}
+
+function renderAssigneeChips(t: TaskItem): string {
+  const list = getAssignees(t);
+  if (list.length === 0) return '';
+  return list.map((u) => `<span class="task-assignee mono">@${esc(u)}</span>`).join('');
+}
+
 function priorityBadge(p: TaskPriority): string {
   if (!p || p === 'none') return '';
   const tone = p === 'high' ? 'warn' : p === 'medium' ? 'accent' : 'muted';
@@ -109,7 +120,7 @@ function renderTaskRow(
           ${dueBadge(t.dueDate, t.completed)}
           ${priorityBadge(t.priority)}
           ${subs.length ? `<span class="task-sub-count mono">${ICONS.checkSquare} ${subsDone}/${subs.length}</span>` : ''}
-          ${t.assignee ? `<span class="task-assignee mono">@${esc(t.assignee)}</span>` : ''}
+          ${renderAssigneeChips(t)}
           ${opts.showListChip && list ? `<span class="task-list-chip"><span class="res-color-dot" style="background:var(--grp-${esc(list.color)});"></span>${esc(list.name)}</span>` : ''}
           ${opts.showProjectChip && proj ? `<button type="button" class="res-proj-chip" data-open-project-tab="${esc(proj.id)}" data-target-section="tasks" data-stop-prop="1" title="Open ${esc(proj.name)} Tasks"><span class="status-dot status-dot--${esc(proj.health)}"></span><span>${esc(proj.name)}</span><span class="res-proj-chip__arrow">↗</span></button>` : ''}
         </div>
@@ -183,7 +194,7 @@ export function renderProjectPinnedTasksCard(project: IdeProject, tasksState: Ta
               <div class="proj-pin-row__meta">
                 ${subs.length ? `<span class="task-sub-count mono">${subsDone}/${subs.length}</span>` : ''}
                 ${dueBadge(t.dueDate, false)}
-                ${t.assignee ? `<span class="task-assignee mono">@${esc(t.assignee)}</span>` : ''}
+                ${renderAssigneeChips(t)}
                 <button type="button" class="res-star-btn ${t.starred ? 'is-starred' : ''}" data-task-star="${esc(t.id)}" aria-label="Toggle star">${t.starred ? ICONS.starFilled : ICONS.star}</button>
               </div>
             </div>`;
@@ -304,10 +315,10 @@ export function renderTasksHubView(
     if (ui.activeView === '__today__' && (!t.dueDate || t.dueDate > today)) return false;
     if (!ui.activeView.startsWith('__') && t.listId !== ui.activeView) return false;
     if (ui.projectFilter && t.projectId !== ui.projectFilter) return false;
-    if (ui.assigneeFilter && t.assignee !== ui.assigneeFilter) return false;
+    if (ui.assigneeFilter && !getAssignees(t).includes(ui.assigneeFilter)) return false;
     if (q) {
       const pName = t.projectId ? projById.get(t.projectId)?.name || '' : '';
-      const hay = `${t.title} ${t.notes} ${t.assignee} ${pName} ${(t.subtasks || []).map((s) => s.title).join(' ')}`.toLowerCase();
+      const hay = `${t.title} ${t.notes} ${getAssignees(t).join(' ')} ${pName} ${(t.subtasks || []).map((s) => s.title).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -331,6 +342,7 @@ export function renderTasksHubView(
           <button type="button" class="${ui.viewMode === 'board' ? 'is-active' : ''}" data-task-view-mode="board" title="Notion-style Kanban Board">${ICONS.columns} Board</button>
         </div>
         <button type="button" class="ide-btn ide-btn--bordered" data-task-new-list>${ICONS.plus} New List</button>
+        <button type="button" class="ide-btn ide-btn--primary" data-task-new-open>${ICONS.plus} New Task</button>
       </div>
     </header>
 
@@ -401,38 +413,6 @@ export function renderTasksHubView(
           </div>
         </div>` : ''}
 
-        <!-- Fast Inline Composer -->
-        <div class="task-composer-card">
-          <form class="task-composer-form" data-full-add-task>
-            <div class="task-composer-top">
-              <span class="task-quick-add__plus" aria-hidden="true">${ICONS.plus}</span>
-              <input type="text" name="title" class="task-quick-add__input" placeholder="Add a task… (Enter to save)" maxlength="220" required />
-              <button type="submit" class="ide-btn ide-btn--primary">Add Task</button>
-            </div>
-            <div class="task-composer-fields">
-              <select class="ide-select" name="listId" aria-label="List">
-                ${tasksState.lists.map((l) => `<option value="${esc(l.id)}" ${l.id === defaultListId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
-              </select>
-              <select class="ide-select" name="projectId" aria-label="Link project">
-                <option value="">No project link</option>
-                ${projects.map((p) => `<option value="${esc(p.id)}" ${ui.projectFilter === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
-              </select>
-              <input type="date" name="dueDate" class="ide-input" style="height:30px;width:146px;" aria-label="Due date" />
-              <select class="ide-select" name="priority" aria-label="Priority">
-                <option value="none">No priority</option>
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
-              </select>
-              <select class="ide-select" name="assignee" aria-label="Assignee">
-                <option value="">Unassigned</option>
-                ${principals.map((u) => `<option value="${esc(u.id)}">@${esc(u.id)}</option>`).join('')}
-              </select>
-              <label class="ide-check" style="margin-left:auto;"><input type="checkbox" name="starred" ${ui.activeView === '__starred__' ? 'checked' : ''} /><span>Star</span></label>
-            </div>
-          </form>
-        </div>
-
         <div class="res-toolbar">
           <input type="search" class="ide-input" style="flex:1;min-width:190px;height:32px;" data-task-search placeholder="Search tasks, subtasks, notes, or projects…" value="${esc(ui.search)}" />
           <select class="ide-select" data-task-assignee aria-label="Filter by assignee">
@@ -476,7 +456,7 @@ export function renderTasksHubView(
                             ${dueBadge(t.dueDate, false)}
                             ${priorityBadge(t.priority)}
                             ${subs.length ? `<span class="task-sub-count mono">${subsDone}/${subs.length}</span>` : ''}
-                            ${t.assignee ? `<span class="task-assignee mono">@${esc(t.assignee)}</span>` : ''}
+                            ${renderAssigneeChips(t)}
                             ${proj ? `<button type="button" class="res-proj-chip" data-open-project-tab="${esc(proj.id)}" data-target-section="tasks"><span>${esc(proj.name)}</span><span class="res-proj-chip__arrow">↗</span></button>` : ''}
                           </div>
                         </article>`;

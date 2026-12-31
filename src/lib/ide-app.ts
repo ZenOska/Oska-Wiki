@@ -919,33 +919,47 @@ export function bootIdeApp(bundle: IdeBundle) {
     showToast(`Added task: ${title.slice(0, 48)}`);
   }
 
-  function openTaskEditorModal(taskId: string) {
-    const t = state.tasksState.items.find((x) => x.id === taskId);
-    if (!t) return;
+  function openTaskEditorModal(taskId?: string) {
+    const t = taskId ? state.tasksState.items.find((x) => x.id === taskId) : undefined;
+    const isCreate = !t;
     elTaskEditorForm.reset();
-    (elTaskEditorForm.elements.namedItem('taskId') as HTMLInputElement).value = t.id;
-    (elTaskEditorForm.elements.namedItem('title') as HTMLInputElement).value = t.title;
-    (elTaskEditorForm.elements.namedItem('notes') as HTMLTextAreaElement).value = t.notes || '';
-    (elTaskEditorForm.elements.namedItem('dueDate') as HTMLInputElement).value = t.dueDate || '';
-    const priSel = elTaskEditorForm.elements.namedItem('priority') as HTMLSelectElement;
-    priSel.value = t.priority || 'none';
-    (elTaskEditorForm.elements.namedItem('starred') as HTMLInputElement).checked = Boolean(t.starred);
+    const modalTitle = elTaskEditorBackdrop.querySelector('.modal-title');
+    if (modalTitle) modalTitle.textContent = isCreate ? 'New Task' : 'Edit Task';
+    const subBtn = document.getElementById('task-editor-submit-btn');
+    if (subBtn) subBtn.textContent = isCreate ? 'Create Task' : 'Save Task';
 
+    (elTaskEditorForm.elements.namedItem('taskId') as HTMLInputElement).value = t?.id || '';
+    (elTaskEditorForm.elements.namedItem('title') as HTMLInputElement).value = t?.title || '';
+    (elTaskEditorForm.elements.namedItem('notes') as HTMLTextAreaElement).value = t?.notes || '';
+    (elTaskEditorForm.elements.namedItem('dueDate') as HTMLInputElement).value = t?.dueDate || '';
+    const priSel = elTaskEditorForm.elements.namedItem('priority') as HTMLSelectElement;
+    priSel.value = t?.priority || 'none';
+    (elTaskEditorForm.elements.namedItem('starred') as HTMLInputElement).checked = t ? Boolean(t.starred) : tasksUi.activeView === '__starred__';
+
+    const defaultList = t?.listId || (!tasksUi.activeView.startsWith('__') ? tasksUi.activeView : state.tasksState.lists[0]?.id || 'my-tasks');
     const listSel = document.getElementById('task-edit-list-select') as HTMLSelectElement;
-    listSel.innerHTML = state.tasksState.lists.map((l) => `<option value="${esc(l.id)}" ${t.listId === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
+    listSel.innerHTML = state.tasksState.lists.map((l) => `<option value="${esc(l.id)}" ${defaultList === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
+    const defaultProj = t?.projectId ?? tasksUi.projectFilter ?? '';
     const projSel = document.getElementById('task-edit-project-select') as HTMLSelectElement;
     projSel.innerHTML = '<option value="">No project link</option>' +
-      getOrderedProjects().map((p) => `<option value="${esc(p.id)}" ${t.projectId === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.categoryLabel)})</option>`).join('');
-    const assSel = document.getElementById('task-edit-assignee-select') as HTMLSelectElement;
-    assSel.innerHTML = '<option value="">Unassigned</option>' +
-      bundle.principals.map((u) => `<option value="${esc(u.id)}" ${t.assignee === u.id ? 'selected' : ''}>@${esc(u.id)}</option>`).join('');
+      getOrderedProjects().map((p) => `<option value="${esc(p.id)}" ${defaultProj === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.categoryLabel)})</option>`).join('');
+
+    const currentAssignees = new Set(
+      t ? (Array.isArray(t.assignees) && t.assignees.length ? t.assignees : (t.assignee ? [t.assignee] : [])) : []
+    );
+    const assBox = document.getElementById('task-edit-assignees-box');
+    if (assBox) {
+      assBox.innerHTML = bundle.principals.map((u) => {
+        const checked = currentAssignees.has(u.id) ? 'checked' : '';
+        return `<label class="ide-check" style="padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;cursor:pointer;"><input type="checkbox" name="assignees" value="${esc(u.id)}" ${checked} /><span>@${esc(u.id)}</span></label>`;
+      }).join('');
+    }
 
     elTaskEditorBackdrop.hidden = false;
     enhanceSelects(elTaskEditorForm);
     syncCustomSelect(listSel);
     syncCustomSelect(projSel);
     syncCustomSelect(priSel);
-    syncCustomSelect(assSel);
     (elTaskEditorForm.elements.namedItem('title') as HTMLInputElement).focus();
   }
 
@@ -1210,6 +1224,9 @@ export function bootIdeApp(bundle: IdeBundle) {
     });
     rootEl.querySelectorAll<HTMLButtonElement>('[data-task-new-list]').forEach((b) => {
       b.addEventListener('click', () => openTaskListEditorModal());
+    });
+    rootEl.querySelectorAll<HTMLButtonElement>('[data-task-new-open]').forEach((b) => {
+      b.addEventListener('click', () => openTaskEditorModal());
     });
     rootEl.querySelectorAll<HTMLButtonElement>('[data-task-edit-list]').forEach((b) => {
       b.addEventListener('click', () => openTaskListEditorModal(b.dataset.taskEditList!));
@@ -4795,17 +4812,55 @@ export function bootIdeApp(bundle: IdeBundle) {
     e.preventDefault();
     const fd = new FormData(elTaskEditorForm);
     const id = String(fd.get('taskId') || '');
+    const title = String(fd.get('title') || '').trim().slice(0, 220);
+    if (!title) return;
+    const assignees = fd.getAll('assignees').map((v) => String(v).trim()).filter(Boolean);
+    const notes = String(fd.get('notes') || '').trim().slice(0, 2000);
+    const listId = String(fd.get('listId') || state.tasksState.lists[0]?.id || 'my-tasks');
+    const projectId = String(fd.get('projectId') || '');
+    const dueDate = String(fd.get('dueDate') || '');
+    const priority = (String(fd.get('priority') || 'none') as TaskPriority);
+    const starred = fd.get('starred') === 'on';
+    const now = new Date().toISOString();
+
+    if (!id) {
+      state.tasksState.items.unshift({
+        id: `task-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        listId,
+        title,
+        notes,
+        completed: false,
+        completedAt: '',
+        starred,
+        dueDate,
+        priority,
+        assignee: assignees[0] || '',
+        assignees,
+        projectId,
+        subtasks: [],
+        order: 0,
+        createdAt: now,
+        updatedAt: now,
+      });
+      closeActiveSelect(false);
+      elTaskEditorBackdrop.hidden = true;
+      commitTasksChange();
+      showToast('Task created & synced with team');
+      return;
+    }
+
     const t = state.tasksState.items.find((x) => x.id === id);
     if (!t) return;
-    t.title = String(fd.get('title') || t.title).trim().slice(0, 220);
-    t.notes = String(fd.get('notes') || '').trim().slice(0, 2000);
-    t.listId = String(fd.get('listId') || t.listId);
-    t.projectId = String(fd.get('projectId') || '');
-    t.dueDate = String(fd.get('dueDate') || '');
-    t.priority = (String(fd.get('priority') || 'none') as TaskPriority);
-    t.assignee = String(fd.get('assignee') || '');
-    t.starred = fd.get('starred') === 'on';
-    t.updatedAt = new Date().toISOString();
+    t.title = title;
+    t.notes = notes;
+    t.listId = listId;
+    t.projectId = projectId;
+    t.dueDate = dueDate;
+    t.priority = priority;
+    t.assignee = assignees[0] || '';
+    t.assignees = assignees;
+    t.starred = starred;
+    t.updatedAt = now;
     closeActiveSelect(false);
     elTaskEditorBackdrop.hidden = true;
     commitTasksChange();

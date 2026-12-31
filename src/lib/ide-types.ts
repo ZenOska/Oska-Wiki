@@ -367,6 +367,7 @@ export interface TaskItem {
   dueDate: string; // YYYY-MM-DD or ''
   priority: TaskPriority;
   assignee: string;
+  assignees?: string[];
   projectId: string;
   subtasks: TaskSubtask[];
   order: number;
