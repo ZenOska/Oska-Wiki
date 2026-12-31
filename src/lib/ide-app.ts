@@ -1502,11 +1502,25 @@ export function bootIdeApp(bundle: IdeBundle) {
       const r = await fetch('/api/feed');
       if (r.ok && r.headers.get('content-type')?.includes('json')) {
         feedCache = (await r.json()) as FeedPayload;
-      } else if (!feedCache) {
-        feedCache = buildFallbackFeedFromBundle(bundle, getOrderedProjects());
+      } else {
+        const snap = await fetch('/data/feed.json');
+        if (snap.ok && snap.headers.get('content-type')?.includes('json')) {
+          feedCache = (await snap.json()) as FeedPayload;
+        } else if (!feedCache) {
+          feedCache = buildFallbackFeedFromBundle(bundle, getOrderedProjects());
+        }
       }
     } catch {
-      if (!feedCache) feedCache = buildFallbackFeedFromBundle(bundle, getOrderedProjects());
+      try {
+        const snap = await fetch('/data/feed.json');
+        if (snap.ok && snap.headers.get('content-type')?.includes('json')) {
+          feedCache = (await snap.json()) as FeedPayload;
+        } else if (!feedCache) {
+          feedCache = buildFallbackFeedFromBundle(bundle, getOrderedProjects());
+        }
+      } catch {
+        if (!feedCache) feedCache = buildFallbackFeedFromBundle(bundle, getOrderedProjects());
+      }
     } finally {
       feedLoading = false;
       const ft = findTab('feed');
@@ -1528,10 +1542,10 @@ export function bootIdeApp(bundle: IdeBundle) {
       const r = await fetch('/api/feed/refresh', { method: 'POST', headers });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) {
-        showToast(d.error || `Feed sync failed (${r.status})`);
+        showToast(d.error || (r.status === 404 ? 'Connect a GitHub PAT in /connectors or set GITHUB_TOKEN in Vercel env.' : `Feed sync failed (${r.status})`));
       } else if (d.feed) {
         feedCache = d.feed as FeedPayload;
-        showToast(`Synced ${d.fetched ?? 0} live GitHub events`);
+        showToast(`Synced ${d.fetched ?? 0} live GitHub events${d.persisted === false ? ' (in-memory)' : ''}`);
       }
     } catch {
       showToast('Live sync requires the Node server (pnpm serve)');
@@ -4896,8 +4910,14 @@ export function bootIdeApp(bundle: IdeBundle) {
     .then((r) => (r.ok ? r.json() : null))
     .then(async (data) => {
       if (!data) return;
-      serverAvailable = true;
       serverGithubConfigured = !!data.serverGithubConfigured;
+      if (data.persistenceMode === 'browser-local') {
+        serverAvailable = false;
+        authUser = null;
+        updateAuthButton();
+        return;
+      }
+      serverAvailable = true;
       authUser = data.authenticated ? data.user : null;
       updateAuthButton();
       if (authUser?.mustResetPasswordOnFirstLogin) openAuthModal(true);

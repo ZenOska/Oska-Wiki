@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createFeedService } from '../server/feed.mjs';
 
 const ROOT = process.cwd();
 const readJson = (p, fb) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')) : fb);
@@ -915,5 +916,22 @@ const bundle = {
 const outPath = path.join(ROOT, 'src/data/generated/ide-bundle.json');
 fs.writeFileSync(outPath, JSON.stringify(bundle), 'utf8');
 const indexKB = (fs.statSync(outPath).size / 1024).toFixed(1);
+
+// Emit build-time static feed + PR/issue tracker snapshot so Vercel/static hosts load real data with zero 404s
+const feedSvc = createFeedService({
+  rootDir: ROOT,
+  bundlePath: outPath,
+  cachePath: path.join(ROOT, 'src/data/generated/github-feed-cache.json'),
+});
+const feedSnapshot = feedSvc.buildFeedPayload({
+  publicOnly: buildVisibility === 'public',
+  viewerId: null,
+  viewerRole: 'guest',
+});
+const feedOutPath = path.join(ROOT, 'public/data/feed.json');
+fs.mkdirSync(path.dirname(feedOutPath), { recursive: true });
+fs.writeFileSync(feedOutPath, JSON.stringify(feedSnapshot), 'utf8');
+const feedKB = (fs.statSync(feedOutPath).size / 1024).toFixed(1);
+
 const grpSummary = defaultTaxonomy.groups.map((g) => `${g.label}=${g.projectIds.length}`).join(', ');
-console.log(`[OK] v6 bundle (${buildVisibility}): ${coreProjects.length} projects (${grpSummary}), ${totalDocsAnalyzed}/${totalDocsDiscovered} *.md docs, core index = ${indexKB} KB, lazy JSONs = ${coreProjects.length}, remaining candidates = ${remainingCandidates.length}.`);
+console.log(`[OK] v6 bundle (${buildVisibility}): ${coreProjects.length} projects (${grpSummary}), ${totalDocsAnalyzed}/${totalDocsDiscovered} *.md docs, core index = ${indexKB} KB, feed snapshot = ${feedKB} KB, lazy JSONs = ${coreProjects.length}, remaining candidates = ${remainingCandidates.length}.`);
