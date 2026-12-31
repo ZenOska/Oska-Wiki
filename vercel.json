@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/**/*.mjs": {
-      "includeFiles": "{src/data/**,server/feed.mjs}",
+      "includeFiles": "{src/data/**,server/*.mjs,server/schema.sql}",
       "maxDuration": 30
     }
   },

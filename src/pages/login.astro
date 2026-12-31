@@ -1,0 +1,508 @@
+---
+title: 'Sign in — OSKA Wiki'
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in — OSKA Wiki</title>
+    <link rel="icon" href="/oska-wiki-logo.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --card-bg: rgba(13, 20, 26, 0.72);
+        --card-border: rgba(255, 255, 255, 0.14);
+        --card-text: #f3f6f8;
+        --card-muted: rgba(226, 234, 240, 0.76);
+        --input-bg: rgba(8, 13, 18, 0.62);
+        --input-border: rgba(255, 255, 255, 0.16);
+        --input-focus: #86efac;
+        --accent: #2f855a;
+        --accent-hover: #276749;
+        --accent-text: #f8fafc;
+        --scrim: linear-gradient(115deg, rgba(6, 12, 16, 0.56) 0%, rgba(8, 16, 22, 0.28) 48%, rgba(6, 12, 16, 0.62) 100%);
+        --hero-text: #f8fafc;
+        --hero-muted: rgba(235, 242, 245, 0.82);
+        --danger: #fca5a5;
+        --danger-bg: rgba(127, 29, 29, 0.45);
+        --pill-bg: rgba(15, 23, 30, 0.55);
+      }
+
+      html[data-theme="light"] {
+        --card-bg: rgba(255, 255, 255, 0.78);
+        --card-border: rgba(15, 23, 30, 0.12);
+        --card-text: #10201d;
+        --card-muted: rgba(26, 46, 41, 0.72);
+        --input-bg: rgba(255, 255, 255, 0.86);
+        --input-border: rgba(16, 32, 29, 0.18);
+        --input-focus: #2f855a;
+        --accent: #1f6f54;
+        --accent-hover: #175440;
+        --accent-text: #ffffff;
+        --scrim: linear-gradient(115deg, rgba(242, 246, 244, 0.22) 0%, rgba(242, 246, 244, 0.08) 45%, rgba(238, 244, 241, 0.42) 100%);
+        --hero-text: #0f241f;
+        --hero-muted: rgba(15, 36, 31, 0.82);
+        --danger: #991b1b;
+        --danger-bg: rgba(254, 226, 226, 0.85);
+        --pill-bg: rgba(255, 255, 255, 0.68);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        color: var(--card-text);
+        background: #0d161b;
+      }
+
+      .login-stage {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(360px, 440px);
+        align-items: center;
+        gap: clamp(24px, 5vw, 72px);
+        padding: clamp(24px, 5vw, 64px);
+        overflow: hidden;
+      }
+
+      .login-bg {
+        position: fixed;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        transition: opacity 0.45s ease;
+        transform: scale(1.015);
+      }
+      .login-bg--dark {
+        background-image: url('/images/login-nature-dark.jpg');
+        opacity: 1;
+      }
+      .login-bg--light {
+        background-image: url('/images/login-nature-light.jpg');
+        opacity: 0;
+      }
+      html[data-theme="light"] .login-bg--dark { opacity: 0; }
+      html[data-theme="light"] .login-bg--light { opacity: 1; }
+
+      .login-scrim {
+        position: fixed;
+        inset: 0;
+        background: var(--scrim);
+        pointer-events: none;
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--card-border);
+        background: var(--pill-bg);
+        color: var(--card-text);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .theme-toggle:hover { transform: translateY(-1px); }
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--input-focus);
+        outline-offset: 2px;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 10;
+        max-width: 560px;
+        color: var(--hero-text);
+      }
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-logo--light { display: none; }
+      html[data-theme="light"] .brand-logo--dark { display: none; }
+      html[data-theme="light"] .brand-logo--light { display: block; }
+      .brand-name {
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .hero-title {
+        margin: 0 0 14px;
+        font-size: clamp(2rem, 3.8vw, 3.15rem);
+        font-weight: 650;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        text-shadow: 0 1px 18px rgba(0, 0, 0, 0.22);
+      }
+      html[data-theme="light"] .hero-title { text-shadow: none; }
+      .hero-sub {
+        margin: 0 0 28px;
+        font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+        line-height: 1.6;
+        color: var(--hero-muted);
+        max-width: 44ch;
+      }
+      .hero-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--card-border);
+        background: var(--pill-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-size: 12px;
+        color: var(--hero-muted);
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #4ade80;
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+      }
+
+      .login-card {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        padding: 32px 30px 26px;
+        border-radius: 18px;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        backdrop-filter: blur(22px) saturate(135%);
+        -webkit-backdrop-filter: blur(22px) saturate(135%);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+      }
+      .card-title {
+        margin: 0 0 6px;
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .card-sub {
+        margin: 0 0 22px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--card-muted);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .field label {
+        font-size: 12.5px;
+        font-weight: 550;
+        color: var(--card-muted);
+      }
+      .field input {
+        width: 100%;
+        height: 42px;
+        padding: 0 13px;
+        border-radius: 10px;
+        border: 1px solid var(--input-border);
+        background: var(--input-bg);
+        color: var(--card-text);
+        font-size: 14px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .field input::placeholder { color: var(--card-muted); opacity: 0.55; }
+      .field input:focus {
+        outline: none;
+        border-color: var(--input-focus);
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+      }
+
+      .submit-btn {
+        width: 100%;
+        height: 43px;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      }
+      .submit-btn:hover { background: var(--accent-hover); }
+      .submit-btn:active { transform: translateY(1px); }
+      .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+      .submit-btn:focus-visible {
+        outline: 2px solid var(--input-focus);
+        outline-offset: 2px;
+      }
+
+      .error-box {
+        margin: 0 0 12px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: var(--danger-bg);
+        color: var(--danger);
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .card-footer {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--card-border);
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--card-muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .card-footer code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+      }
+
+      @media (max-width: 860px) {
+        .login-stage {
+          grid-template-columns: 1fr;
+          align-content: center;
+          gap: 28px;
+          padding: 72px 20px 32px;
+        }
+        .hero-copy { max-width: 460px; margin: 0 auto; text-align: center; }
+        .login-card { max-width: 440px; margin: 0 auto; padding: 26px 22px 22px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .login-bg, .theme-toggle, .submit-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-bg login-bg--dark" aria-hidden="true"></div>
+    <div class="login-bg login-bg--light" aria-hidden="true"></div>
+    <div class="login-scrim" aria-hidden="true"></div>
+
+    <button type="button" class="theme-toggle" id="login-theme-toggle" aria-label="Toggle color theme">
+      <span id="login-theme-label">Morning</span>
+    </button>
+
+    <main class="login-stage">
+      <section class="hero-copy" aria-label="OSKA Wiki introduction">
+        <div class="brand-lockup">
+          <img src="/oska-wiki-logo.svg" alt="" class="brand-logo brand-logo--dark" />
+          <img src="/oska-wiki-logo-light.svg" alt="" class="brand-logo brand-logo--light" />
+          <span class="brand-name">OSKA Wiki</span>
+        </div>
+        <h1 class="hero-title">Where our engineering memory lives.</h1>
+        <p class="hero-sub">
+          A calm, private hub for every repository, research paper, handoff note, task, and PR tracker across the team.
+        </p>
+        <div class="hero-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Protected workspace · Authorized RBAC accounts only</span>
+        </div>
+      </section>
+
+      <section class="login-card" aria-labelledby="login-heading">
+        <div id="signin-view">
+          <h2 class="card-title" id="login-heading">Sign in</h2>
+          <p class="card-sub">Use your OSKA Wiki account credentials to continue.</p>
+
+          <div class="error-box" id="login-error" role="alert" hidden></div>
+
+          <form id="login-form" autocomplete="on">
+            <div class="field">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="inkesk" required autofocus />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </div>
+            <button type="submit" class="submit-btn" id="login-submit">Continue to OSKA Wiki</button>
+          </form>
+        </div>
+
+        <div id="reset-view" hidden>
+          <h2 class="card-title">Set a new password</h2>
+          <p class="card-sub">First-time sign-in requires choosing a personal password (at least 12 characters).</p>
+
+          <div class="error-box" id="reset-error" role="alert" hidden></div>
+
+          <form id="reset-form">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters" required />
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Re-enter new password" required />
+            </div>
+            <button type="submit" class="submit-btn" id="reset-submit">Save password &amp; enter</button>
+          </form>
+        </div>
+
+        <div class="card-footer">
+          <span>Accounts: <code>inkesk</code> · <code>harsh</code> · <code>kushagra</code> · <code>anveshna</code> · <code>vanshika</code></span>
+          <span>Encrypted per-user PATs</span>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline>
+      (function () {
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('login-theme-toggle');
+        const themeLbl = document.getElementById('login-theme-label');
+
+        function applyTheme(t) {
+          html.setAttribute('data-theme', t);
+          if (themeLbl) themeLbl.textContent = t === 'light' ? 'Twilight' : 'Morning';
+        }
+        try {
+          const saved = localStorage.getItem('oska-login-theme');
+          if (saved === 'light' || saved === 'dark') applyTheme(saved);
+        } catch {}
+        themeBtn?.addEventListener('click', () => {
+          const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          applyTheme(next);
+          try { localStorage.setItem('oska-login-theme', next); } catch {}
+        });
+
+        function safeNext() {
+          try {
+            const next = new URLSearchParams(location.search).get('next') || '/feed/';
+            if (next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/login')) return next;
+          } catch {}
+          return '/feed/';
+        }
+
+        const signinView = document.getElementById('signin-view');
+        const resetView = document.getElementById('reset-view');
+        const loginErr = document.getElementById('login-error');
+        const resetErr = document.getElementById('reset-error');
+        const loginForm = document.getElementById('login-form');
+        const resetForm = document.getElementById('reset-form');
+        const loginBtn = document.getElementById('login-submit');
+        const resetBtn = document.getElementById('reset-submit');
+
+        function showError(el, msg) {
+          if (!el) return;
+          el.textContent = msg;
+          el.hidden = !msg;
+        }
+
+        // If already signed in, go straight into the workspace (or forced password reset)
+        fetch('/api/auth/me')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.authenticated) {
+              if (d.user?.mustResetPasswordOnFirstLogin) {
+                signinView.hidden = true;
+                resetView.hidden = false;
+              } else {
+                location.replace(safeNext());
+              }
+            } else if (d && d.persistenceMode === 'browser-local') {
+              showError(loginErr, 'Database auth (DATABASE_URL) is not connected yet on this deployment.');
+            }
+          })
+          .catch(() => {});
+
+        loginForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          showError(loginErr, '');
+          const fd = new FormData(loginForm);
+          loginBtn.disabled = true;
+          try {
+            const res = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+              body: JSON.stringify({
+                username: String(fd.get('username') || '').trim(),
+                password: String(fd.get('password') || ''),
+              }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              showError(loginErr, data.error || `Sign in failed (${res.status}).`);
+              return;
+            }
+            if (data.user?.mustResetPasswordOnFirstLogin) {
+              signinView.hidden = true;
+              resetView.hidden = false;
+              document.getElementById('new-password')?.focus();
+              return;
+            }
+            location.replace(safeNext());
+          } catch {
+            showError(loginErr, 'Unable to reach authentication server.');
+          } finally {
+            loginBtn.disabled = false;
+          }
+        });
+
+        resetForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          showError(resetErr, '');
+          const fd = new FormData(resetForm);
+          const p1 = String(fd.get('newPassword') || '');
+          const p2 = String(fd.get('confirmPassword') || '');
+          if (p1 !== p2) {
+            showError(resetErr, 'Passwords do not match.');
+            return;
+          }
+          if (p1.length < 12) {
+            showError(resetErr, 'Password must be at least 12 characters.');
+            return;
+          }
+          resetBtn.disabled = true;
+          try {
+            const res = await fetch('/api/auth/reset-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+              body: JSON.stringify({ newPassword: p1 }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              showError(resetErr, data.error || `Password reset failed (${res.status}).`);
+              return;
+            }
+            location.replace(safeNext());
+          } catch {
+            showError(resetErr, 'Unable to reach authentication server.');
+          } finally {
+            resetBtn.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
