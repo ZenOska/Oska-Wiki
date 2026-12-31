@@ -1,5 +1,5 @@
-import { isDbConfigured, resolveDbSession, sanitizeDbUser } from '../_db-auth.mjs';
-import { sendJson } from '../_shared.mjs';
+import { isDbConfigured, resolveDbSession, sanitizeDbUser } from '../../_db-auth.mjs';
+import { sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

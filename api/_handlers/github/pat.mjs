@@ -1,7 +1,7 @@
-import { detectTokenType, encryptSecret, maskToken } from '../../server/crypto.mjs';
-import { getSql, isDbConfigured } from '../../server/db.mjs';
-import { appendDbAudit, readJsonBody, resolveDbSession } from '../_db-auth.mjs';
-import { sendJson } from '../_shared.mjs';
+import { detectTokenType, encryptSecret, maskToken } from '../../../server/crypto.mjs';
+import { getSql, isDbConfigured } from '../../../server/db.mjs';
+import { appendDbAudit, readJsonBody, resolveDbSession } from '../../_db-auth.mjs';
+import { sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (!isDbConfigured()) {

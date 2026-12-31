@@ -1,4 +1,4 @@
-import { isPublicOnly, sendJson } from './_shared.mjs';
+import { isPublicOnly, sendJson } from '../_shared.mjs';
 
 export default function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

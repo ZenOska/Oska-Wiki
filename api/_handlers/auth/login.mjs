@@ -1,7 +1,7 @@
-import { verifyPassword } from '../../server/auth.mjs';
-import { getSql, isDbConfigured } from '../../server/db.mjs';
-import { appendDbAudit, buildCookieHeader, createDbSession, readJsonBody, sanitizeDbUser } from '../_db-auth.mjs';
-import { sendJson } from '../_shared.mjs';
+import { verifyPassword } from '../../../server/auth.mjs';
+import { getSql, isDbConfigured } from '../../../server/db.mjs';
+import { appendDbAudit, buildCookieHeader, createDbSession, readJsonBody, sanitizeDbUser } from '../../_db-auth.mjs';
+import { sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed. Use POST.' });

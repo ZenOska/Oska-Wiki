@@ -1,6 +1,6 @@
-import { getSql, isDbConfigured } from '../../server/db.mjs';
-import { appendDbAudit, resolveDbSession } from '../_db-auth.mjs';
-import { createVercelFeedService, sendJson } from '../_shared.mjs';
+import { getSql, isDbConfigured } from '../../../server/db.mjs';
+import { appendDbAudit, resolveDbSession } from '../../_db-auth.mjs';
+import { createVercelFeedService, sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed.' });

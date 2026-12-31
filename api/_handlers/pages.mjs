@@ -1,6 +1,6 @@
-import { appendDbAudit, isDbConfigured, readJsonBody, resolveDbSession } from './_db-auth.mjs';
-import { getWikiDoc, loadSeedPages, putWikiDoc, redactSecrets, safePageId } from './_docs.mjs';
-import { sendJson } from './_shared.mjs';
+import { appendDbAudit, isDbConfigured, readJsonBody, resolveDbSession } from '../_db-auth.mjs';
+import { getWikiDoc, loadSeedPages, putWikiDoc, redactSecrets, safePageId } from '../_docs.mjs';
+import { sendJson } from '../_shared.mjs';
 
 const DOC_KEY = 'pages_bundle';
 

@@ -1,5 +1,5 @@
-import { getDecryptedUserPat, isDbConfigured, resolveDbSession } from '../_db-auth.mjs';
-import { createVercelFeedService, isPublicOnly, sendJson } from '../_shared.mjs';
+import { getDecryptedUserPat, isDbConfigured, resolveDbSession } from '../../_db-auth.mjs';
+import { createVercelFeedService, isPublicOnly, sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

@@ -5,7 +5,7 @@ export default function handler(req, res) {
     return sendJson(res, 405, { error: 'Method not allowed' });
   }
   const feedService = createVercelFeedService();
-  return sendJson(res, 200, feedService.buildTrackerPayload({
+  return sendJson(res, 200, feedService.buildFeedPayload({
     publicOnly: isPublicOnly(),
     viewerId: null,
     viewerRole: 'guest',

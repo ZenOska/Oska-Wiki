@@ -1,5 +1,5 @@
-import { appendDbAudit, buildCookieHeader, destroyDbSession, resolveDbSession } from '../_db-auth.mjs';
-import { sendJson } from '../_shared.mjs';
+import { appendDbAudit, buildCookieHeader, destroyDbSession, resolveDbSession } from '../../_db-auth.mjs';
+import { sendJson } from '../../_shared.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed. Use POST.' });
