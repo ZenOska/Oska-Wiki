@@ -37,13 +37,27 @@ Provide an engineering wiki, **Research Paper** archive, portfolio, handoff syst
 
 OSKA Wiki uses a Chrome-style tabbed Documentation IDE layout:
 
-- **Top bar:** Official Concept A (`Open Book O`) brand logo, global `Ctrl+K` search/command palette, GitHub icon link, theme toggle, and right-panel toggle.
-- **Chrome-style tab bar:** Collapsible colored tab groups, middle-click close (autoscroll suppressed), right-click context menu (`Pin/Unpin`, `Reload`, `Add to group`, `New group…`, `Remove from group`, `Close`, `Close others`, `Close to right`, `Reopen closed` / `Ctrl+Shift+T`), drag-and-drop reorder across tabs/groups, zero duplicate project tabs, and auto-saved `localStorage` persistence with JSON Export/Import in **Connectors**.
-- **Left sidebar:** Collapsible category trees with drag-and-drop reordering within and across categories (`OSKA Projects`, `eOzkahq Projects`, `Independent`).
-- **Right contextual panel:** **Sections** on top and **Project Metadata** below (zero duplicated metadata grid inside the Overview body).
+- **Top bar:** Official Concept A (`Open Book O`) brand logo, global `Ctrl+K` search/command palette, top-bar **Quick Tasks** drawer, GitHub icon link, theme toggle, RBAC sign-in button, and right-panel toggle.
+- **Chrome-style tab bar:** Collapsible colored tab groups, middle-click close (autoscroll suppressed), right-click context menu (`Pin/Unpin`, `Reload`, `Add to group`, `New group…`, `Remove from group`, `Close`, `Close others`, `Close to right`, `Reopen closed` / `Ctrl+Shift+T`), drag-and-drop reorder across tabs/groups, zero duplicate project tabs, and auto-saved persistence with JSON Export/Import in **Connectors**.
+- **Left sidebar:** Self-editable collapsible category trees (`Core`, `Anex`, `eOzkahq Projects`, `Omu-Sora`, `Independent`, `Pinned`) with drag-and-drop reordering, renames, hiding/restore, and **Manage Groups**.
+- **Right contextual panel:** **Sections** on top and **Project Metadata** below (plus linked Skills/Resources).
+- **Default landing view (`/feed/`):** Live activity stream with 12-week heatmap, stacked repo cards, scroll-position preservation, and RBAC-aware **`By Project | By Member | Needs Review`** PR/Issue tracker.
+- **Knowledge & execution tools:** `/tasks/` (Google Tasks-style List + Kanban + project-pinned Tasks), `/pages/` (**Pages / Notes** v2 with lazy `@milkdown/crepe`, Groups, Topics, Backlinks, and Lock/Unlock), `/resources/` (editable Categories, paper citation refs, cross-links, GitHub Stars import), and `/graph/` (interactive canvas + accessible table).
+
+## Key Shortcuts
+
+- `Ctrl+K` / `Cmd+K` — Command Palette
+- `Ctrl+Shift+T` / `Cmd+Shift+T` — Reopen closed tab
+- `Ctrl+S` / `Cmd+S` (in `Pages / Notes`) — Save active Markdown note
+- `Escape` — Close open popover, drawer, palette, or modal
+- `ArrowUp` / `ArrowDown` / `Home` / `End` / `Enter` — Navigate palette & custom selects
+- `Alt+ArrowLeft` / `Alt+ArrowRight` — Reorder workspace tabs
+- Middle-click tab — Close unpinned tab
+
+See [README.md](README.md) for the complete user guide, methodology, and self-hosting instructions.
 
 ## RBAC Accounts
 
-- `inkesk` (`superadmin`) — full access.
-- `harsh`, `kushagra`, `anveshna`, `vanshika` (`team`) — equal team-member access.
-- Zero hardcoded passwords; run `pnpm rbac:bootstrap` for local salted `scrypt` setup (stored outside Git in `data/auth-runtime/`).
+- `inkesk` (`superadmin`) — full access, including **`/operations/`** and **`By Member → inkesk`** masked PAT Directory (`GET /api/admin/team-overview`).
+- `harsh` *(shares `@Inkesk-Dozing` as `aliasOf: "inkesk"`)*, `kushagra` (`@Kush05Bhardwaj`), `anveshna` (`@anveshna25`), `vanshika` (`@VANSHIKADIXIT16`) — equal team-member access.
+- Zero hardcoded passwords or stored raw PATs; run `pnpm rbac:bootstrap` for local salted `scrypt` setup (stored outside Git in `data/auth-runtime/`).
