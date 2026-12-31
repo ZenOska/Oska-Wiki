@@ -1,0 +1,901 @@
+---
+title: "Xyrun"
+description: "Integrated platform for secure data sanitization, forensic recovery, and evidence validation. (Evidence-Controlled Storage Lifecycle Integrated Secure Data Erasure and Advanced File Recovery Tool for Digital Forensics and Data Sanitization.)"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="xyrun" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/xyrun/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Integrated Secure Data Erasure & Advanced File Recovery Platform for Digital Forensics and Data Sanitization
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/Xyrun`](https://github.com/Inkesk-Dozing/Xyrun) |
+| **Primary Language** | [Rust](/platforms/rust/) |
+| **Default Branch / License** | `main` · `mit` |
+| **Documentation Depth** | README 19,470 B · **12** `/docs` & root docs |
+| **Conversation History** | **9** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 0 issue(s) · 1 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 14 root entries, README 19,470 B, 12 /docs & root docs, last commit 2026-11-04. | GitHub (Inkesk-Dozing/Xyrun) |
+| Recent active development | `Verified` | Last commit 2026-11-04 (14d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `frontend/` |
+| **Config / Manifests** | `.env.example`, `.gitignore` |
+| **Documentation** | `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `FORGE/`, `datasets/`, `evidence/`, `rust-backend/`, `sanitization/` |
+
+### README Functional Sections
+
+- **XYRUN**
+    - **Integrated Secure Data Erasure & Advanced File Recovery Platform for Digital Forensics and Data Sanitization**
+  - **📌 Problem Overview & Hackathon Metadata**
+  - **🚨 The Challenge**
+  - **💡 The Xyrun Solution**
+  - **🔄 Evidence-Controlled Storage Lifecycle**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Rust`, `data-sanitization`, `digital-forensics`, `audit-trail`, `cybersecurity`, `evidence-validation`, `file-recovery`
+- **Discussed in conversations:** `Go` (8), `React` (7), `LLM` (7), `RAG` (5), `Rust` (5), `Docker` (5), `Vitest` (5), `Tailwind` (4), `Python` (4), `MCP` (4)
+- **CI Workflows:** `Rust CI`, `Copilot`, `Copilot cloud agent`, `Dependabot Updates`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/CONTRIBUTING.md) | 1,772 B | Thank you for your interest in contributing to **Xyrun** — the integrated secure data erasure and advanced file recovery platform for digita |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/SECURITY.md) | 2,165 B | Xyrun is an integrated digital forensics and secure data sanitization platform. Given that Xyrun handles sensitive digital evidence, raw dis |
+| [`docs/README.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/README.md) | 6,112 B | Version:** 0.1.0 **License:** MIT **Organization:** Team eOzka (KRMU142) — Smart India Hackathon 2026 |
+| [`docs/api/README.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/api/README.md) | 6,439 B | (Configurable via `XYRUN_HOST` and `XYRUN_PORT` environment variables)* |
+| [`docs/api/cases.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/api/cases.md) | 3,917 B | \| Method \| Endpoint \| Description \| \|---\|---\|---\| \| POST \| `/api/cases` \| Create a new case \| \| GET \| `/api/cases` \| List all cases \| \| GET |
+| [`docs/api/evidence.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/api/evidence.md) | 5,865 B | \| Method \| Endpoint \| Description \| \|---\|---\|---\| \| POST \| `/api/evidence/register` \| Register a disk image \| \| GET \| `/api/evidence` \| List |
+| [`docs/api/sanitization.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/api/sanitization.md) | 6,332 B | \| Method \| Endpoint \| Description \| \|---\|---\|---\| \| GET \| `/api/sanitization/providers` \| List provider modules \| \| GET \| `/api/sanitization |
+| [`docs/architecture/backend-architecture.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/architecture/backend-architecture.md) | 25,088 B | This document provides a comprehensive technical reference for the native Rust backend of Xyrun, detailing its crate organization, module re |
+| [`docs/architecture/data-model.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/architecture/data-model.md) | 7,825 B | Xyrun uses SQLx with a SQLite database (and PostgreSQL support). All entities, queries, and repositories are defined in `rust-backend/crates |
+| [`docs/architecture/final-integration.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/architecture/final-integration.md) | 1,942 B | Xyrun is organized around a case. All forensic activity is read-only and is attached to the case audit ledger. Sanitization is currently a l |
+| [`docs/architecture/python-to-rust-migration.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/architecture/python-to-rust-migration.md) | 14,912 B | Python to Rust Migration & Architectural Rationale |
+| [`docs/architecture/system-overview.md`](https://github.com/Inkesk-Dozing/Xyrun/blob/main/docs/architecture/system-overview.md) | 8,231 B | Xyrun is an integrated **secure data erasure and advanced file recovery platform** built for the Smart India Hackathon 2026 (Problem Stateme |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Xyrun · Code of Conduct · Pull Request Process · Environment & Testing Setup
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Xyrun
+
+Thank you for your interest in contributing to **Xyrun** — the integrated secure data erasure and advanced file recovery platform for digital forensics and data sanitization.
+
+---
+
+## Code of Conduct
+
+Please treat all maintainers, contributors, and community members with respect. Focus on constructive feedback, rigorous code quality, and security excellence.
+
+---
+
+## Pull Request Process
+
+1. **Fork & Branch**: Create a feature branch off `main` using Conventional Commits naming syntax:
+   - `feat/feature-name`
+   - `fix/bug-description`
+   - `docs/documentation-update`
+   - `refactor/subsystem-improvement`
+2. **Coding Standards**:
+   - Rust code must conform to standard Rust idioms and pass `cargo fmt --check` and `cargo clippy`.
+   - TypeScript / React code must conform to ESLint and Prettier rules.
+3. **Forensic Integrity Verification**:
+   - Any modifications to the forensic recovery engine (NTFS parsers, file carvers) must include unit test assertions verifying non-destructive read-only access.
+   - Any additions to sanitization algorithms must include post-erasure zero-residual validation tests aligned with NIST SP 800-88 Rev. 2 or IEEE 2883-2022.
+4. **Commit Messages**: Use [Conventional Commits](https://www.conventionalcommits.org/):
+   - `feat: add fragment graph reconstruction algorithm`
+   - `fix: resolve offset alignment in raw file carving engine`
+   - `docs: update system workflow diagram in README`
+
+---
+
+## Environment & Testing Setup
+
+~~~bash
+# Clone the repository
+git clone https://github.com/Inkesk-Dozing/Xyrun.git
+cd Xyrun
+
+# Run Rust Backend Tests
+cd rust-backend
+cargo test
+
+# Start Rust Backend
+cargo run -p xyrun-api
+
+# Start Frontend Development Server
+cd ../frontend
+npm install
+npm run dev
+~~~
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy — Xyrun Platform · Security Posture & Safeguards · Core Security Principles · Reporting Vulnerabilities · Disclosure Protocol · Response Timeline
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy — Xyrun Platform
+
+## Security Posture & Safeguards
+
+Xyrun is an integrated digital forensics and secure data sanitization platform. Given that Xyrun handles sensitive digital evidence, raw disk images, and low-level data destruction operations, security and strict operational controls are paramount.
+
+### Core Security Principles
+
+- **Read-Only Forensic Isolation**: Forensic recovery operations execute strictly in read-only mode to preserve chain of custody and prevent accidental evidence modification.
+- **Authorization Gate**: Destructive sanitization operations require explicit multi-factor confirmation and role-based authorization to prevent unauthorized media destruction.
+- **Cryptographic Audit Ledger**: All operations, hashes, and execution logs are chained using BLAKE3 / SHA-256 cryptographic hashing to ensure tamper-evident audit trails.
+
+---
+
+## Reporting Vulnerabilities
+
+If you discover a security vulnerability, flaw in sanitization algorithms, or potential bypass of access controls within Xyrun, please report it immediately.
+
+### Disclosure Protocol
+
+1. **Email Contact**: Send vulnerability reports directly to `inkeskdozing@gmail.com`.
+2. **Report Details**: Include a detailed description of the vulnerability, steps to reproduce, sample disk image parameters (if applicable), and potential security impact.
+3. **PGP / Encryption**: Sensitive vulnerability reports may be encrypted using our project maintainer's public key upon request.
+
+### Response Timeline
+
+| Milestone | Target Timeframe |
+|---|---|
+| Initial Acknowledgment | Within 24 hours |
+| Preliminary Assessment | Within 72 hours |
+| Patch & Advisory Release | Within 14 days (depending on severity) |
+
+---
+
+## Security Audit & Compliance Baseline
+
+Xyrun is aligned with international digital forensics and media sanitization standards:
+
+- **NIST SP 800-88 Rev. 2**: Guidelines for Media Sanitization.
+- **IEEE 2883-2022 / IEEE 2883.1-2025**: Standard for Sanitization of Storage.
+- **ISO/IEC 27037**: Guidelines for Identification, Collection, Acquisition, and Preservation of Digital Evidence.
+- **ISO/IEC 27040:2024**: Storage Security Requirements.
+```
+
+</details>
+
+### `docs/README.md`
+**Sections:** Xyrun Documentation · Project Overview · Documentation Index · Guides & Manuals · Architecture · Forensic Recovery
+
+<details>
+<summary>Inspect excerpt of <code>docs/README.md</code></summary>
+
+```markdown
+# Xyrun Documentation
+
+**Version:** 0.1.0
+**License:** MIT
+**Organization:** Team eOzka (KRMU142) — Smart India Hackathon 2026
+
+---
+
+## Project Overview
+
+Xyrun is an integrated **secure data erasure and advanced file recovery platform** that unifies two opposing capabilities under a single cryptographically audited workflow:
+
+- **Read-Only Digital Forensic Recovery Engine** — Parses disk images using pure Rust NTFS parser, performs bounded raw file signature carving, reconstructs fragmented data using graph-based algorithms, and assigns explainable confidence scores.
+
+- **Simulation-Only Data Sanitization Laboratory** — Recommends NIST SP 800-88 Rev. 2 and IEEE 2883-2022 compliant policies, runs a fail-closed preflight safety gate, and executes multi-step simulated sanitization workflows — never touching physical hardware.
+
+Both paths feed into a tamper-evident SHA-256 hash-chain audit ledger, and all case activity is sealed with RSA-PSS-SHA256 signed PDF reports.
+
+---
+
+## Documentation Index
+
+### Guides & Manuals
+| Document | Description |
+|---|---|
+| [User Guide & Feature Demos](user-guide.md) | End-to-end user manual, UI walkthrough, demo scenarios, and API examples |
+
+### Architecture
+| Document | Description |
+|---|---|
+| [System Overview](architecture/system-overview.md) | High-level architecture, component diagram, data flow |
+| [Backend Architecture](architecture/backend-architecture.md) | Comprehensive Rust workspace, module, API, and safety architecture |
+| [Python to Rust Migration](architecture/python-to-rust-migration.md) | Architectural rationale, component mapping, and compatibility strategy |
+| [Data Model](architecture/data-model.md) | Typed models, relationships, and SQLx schema migrations |
+| [Tech Stack](architecture/tech-stack.md) | Dependencies, versions, rationale |
+| [Integration Flow](architecture/final-integration.md) | Active forensic path and sanitization safety boundary |
+
+### Forensic Recovery
+| Document | Description |
+|---|---|
+| [Forensic Recovery Overview](forensic/README.md) | Pipeline overview, read-only principle |
+| [Evidence Acquisition](forensic/evidence-acquisition.md) | Registration, SHA-256 hashing, path validation |
+| [Filesystem Detection](forensic/filesystem-detection.md) | MBR/GPT parsing, partition and filesystem detection |
+| [Filesystem & NTFS Analysis](forensic/sleuth-kit-analysis.md) | Pure Rust NTFS parser, directory walk, deleted entry detection |
+| [File Carving](forensic/file-carving.md) | Signatures, scanner, extractor, trailer detection |
+| [Validation & Confidence](forensic/validation-confidence.md) | 4-stage validation gate, confidence scoring |
+| [Fragment Reconstruction](forensic/fragment-reconstruction.md) | Beam search, entropy/cosine scoring, format boundaries |
+| [Verification Records](forensic/verification-records.md) | VerificationResult, human-readable output |
+
+### Sanitization Laboratory
+| Document | Description |
+|---|---|
+| [Sanitization Overview](sanitization/README.md) | Laboratory-only principle, NIST/IEEE alignment |
+| [Policy Recommender](sanitization/policy-recommender.md) | NIST SP 800-88, IEEE 2883, policy decisions |
+| [Device Inventory](sanitization/device-inventory.md) | Windows PowerShell enumeration, read-only |
+| [Preflight Safety](sanitization/preflight-safety.md) | 7-check fail-closed gate, unbypassable execution block |
+| [Providers](sanitization/providers.md) | Provider ABC, disabled execution, provider types |
+| [Simulation](sanitization/simulati
+```
+
+</details>
+
+### `docs/api/README.md`
+**Sections:** API Overview · Base URL · Version & Runtime · Architecture & State Management · CORS Configuration · Authentication
+
+<details>
+<summary>Inspect excerpt of <code>docs/api/README.md</code></summary>
+
+```markdown
+# API Overview
+
+## Base URL
+
+~~~
+http://127.0.0.1:8080
+~~~
+*(Configurable via `XYRUN_HOST` and `XYRUN_PORT` environment variables)*
+
+## Version & Runtime
+
+- **Version:** Xyrun v0.1.0
+- **Runtime:** Native Rust with Tokio multi-threaded asynchronous engine
+- **HTTP Framework:** Axum 0.8 with Tower HTTP middleware
+
+---
+
+## Architecture & State Management
+
+The API is structured around Axum's modular routing and shared state model:
+
+~~~
+┌─────────────────────────────────────────────────────────────┐
+│                      Client / Frontend                      │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ HTTP / JSON
+┌──────────────────────────────▼──────────────────────────────┐
+│                    Tower CORS & Logging                     │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                        Axum Router                          │
+│  ├── /                      (Health check)                  │
+│  ├── /api/cases             (Case management & audit)       │
+│  ├── /api/evidence          (Acquisition & carving)         │
+│  └── /api/sanitization      (Preflight & simulation)        │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ State(Arc<AppState>)
+┌──────────────────────────────▼──────────────────────────────┐
+│                          AppState                           │
+│  ├── Database pool (SQLx SQLite async pool)                 │
+│  ├── AppConfig (paths, signing keys, carve caps)            │
+│  └── Device inventory cache                                 │
+└─────────────────────────────────────────────────────────────┘
+~~~
+
+---
+
+## CORS Configuration
+
+| Setting | Value |
+|---|---|
+| Origins | `http://localhost:5173`, `http://127.0.0.1:5173`, `http://localhost:8080` |
+| Methods | `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS` |
+| Headers | `Content-Type`, `Authorization`, `Accept` |
+| Credentials | `false` |
+
+---
+
+## Authentication
+
+Xyrun is an educational, laboratory, and forensic research platform. No bearer token or credential authentication is required. All endpoints are open for local forensic investigation.
+
+---
+
+## Response Conventions
+
+### Success Responses
+
+- **`200 OK`** — Successful query or operation retrieval
+- **`201 Created`** — Successful entity creation (e.g. Case, Evidence, Report)
+- Header: `Content-Type: application/json`
+
+### Error Responses
+
+All API errors return a standard JSON object containing the `detail` key:
+
+~~~json
+{
+  "detail": "Descriptive error message"
+}
+~~~
+
+#### Status Code Mapping (`AppError`)
+
+| Status Code | `AppError` Variant | Condition |
+|---|---|---|
+| **400 Bad Request** | `AppError::BadRequest(msg)` | Validation failure, corrupt image header, invalid parameters |
+| **404 Not Found** | `AppError::NotFound(msg)` | Target case, evidence, or report does not exist |
+| **409 Conflict** | `AppError::Conflict(msg)` | Evidence file size changed after initial registration |
+| **500 Internal Error**| `AppError::Internal(msg)` | Database execution error or unexpected I/O failure |
+
+---
+
+## API Modules
+
+### 1. Case Management (`/api/cases`)
+Case creation, retrieval, listing, SHA-256 audit ledger verification, and cryptographic RSA-PSS PDF report generation.
+- See [Cases API](cases.md) for endpoint details.
+
+### 2. Evidence & Forensic Recovery (`/api/evidence`)
+Disk image regi
+```
+
+</details>
+
+### `docs/api/cases.md`
+**Sections:** Cases API · Endpoints · POST /api/cases · Request Body · Response (201 Created) · Behavior
+
+<details>
+<summary>Inspect excerpt of <code>docs/api/cases.md</code></summary>
+
+```markdown
+# Cases API
+
+## Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/cases` | Create a new case |
+| GET | `/api/cases` | List all cases |
+| GET | `/api/cases/{case_id}` | Retrieve a case |
+| GET | `/api/cases/{case_id}/audit-ledger` | Get audit ledger with verification |
+| POST | `/api/cases/{case_id}/reports` | Generate RSA-PSS signed PDF report |
+| GET | `/api/cases/{case_id}/reports` | List generated reports for case |
+
+---
+
+## POST /api/cases
+
+Create a new investigation case.
+
+### Request Body
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | Yes | Case title |
+| `description` | string | No | Case description |
+
+### Response (201 Created)
+
+~~~json
+{
+  "case_id": "CASE-000001",
+  "name": "Sample Investigation",
+  "description": "Test case",
+  "status": "OPEN",
+  "created_at": "2026-09-10T12:00:00Z"
+}
+~~~
+
+### Behavior
+
+1. Generates case number: `CASE-{next_id:06d}`
+2. Sets status to `OPEN`
+3. Appends `CASE_CREATED` audit event
+4. Returns created case
+
+---
+
+## GET /api/cases
+
+List all cases, ordered by ID descending (newest first).
+
+### Response (200 OK)
+
+~~~json
+[
+  {
+    "case_id": "CASE-000002",
+    "name": "Second Case",
+    "description": "...",
+    "status": "OPEN",
+    "created_at": "..."
+  },
+  {
+    "case_id": "CASE-000001",
+    "name": "First Case",
+    "description": "...",
+    "status": "OPEN",
+    "created_at": "..."
+  }
+]
+~~~
+
+---
+
+## GET /api/cases/{case_id}
+
+Retrieve a single case by its public ID or numeric ID.
+
+### Path Parameters
+
+| Parameter | Type | Description |
+|---|---|---|
+| `case_id` | string | Case number (e.g., `CASE-000001`) or numeric ID |
+
+### Response (200 OK)
+
+~~~json
+{
+  "case_id": "CASE-000001",
+  "name": "Sample Investigation",
+  "description": "...",
+  "status": "OPEN",
+  "created_at": "..."
+}
+~~~
+
+### Error Responses
+
+| Status | Detail |
+|---|---|
+| 404 | `"Case not found"` |
+
+---
+
+## GET /api/cases/{case_id}/audit-ledger
+
+Retrieve the full audit ledger for a case with hash-chain integrity verification.
+
+### Response (200 OK)
+
+~~~json
+{
+  "case_id": "CASE-000001",
+  "valid": true,
+  "event_count": 5,
+  "head_hash": "abc123...",
+  "invalid_sequence": null,
+  "events": [
+    {
+      "sequence_number": 1,
+      "event": "CASE_CREATED",
+      "timestamp": "2026-09-10T12:00:00Z",
+      "case_id": "CASE-000001",
+      "evidence_id": null,
+      "previous_hash": "0000...0000",
+      "event_hash": "def456..."
+    }
+  ]
+}
+~~~
+
+### Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `case_id` | string | Case number |
+| `valid` | boolean | Whether the hash chain is intact |
+| `event_count` | integer | Total number of events |
+| `head_hash` | string | Hash of the most recent event |
+| `invalid_sequence` | integer \| null | First broken sequence (null if valid) |
+| `events` | array | Ordered audit events |
+
+---
+
+## POST /api/cases/{case_id}/reports
+
+Generate an RSA-PSS-SHA256 signed PDF case report.
+
+### Response (201 Created)
+
+~~~json
+{
+  "report_id": 1,
+  "case_id": "CASE-000001",
+  "report_type": "case_summary_pdf",
+  "location": "evidence/reports/Xyrun_CASE-000001_REPORT.pdf",
+  "sha256": "abc123...",
+  "signature_path": "evidence/reports/Xyrun_CASE-000001_REPORT.pdf.sig",
+  "signature_algorithm": "RSA-PSS-SHA256",
+  "created_at": "..."
+}
+~~~
+
+### Behavior
+
+1. Compiles PDF using pure-Rust page generator (`xyrun-api::services::reporting`) in A4 format
+2. Computes streaming SHA-256 digest of the PDF bytes
+3. Signs the digest with 3072-bit RSA-
+```
+
+</details>
+
+### `docs/api/evidence.md`
+**Sections:** Evidence API · Endpoints · POST /api/evidence/register · Request Body · Response (201 Created) · Behavior
+
+<details>
+<summary>Inspect excerpt of <code>docs/api/evidence.md</code></summary>
+
+```markdown
+# Evidence API
+
+## Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/evidence/register` | Register a disk image |
+| GET | `/api/evidence` | List all evidence or filter by case (`?case_id=...`) |
+| GET | `/api/evidence/{evidence_id}` | Retrieve evidence metadata |
+| POST | `/api/evidence/{evidence_id}/hash` | Compute SHA-256 hash |
+| POST | `/api/evidence/{evidence_id}/detect-filesystem` | Detect partitions and filesystems |
+| POST | `/api/evidence/{evidence_id}/analyze-filesystem` | Run pure-Rust NTFS MFT metadata analysis |
+| POST | `/api/evidence/{evidence_id}/recoverable-files` | Identify deleted recovery candidates |
+| GET | `/api/evidence/{evidence_id}/recoverable-files` | List stored recovery candidates |
+| POST | `/api/evidence/{evidence_id}/carve` | Run streaming raw signature carving |
+| POST | `/api/evidence/{evidence_id}/reconstruct` | Beam search fragment reconstruction |
+
+---
+
+## POST /api/evidence/register
+
+Register a disk image as evidence in a case.
+
+### Request Body
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `case_id` | string | Yes | Case number (e.g., `CASE-000001`) |
+| `image_path` | string | Yes | Absolute path to the disk image |
+| `source` | string | No | Source description |
+| `label` | string | No | Human-readable label |
+| `evidence_type` | string | No | Evidence type (default: `disk_image`) |
+
+### Response (201 Created)
+
+~~~json
+{
+  "evidence_id": "EVD-000001",
+  "case_id": "CASE-000001",
+  "source": "ntfs_sample.img",
+  "image_path": "C:/Users/.../ntfs_sample.img",
+  "size_bytes": 104857600,
+  "sha256": null,
+  "created_at": "...",
+  "acquisition_status": "REGISTERED",
+  "integrity": "PENDING"
+}
+~~~
+
+### Behavior
+
+1. Validates case exists
+2. Validates evidence path (exists, is file)
+3. Records file size
+4. Generates evidence number: `EVD-{next_id:06d}`
+5. Sets status to `REGISTERED`
+6. Appends `EVIDENCE_REGISTERED` audit event
+
+---
+
+## GET /api/evidence/{evidence_id}
+
+Retrieve evidence metadata and integrity status.
+
+### Response (200 OK)
+
+~~~json
+{
+  "evidence_id": "EVD-000001",
+  "case_id": "CASE-000001",
+  "source": "ntfs_sample.img",
+  "image_path": "C:/Users/.../ntfs_sample.img",
+  "size_bytes": 104857600,
+  "sha256": "abc123...",
+  "created_at": "...",
+  "acquisition_status": "VERIFIED",
+  "integrity": "VERIFIED"
+}
+~~~
+
+---
+
+## POST /api/evidence/{evidence_id}/hash
+
+Compute SHA-256 hash of the evidence image.
+
+### Response (200 OK)
+
+~~~json
+{
+  "evidence_id": "EVD-000001",
+  "sha256": "abc123...",
+  "acquisition_status": "VERIFIED",
+  "integrity": "VERIFIED"
+}
+~~~
+
+### Behavior
+
+1. Validates evidence path still exists
+2. Compares current file size with registered size (409 if mismatch)
+3. Computes SHA-256 using 1 MiB streaming chunks
+4. Stores hash in the `Hash` table
+5. Updates `acquisition_status` to `VERIFIED`
+6. Appends `EVIDENCE_HASH_VERIFIED` audit event
+
+### Error Responses
+
+| Status | Detail |
+|---|---|
+| 400 | Unable to hash evidence |
+| 409 | Evidence image size changed after registration |
+
+---
+
+## POST /api/evidence/{evidence_id}/detect-filesystem
+
+Detect partition schemes and filesystem types from the disk image.
+
+### Response (200 OK)
+
+~~~json
+{
+  "evidence_id": "EVD-000001",
+  "partition_scheme": "MBR",
+  "partitions": [
+    {
+      "partition_index": 1,
+      "start_lba": 2048,
+      "sector_count": 2045952,
+      "filesystem": "NTFS"
+    }
+  ]
+}
+~~~
+
+### Behavior
+
+1. Opens image in read-only mode
+2. Parses sector 0 for MBR signature
+3. Check
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** - **Failed:** `1` older review (`Inkesk-Dozing/Xyrun #99`, review `5181174882`) returned `HTTP 422 Unprocessable Entity` (while the other review on `Inkesk-Dozing/Xyrun #99` was cleared).
+
+### Supporting Conversation Citations
+Connected **9** accessible conversation(s) (**2** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `xyrun`, `inkesk-dozing/xyrun`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-27` | `#25515faa` | Yes | `TypeScript`, `JavaScript`, `Go`, `React`, `Tailwind`, `Redis` |
+| `2026-12-19` | `#c02e6634` | Yes | `Go`, `Redis`, `LLM` |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-27` | `#bb8d7862` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `SQLite` |
+| `2026-12-23` | `#42ff08e0` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `Electron`, `Next.js` |
+| `2026-12-16` | `#b52caaba` | Referenced | `Go`, `React`, `Astro`, `Tailwind`, `Drizzle`, `Vitest` |
+| `2026-12-11` | `#39647649` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Vitest` |
+| `2026-12-02` | `#41a5fe00` | Referenced | `TypeScript`, `Go`, `Rust`, `Electron`, `React`, `Tailwind` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-11-04` | `df789c2` | build(deps): bump zip (#148) |
+| `2026-10-23` | `fae42d4` | build(deps): bump vite (#147) |
+| `2026-10-20` | `008fb4e` | Merge pull request #146 from Inkesk-Dozing/feature/evidence-upload-and-report-layout-upstream |
+| `2026-10-20` | `15f23ff` | feat: improve evidence workflow and case reports |
+| `2026-10-19` | `3df3f28` | fix: paginate and wrap case report PDFs |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-11-04 (`df789c2`): build(deps): bump zip (#148)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[Xyrun — What's Left / Where We Left Off →](/projects/xyrun/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/Xyrun</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+<div align="center">
+
+#  XYRUN
+
+### Integrated Secure Data Erasure & Advanced File Recovery Platform for Digital Forensics and Data Sanitization
+
+[![Smart India Hackathon 2026](https://img.shields.io/badge/SIH_2026-Problem_Statement_SIH26149-d4b23c?style=for-the-badge&logo=shield&logoColor=white&labelColor=0d1117)](https://sih.gov.in)
+[![Team eOzka](https://img.shields.io/badge/Team-eOzka_--_KRMU142-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117)](https://github.com/eOzkull)
+[![Theme](https://img.shields.io/badge/Theme-Blockchain_%26_Cybersecurity-00A3E0?style=for-the-badge&logo=security&logoColor=white&labelColor=0d1117)]()
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
+[![Rust 1.85+](https://img.shields.io/badge/Rust-1.85+-DEA584?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Axum](https://img.shields.io/badge/Backend-Axum-000000?style=flat-square&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
+[![React](https://img.shields.io/badge/Frontend-React_18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![NIST SP 800-88](https://img.shields.io/badge/Standard-NIST_SP_800--88_Rev._2-red?style=flat-square)](https://csrc.nist.gov)
+[![IEEE 2883](https://img.shields.io/badge/Standard-IEEE_2883--2022-blue?style=flat-square)](https://standards.ieee.org)
+
+</div>
+
+---
+
+## 📌 Problem Overview & Hackathon Metadata
+
+* **Hackathon**: Smart India Hackathon (SIH) 2026
+* **Problem Statement ID**: `SIH26149`
+* **Problem Statement Title**: *Design and Development of an Integrated Secure Data Erasure and Advanced File Recovery Tool for Digital Forensics and Data Sanitization*
+* **Theme**: Blockchain & Cybersecurity
+* **Category**: Software
+* **Team Name / Organization**: **eOzka** (`KRMU142`)
+
+---
+
+## 🚨 The Challenge
+
+Modern storage media and digital investigation environments face three critical, opposing challenges:
+
+1. **Incomplete Data Sanitization**: Standard OS deletion (trashing or quick formatting) leaves raw file structures and metadata intact across HDDs, SSDs, and NVMe drives. Different storage controller architectures require specialized, device-aware sanitization protocols to guarantee non-recoverability.
+2. **Damaged Filesystem & Fragmented Evidence**: Digital forensic investigations frequently encounter damaged file systems, corrupt Master File Tables (MFT), and fragmented data streams scattered across physical disk blocks. Basic signature carvers fail when file headers are separated from body clusters or when metadata is missing.
+3. **Chain of Custody & Admissibility**: Forensic operations and media disposal require cryptographically verifiable, tamper-evident audit trails to remain legally compliant and admissible in court.
+
+---
+
+## 💡 The Xyrun Solution
+
+**Xyrun** is an enterprise-grade platform that unifies **read-only digital forensic recovery** and a **simulation-only data sanitization laboratory** under a single, cryptographically audited workflow.
+
+~~~mermaid
+flowchart TB
+    subgraph Client ["Frontend Client Layer"]
+        UI["React 18 Dashboard (Vite)"]
+        CaseUI["Case & Evidence UI"]
+        SanitizeUI["Sanitization Lab UI"]
+    end
+
+    subgraph CoreBackend ["Rust API Orchestration Layer (xyrun-api)"]
+        API["REST API Router (Axum)"]
+        DB[(SQLite / SQLx)]
+        SafetyGate{"Fail-Closed Preflight Gate"}
+    end
+
+    subgraph ForensicEngine ["Read-Only Forensic Recovery Engine (xyrun-db)"]
+        ImageParser["Disk Image Reader (.dd, .raw, .img, .vhd)"]
+        ntfs["NTFS Parser (ntfs crate MFT/Attributes)"]
+        carver["Bounded Signature Carver (JPG, PNG, PDF, ZIP, MP4)"]
+        recon["Graph Fragment Reconstructor"]
+        scorer["Explainable Confidence Model"]
+    end
+
+    subgraph SanitizationLab ["Sanitization Laboratory (Simulation-Only)"]
+        DeviceInv["Physical Device Inventory"]
+        PolicyRec["NIST 800-88 / IEEE 2883 Policy Engine"]
+        SimRunner["Multi-Step Laboratory Simulator"]
+        CertGen["JSON Certificate Generator"]
+    end
+
+    subgraph AuditLedger ["Cryptographic Audit & Compliance Engine"]
+        SHA256["SHA-256 Hash Chain Ledger"]
+        RSA["RSA-PSS Signed PDF Generator"]
+    end
+
+    UI --> API
+    CaseUI --> API
+    SanitizeUI --> API
+
+    API <--> DB
+    API --> SafetyGate
+
+    SafetyGate -- "Mode: Read-Only Recovery" --> ImageParser
+    ImageParser --> ntfs
+    ntfs --> carver
+    carver --> recon
+    recon --> scorer
+    scorer --> SHA256
+
+    SafetyGate -- "Mode: Sanitization Review" --> DeviceInv
+    DeviceInv --> PolicyRec
+    PolicyRec --> SimRunner
+    SimRunner --> CertGen
+    CertGen --> SHA256
+
+    SHA256 --> RSA
+~~~
+
+---
+
+## 🔄 Evidence-Controlled Storage Lifecycle
+
+Xyrun enforces a strict 7-stage lifecycle for all storage media and disk image operations:
+
+~~~mermaid
+flowchart TD
+    A["1. ACQUIRE"] --> B["2. ANALYZE"]
+    B --> C["3. RECOVER"]
+    C --> D["4. VALIDATE"]
+    D --> E["5. SANITIZE (SIMULATED)"]
+    E --> F["6. VERIFY"]
+    F --> G["7. CERTIFY & REPORT"]
+
+    subgraph Phase1 ["Phase 1: Evidence Handling (Read-Only)"]
+        A
+        B
+        C
+        D
+    end
+
+    subgraph Phase2 ["Phase 2: Sanitization Lab (Simulation-Only)"]
+        E
+        F
+    end
+
+    subgraph Phase3 ["Phase 3: Cryptographic Audit & Reporting"]
+        G
+    end
+~~~
+
+| Lifecycle Phase | Operational Actions | Active / Simulation Status |
+| --- | --- | --- |
+| **1. Acquire** | Register raw disk image (`.dd`, `.raw`, `.img`, `.vhd`), define case parameters, compute baseline SHA-256 hash. | **Active (Read-Only)** |
+| **2. Analyze** | Detect partition schemes (MBR, GPT), identify filesystems (NTFS, FAT32, ext4), parse volume layouts. | **Active (Read-Only)** |
+| **3. Recover** | Perform read-only metadata extraction
+```
+
+</details>

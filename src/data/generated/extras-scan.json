@@ -1,0 +1,306 @@
+[
+  {
+    "name": ".notes",
+    "readable": false,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": ".project-study",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "Automation-Description",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/eOzkahq/Automation-Description.git",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "component-hub",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "da-tum",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "devbuildz",
+    "readable": true,
+    "isMapped": true,
+    "remote": "https://github.com/Inkesk-Dozing/devbuildz",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "devdigest",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/Inkesk-Dozing/devdigest",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "EchoMind",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "Edge",
+    "readable": true,
+    "isMapped": true,
+    "remote": "https://github.com/eOzkahq/Edge.git",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "eOs",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "eozka-docs",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "eOzkull",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "Flashcard_Quiz_App",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/MRINALPRAKASHFSD/Flashcard_Quiz_App",
+    "hasReadme": false,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "ideas",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "Induction-Program",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/mrinalprakashfsd/Induction-Program",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "Inkesk-Dozing",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/Inkesk-Dozing/Inkesk-Dozing",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "krmu-works",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "linkedin-agent",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/Jakeschincariol/linkedin-agent-skill.git",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "mobile-app",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "N.A.V.R.A.A.H",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/Inkesk-Dozing/N.A.V.R.A.A.H.git",
+    "hasReadme": true,
+    "stack": "Python"
+  },
+  {
+    "name": "Omu-Sora",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "Open_Source",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "oracle-server",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "PARADIGM_SHIFT",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/MRINALPRAKASHFSD/PARADIGM_SHIFT/",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "pending-projects",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "Phonix",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/eOzkahq/eozka-phonix.git",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "Profile",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "profileo",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/inkesk-dozing/profileo",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "Quantum",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "saferoute",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/shourya0pratap/saferoute",
+    "hasReadme": true,
+    "stack": "Python"
+  },
+  {
+    "name": "target",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "Vinculo",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/Inkesk-Dozing/Vinculo",
+    "hasReadme": false,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "web-dev-2-capstone_Pseudo-OS",
+    "readable": true,
+    "isMapped": false,
+    "remote": "https://github.com/da-tum/web-dev-2-capstone_Pseudo-OS",
+    "hasReadme": true,
+    "stack": "JS/TS"
+  },
+  {
+    "name": "ZenOska",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  },
+  {
+    "name": "zenoska-browser-blueprint",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "zenoska-org",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "Rust"
+  },
+  {
+    "name": "zenoska-web-blueprint",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": true,
+    "stack": "-"
+  },
+  {
+    "name": "zenoska-web-org",
+    "readable": true,
+    "isMapped": false,
+    "remote": "",
+    "hasReadme": false,
+    "stack": "-"
+  }
+]

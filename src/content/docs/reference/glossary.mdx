@@ -1,0 +1,27 @@
+---
+title: Evidence Labels & Glossary
+description: Definitions of verification labels, maturity stages, and relationship types used across the Project Knowledge Hub.
+hubType: index
+---
+
+## Evidence Classification Labels
+
+| Label | Meaning |
+| :--- | :--- |
+| `Verified` | Confirmed directly by live repository artifacts (README, `/docs`, tree, commits, workflows, or releases). |
+| `Conversation-derived` | Extracted from accessible Antigravity conversation history; not yet independently confirmed in repository files. |
+| `Conflicting` | Repository evidence and conversation history disagree (e.g., empty repo vs. chat mentions, stale push vs. recent chat, or duplicate repo across orgs). |
+| `Stale` | More than 60 days since the latest GitHub push with no newer commit activity. |
+| `Needs verification` | Missing, incomplete, or human-owned metadata (e.g., maintainer role, production demo, local setup confirmation). |
+
+## Completeness Signal Legend (`/whats-left/`)
+
+- `R` — README present
+- `D` — `/docs` or key root documentation present
+- `CI` — `.github/` workflows present
+- `T` — Tests directory or runner config detected
+- `Rel` — Formal GitHub release published
+
+## Relationship Types (`/graph/`)
+
+`depends-on`, `related-to`, `implements`, `uses`, `replaces`, `blocked-by`, `demonstrates`, `documented-by`, `shares-component-with`.

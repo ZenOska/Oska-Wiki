@@ -1,0 +1,700 @@
+---
+title: "Kelvin"
+description: "Enterprise security review & vulnerability orchestration platform with policy-enforced scanning, sandbox isolation, and deduplication."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="kelvin" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/kelvin/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+[](LICENSE) [](#roadmap--milestones) [](#core-architecture--technology-stack)
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Released / Active** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/Kelvin`](https://github.com/eOzkahq/Kelvin) |
+| **Primary Language** | [Go](/platforms/go/) |
+| **Default Branch / License** | `main` · `Not specified` |
+| **Documentation Depth** | README 7,041 B · **12** `/docs` & root docs |
+| **Conversation History** | **19** thread(s) (2026-11-11 → 2026-12-30) |
+| **Latest Release** | `v1.0.0` (2026-11-18) |
+| **Open Issues / PRs** | 1 issue(s) · 1 PR(s) |
+| **Homepage / Demo** | [https://kelvin-orpin.vercel.app](https://kelvin-orpin.vercel.app) |
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 31 root entries, README 7,041 B, 12 /docs & root docs, last commit 2026-12-02. | GitHub (eOzkahq/Kelvin) |
+| Recent active development | `Verified` | Last commit 2026-12-02 (29d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `api/`, `packages/`, `scripts/` |
+| **Config / Manifests** | `.env.example`, `.gitignore`, `eslint.config.js`, `package-lock.json`, `package.json` |
+| **Documentation** | `CONTRIBUTING.md`, `PRE-09_FINAL_REVIEW.md`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/`, `docker-compose.backup.yml`, `docker-compose.yml` |
+| **Other** | `.gitleaks.toml`, `.golangci.yml`, `.pre-commit-config.yaml`, `.vercelignore`, `apps/`, `artifacts/`, `deploy/`, `go.work`, `go.work.sum`, `infra/`, `mock-target/`, `reports/`, `tools/`, `vercel.json` |
+
+### README Functional Sections
+
+- **Kelvin**
+  - **📌 Core Architecture & Technology Stack**
+    - **Architectural Decisions (ADR Summary)**
+  - **📚 Project Documentation & Governance**
+  - **📂 Monorepo Structure**
+  - **🚀 Roadmap & Milestones**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Go`, `anti-ssrf`, `appsec`, `cybersecurity`, `devsecops`, `docker`, `golang`
+- **Discussed in conversations:** `Go` (16), `React` (12), `Docker` (9), `LLM` (9), `Redis` (8), `RAG` (6), `Python` (6), `Vitest` (6), `Rust` (5), `MCP` (5)
+- **CI Workflows:** `Build Artifact Security & Supply Chain Verification`, `CI`, `Staged Deployment & Environment Promotion`, `Production Quality & Verification Gate`, `Scanner runtime images`, `Scanner Approved Image Publication`, `Scanner Release Readiness Gate`, `Security`, `Copilot`, `Copilot cloud agent`, `Dependabot Updates`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/Kelvin/blob/main/CONTRIBUTING.md) | 4,981 B | Thank you for contributing to Kelvin! Kelvin is an enterprise-grade, modular security assessment and vulnerability management platform desig |
+| [`SECURITY.md`](https://github.com/eOzkahq/Kelvin/blob/main/SECURITY.md) | 4,590 B | Classification:** Public — Vulnerability Disclosure Policy **Effective Date:** 2026-10-27 **Owner:** Product Security Team (`security@kelvin |
+| [`docs/ARCHITECTURE_AND_FEATURES.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/ARCHITECTURE_AND_FEATURES.md) | 8,615 B | Kelvin Security Platform — Features & Architectural Design |
+| [`docs/MVP_AND_PHASE_BIFURCATION.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/MVP_AND_PHASE_BIFURCATION.md) | 7,349 B | Kelvin MVP Definition & Phase Bifurcation Framework |
+| [`docs/PRODUCT_VISION.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/PRODUCT_VISION.md) | 8,831 B | Kelvin Security Platform — Product Vision and Scope |
+| [`docs/ROADMAP.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/ROADMAP.md) | 4,690 B | Kelvin Platform Engineering Roadmap (225-Issue Trajectory) |
+| [`docs/api/API_STANDARDS.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/api/API_STANDARDS.md) | 30,803 B | \| Field \| Value \| \| :--- \| :--- \| \| **Status** \| Baseline — Peer Review Required \| \| **Milestone** \| Phase 1 — Foundation & Core Architectur |
+| [`docs/architecture/ACCEPTED_RISK_APPROVAL_AND_EXCEPTION_GOVERNANCE.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/architecture/ACCEPTED_RISK_APPROVAL_AND_EXCEPTION_GOVERNANCE.md) | 3,101 B | Accepted-Risk Approval and Exception Governance Architecture |
+| [`docs/architecture/ADVANCED_AUDIT_SEARCH_AND_FILTERING.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/architecture/ADVANCED_AUDIT_SEARCH_AND_FILTERING.md) | 2,253 B | Advanced Audit Search and Filtering Architecture |
+| [`docs/architecture/API_CREDENTIAL_AND_KEY_LIFECYCLE_MANAGEMENT.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/architecture/API_CREDENTIAL_AND_KEY_LIFECYCLE_MANAGEMENT.md) | 2,884 B | API Credential and Key Lifecycle Management Architecture |
+| [`docs/architecture/API_RATE_LIMITING_AND_FAIR_USE_CONTROLS.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/architecture/API_RATE_LIMITING_AND_FAIR_USE_CONTROLS.md) | 1,990 B | API Rate Limiting & Fair-Use Controls Architecture |
+| [`docs/architecture/ARCHITECTURE_RECONCILIATION_REPORT.md`](https://github.com/eOzkahq/Kelvin/blob/main/docs/architecture/ARCHITECTURE_RECONCILIATION_REPORT.md) | 12,238 B | Kelvin Scanner Execution Platform — Architecture Reconciliation Report |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to the Kelvin Security Platform · 1. Code of Conduct & Acceptable Use · 2. Security Vulnerability Reporting · 3. Getting Started & Development Setup · 4. Branching Strategy & Git Workflow · 5. Coding & Testing Standards
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to the Kelvin Security Platform
+
+Thank you for contributing to Kelvin! Kelvin is an enterprise-grade, modular security assessment and vulnerability management platform designed exclusively for authorized security assessments.
+
+Please read this document carefully before submitting code, filing issues, or opening pull requests.
+
+---
+
+## 1. Code of Conduct & Acceptable Use
+
+Kelvin is built for defensive security and authorized testing. All contributors must strictly adhere to our [Acceptable Use Policy](docs/security/ACCEPTABLE_USE.md).
+
+We strictly prohibit:
+- Committing weaponized exploits or unconstrained scanner payloads.
+- Circumventing built-in target validation, anti-SSRF filters, or DNS rebinding protections.
+- Scanning arbitrary third-party networks or systems without explicit, documented authorization.
+- Committing secrets, production keys, or internal credentials to the repository.
+
+---
+
+## 2. Security Vulnerability Reporting
+
+If you discover a security vulnerability within the Kelvin platform itself, **do not open a public GitHub issue**. Please review [SECURITY.md](SECURITY.md) for our coordinated disclosure process and submit your report privately via GitHub Private Security Advisories or to `security@kelvin-security.internal`.
+
+---
+
+## 3. Getting Started & Development Setup
+
+Before contributing code, set up your local development environment following our single-command onboarding guide:
+
+1. Follow the prerequisites (Docker 24+, Go 1.22+, Node.js 20+) in [docs/development/LOCAL_SETUP.md](docs/development/LOCAL_SETUP.md).
+2. Copy `.env.example` to `.env`.
+3. Launch the containerized local development stack (PostgreSQL 15+, Redis 7+, MinIO S3, and isolated mock target lab):
+   ~~~bash
+   npm run docker:up
+   ~~~
+4. Verify the build and test suites:
+   ~~~bash
+   npm test
+   npm run lint
+   npm run build
+   ~~~
+
+---
+
+## 4. Branching Strategy & Git Workflow
+
+Kelvin follows a **Trunk-based development flow** centered around `main` (production-ready) and `develop` (integration branch):
+
+1. **Create a feature branch:**
+   Branch names must follow the format:
+   - `feature/<issue-number>-<short-description>` (e.g. `feature/18-contributor-workflows`)
+   - `fix/<issue-number>-<short-description>` (e.g. `fix/42-ssrf-dns-rebinding`)
+   - `docs/<issue-number>-<short-description>` (e.g. `docs/17-testing-strategy`)
+
+2. **Commit conventions:**
+   All commit messages must adhere to the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+   ~~~text
+   <type>(<scope>): <short imperative summary>
+
+   [optional body explaining problem, rationale, and design]
+
+   Refs: P1-XX / Fixes #XX
+   ~~~
+   Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.  
+   Allowed scopes: `api`, `worker`, `web`, `schemas`, `common`, `scope`, `auth`, `db`, `devex`, `security`.
+
+---
+
+## 5. Coding & Testing Standards
+
+Review our detailed testing requirements in [docs/development/TESTING_STRATEGY.md](docs/development/TESTING_STRATEGY.md):
+
+- **Zero Outbound Internet Requests:** Tests must never make live network calls to the external internet. Use `httptest.NewServer`, `miniredis`, `go-sqlmock`, or mock fixtures (`packages/schemas/fixtures/raw/`).
+- **Mandatory Negative Security Tests:** Any PR modifying scope verification, anti-SSRF, auth middleware, or RLS policies must include negative test suites demonstrating that invalid or adversarial inputs are safely rejected.
+- **Cov
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy — Kelvin Security Platform · 1. Our Security Commitment · 2. Supported Versions · 3. Reporting a Vulnerability (Coordinated Disclosure) · Method 1: GitHub Private Security Advisories (Recommended) · Method 2: Encrypted Email Disclosure
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy — Kelvin Security Platform
+
+**Classification:** Public — Vulnerability Disclosure Policy  
+**Effective Date:** 2026-10-27  
+**Owner:** Product Security Team (`security@kelvin-security.internal`)
+
+---
+
+## 1. Our Security Commitment
+
+The Kelvin Security Platform is an enterprise-grade security assessment and vulnerability management system. As a platform built by and for security professionals, we hold our own software to the highest security standards.
+
+We take all security vulnerabilities seriously and welcome coordinated, responsible disclosure from the independent security research community, customers, and contributors.
+
+---
+
+## 2. Supported Versions
+
+Security updates, vulnerability patches, and CVE fixes are actively maintained and released for the following versions:
+
+| Version Branch | Supported | Release Type |
+| :--- | :--- | :--- |
+| `main` / Latest Release (v0.x / v1.x) | :white_check_mark: Yes | Active Development / Latest Stable |
+| Prior Minor Releases (< Current - 1) | :x: No | Community / Archived |
+
+We strongly recommend always running the latest stable release or container image.
+
+---
+
+## 3. Reporting a Vulnerability (Coordinated Disclosure)
+
+> [!CAUTION]
+> **DO NOT report suspected security vulnerabilities through public GitHub issues, discussions, or pull requests.**
+> Public disclosure puts organizations and users at risk of exploitation before a defensive patch can be distributed.
+
+If you believe you have discovered a vulnerability in Kelvin (including in the API control plane, worker daemon sandboxing, frontend web dashboard, or shared packages), please report it privately using one of the following methods:
+
+### Method 1: GitHub Private Security Advisories (Recommended)
+1. Navigate to the repository's **Security** tab on GitHub.
+2. Under "Reporting", click **Report a vulnerability** to open a draft private advisory.
+3. Provide a clear description, reproduction steps, affected versions, and a proof of concept (PoC).
+
+### Method 2: Encrypted Email Disclosure
+If GitHub Private Advisories are unavailable, send an email to:
+- **Primary Security Contact:** `security@kelvin-security.internal`
+- **Subject Line:** `[VULNERABILITY DISCLOSURE] Kelvin - <Vulnerability Class / Short Summary>`
+- If submitting sensitive details or working exploit code, please encrypt your email using our PGP public key (fingerprint available on key servers or upon request).
+
+---
+
+## 4. What to Include in Your Report
+
+To help our security response team triage and remediate the issue rapidly, please provide:
+1. **Description & Impact:** A clear explanation of the flaw and its potential security impact (e.g., cross-tenant data leakage, container breakout, anti-SSRF bypass, privilege escalation).
+2. **Affected Components:** Specific services, files, API endpoints, or commit hashes involved.
+3. **Step-by-Step Reproduction:** Minimal, deterministic steps or HTTP requests required to reproduce the issue.
+4. **Proof of Concept (PoC):** Non-destructive code or script demonstrating the flaw.
+5. **Proposed Remediation:** If you have developed a patch or mitigation, please share it with us.
+
+---
+
+## 5. Our Response Timeline
+
+We commit to the following response timeline for all reported vulnerabilities:
+
+| Stage | Target Response Time | Action |
+| :--- | :--- | :--- |
+| **Initial Acknowledgment** | **Within 24 hours** | Confirmation of report receipt and initial assessment by an engineer. |
+| **Triage & Validation** | **Within 72 hours** |
+```
+
+</details>
+
+### `docs/ARCHITECTURE_AND_FEATURES.md`
+**Sections:** Kelvin Security Platform — Features & Architectural Design · 1. Executive Summary & Product Vision · 2. Core Feature Matrix · 2.1 Scope & Target Authorization Engine · 2.2 Modular Scanning & Orchestration · 2.3 Unified Findings & Evidence Normalization
+
+<details>
+<summary>Inspect excerpt of <code>docs/ARCHITECTURE_AND_FEATURES.md</code></summary>
+
+```markdown
+# Kelvin Security Platform — Features & Architectural Design
+
+## 1. Executive Summary & Product Vision
+
+**Kelvin** is an enterprise-grade, modular security assessment and vulnerability management platform designed exclusively for authorized assessments. It provides a unified orchestration environment for asset management, target scope validation, modular scan execution, normalized findings analysis, and executive reporting.
+
+The platform eliminates the fragmentation of running isolated command-line scanners by providing a centralized, policy-enforced control plane and sandboxed execution workers.
+
+~~~mermaid
+flowchart LR
+    A["Target Assets & Scope"] --> B["Kelvin Control Plane (Go 1.22+)"]
+    B --> C["Policy & Scope Enforcement"]
+    C --> D["Job Broker (Redis 7+)"]
+    D --> E["Sandboxed Worker Engine (OCI)"]
+    E --> F["Normalized Findings Pipeline (v1 Schema)"]
+    F --> G["Evidence Store & Deduplication (PostgreSQL / S3)"]
+    G --> H["Interactive Dashboards & Reports (React 18+)"]
+~~~
+
+---
+
+## 2. Core Feature Matrix
+
+### 2.1 Scope & Target Authorization Engine
+* **Strict Scope Validation:** RFC 1918 / loopback / link-local prevention, DNS rebinding mitigations via socket-level DNS pinning, and redirect destination enforcement.
+* **Asset Ownership Verification:** DNS TXT record or HTTP challenge verification before aggressive scans.
+* **Scan Profiles:** Low-impact passive discovery, standard automated assessment, and authorized deep assessment modes (see [`docs/architecture/SCAN_PROFILES.md`](SCAN_PROFILES.md)).
+
+### 2.2 Modular Scanning & Orchestration
+* **Vendor-Agnostic Worker Protocol:** Scanner engines communicate via isolated, standardized CLI/API wrappers.
+* **Asynchronous Job Queues:** Distributed task queuing with prioritization, cancellation, heartbeats, and timeout management (Redis 7+ BullMQ pattern, ADR-0003).
+* **Process Isolation:** Worker sandboxing running unprivileged rootless OCI containers (ADR-0005) preventing compromised scan targets from executing arbitrary commands or SSRF against host services.
+
+### 2.3 Unified Findings & Evidence Normalization
+* **Canonical Vulnerability Schema:** Converts heterogeneous scanner outputs (e.g., OpenVAS, Nuclei, ZAP, Trivy) into standard vulnerability records (`packages/schemas/finding.v1.json`, ADR-0002).
+* **Finding Deduplication & Fingerprinting:** Asset + Endpoint + Vulnerability Type fingerprinting to eliminate redundant alerts.
+* **Evidence Preservation:** Encrypted storage of raw request/response payloads, screenshots, and proof-of-concept steps with automatic redaction of sensitive credentials.
+
+### 2.4 Multi-Tenant Access & Role-Based Control (RBAC)
+* **Tenant Isolation:** Row-Level Security (RLS) policies in PostgreSQL 15+ ensuring zero leakage between distinct enterprise tenants or projects (`docs/security/RBAC_MATRIX.md`).
+* **Granular Permissions:** Strict separation between Platform Admin, Tenant Admin, Security Analyst, and Read-Only Auditor roles.
+* **Immutable Audit Trail:** Append-only recording of assessment initialization, approvals, target additions, and findings exports in PostgreSQL (zero UPDATE/DELETE permissions).
+
+---
+
+## 3. High-Level System Architecture
+
+Kelvin follows an asynchronous, event-driven micro-modular architecture consisting of five primary tiers:
+1. **Presentation Tier:** React 18+ / TypeScript / Vite / Tailwind SPA dashboard (`apps/web`, ADR-0004).
+2. **Control Plane (API Gateway & Co
+```
+
+</details>
+
+### `docs/MVP_AND_PHASE_BIFURCATION.md`
+**Sections:** Kelvin MVP Definition & Phase Bifurcation Framework · 1. Product Scope Bifurcation · 2. Core Domain Data Model (MVP ERD)
+
+<details>
+<summary>Inspect excerpt of <code>docs/MVP_AND_PHASE_BIFURCATION.md</code></summary>
+
+```markdown
+# Kelvin MVP Definition & Phase Bifurcation Framework
+
+## 1. Product Scope Bifurcation
+
+To guarantee rapid validation, operational reliability, and architectural purity, Kelvin explicitly bifurcates product capabilities into three distinct categories: **MVP Core Scope**, **Post-MVP Growth Scope**, and **Strict Non-Goals** (formally codified in [`docs/PRODUCT_VISION.md`](PRODUCT_VISION.md)).
+
+~~~mermaid
+flowchart TD
+    subgraph InScopeMVP["MVP Scope (Phase 1 & Phase 2 Baseline)"]
+        A1["Scope & Policy Enforcement (Anti-SSRF & DNS Pinning)"]
+        A2["Asynchronous Job Lifecycle Engine (Go 1.22+ FSM)"]
+        A3["Multi-Tenant Control Plane (PostgreSQL 15+ RLS)"]
+        A4["Rootless OCI Worker Sandbox (Docker/Podman - ADR-0005)"]
+        A5["Canonical Finding Schema Normalization (v1 JSON)"]
+        A6["Basic HTML/JSON/PDF Report Export"]
+    end
+
+    subgraph FutureScope["Post-MVP Scope (Phases 3 — 6)"]
+        B1["Enterprise SSO / SAML 2.0 & OIDC Federation"]
+        B2["Distributed Multi-Region Cloud Worker Clusters"]
+        B3["Continuous External Attack Surface Monitoring (EASM)"]
+        B4["AI-Guided Vulnerability Prioritization & PoC Verification"]
+        B5["Jira / GitHub Issues Bidirectional Sync"]
+    end
+
+    subgraph NonGoals["Strict Non-Goals (Excluded Out of Scope)"]
+        C1["Unconstrained Arbitrary Port Flooding / DDoS"]
+        C2["Unauthenticated Public Scanning Service"]
+        C3["Automatic Exploitation / Payload Dropping"]
+        C4["Commercial Antivirus / EDR Replacement"]
+    end
+
+    InScopeMVP -->|Evolutionary Progression| FutureScope
+~~~
+
+---
+
+## 2. Core Domain Data Model (MVP ERD)
+
+The relational schema strictly isolates assessment definitions, target scoping, execution jobs, and discovered findings (formal specification: [`docs/architecture/DATA_MODEL.md`](architecture/DATA_MODEL.md), ADR-0002):
+
+~~~mermaid
+erDiagram
+    TENANT ||--o{ USER : contains
+    TENANT ||--o{ PROJECT : owns
+    PROJECT ||--o{ ASSET : tracks
+    PROJECT ||--o{ ASSESSMENT : schedules
+    ASSESSMENT ||--o{ JOB : dispatches
+    JOB ||--o{ FINDING : produces
+    FINDING ||--o{ EVIDENCE : attaches
+    ASSESSMENT ||--o{ REPORT : compiles
+
+    TENANT {
+        uuid id PK
+        string name
+        string slug UK
+        timestamp created_at
+    }
+
+    USER {
+        uuid id PK
+        uuid tenant_id FK
+        string email UK
+        string password_hash
+        string role
+        boolean is_active
+    }
+
+    PROJECT {
+        uuid id PK
+        uuid tenant_id FK
+        string name
+        string description
+        jsonb scope_boundaries
+    }
+
+    ASSET {
+        uuid id PK
+        uuid project_id FK
+        string target_type
+        string value
+        boolean is_verified
+    }
+
+    ASSESSMENT {
+        uuid id PK
+        uuid project_id FK
+        string profile_name
+        string status
+        timestamp scheduled_at
+    }
+
+    JOB {
+        uuid id PK
+        uuid assessment_id FK
+        string worker_id
+        string status
+        integer exit_code
+        timestamp started_at
+        timestamp finished_at
+    }
+
+    FINDING {
+        uuid id PK
+        uuid job_id FK
+        string fingerprint UK
+        string title
+        string severity
+        float confidence
+        string cwe_id
+        string affected_target
+    }
+
+    EVIDENCE {
+        uuid id PK
+        uuid finding_id FK
+        string
+```
+
+</details>
+
+### `docs/PRODUCT_VISION.md`
+**Sections:** Kelvin Security Platform — Product Vision and Scope · 1. Executive Summary & Core Problem Statement · The Kelvin Solution · 2. Intended Users & Primary Workflows · 3. Scope Matrix: MVP Capabilities vs. Long-Term Vision
+
+<details>
+<summary>Inspect excerpt of <code>docs/PRODUCT_VISION.md</code></summary>
+
+```markdown
+# Kelvin Security Platform — Product Vision and Scope
+
+**Document Control**
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | Approved — Baseline |
+| **Milestone** | Phase 1 — Foundation & Core Architecture (`P1-01`) |
+| **Owner** | Product Engineering & Architecture |
+| **Review Cadence** | Semi-annual or upon major milestone boundary transition |
+| **Related Docs** | `docs/product/PERSONAS.md`, `docs/security/THREAT_MODEL.md`, `docs/security/ACCEPTABLE_USE.md`, `docs/architecture/SYSTEM_ARCHITECTURE.md`, `docs/architecture/SCAN_PROFILES.md`, `docs/MVP_AND_PHASE_BIFURCATION.md` |
+| **Classification** | Internal — Product Specification |
+
+---
+
+## 1. Executive Summary & Core Problem Statement
+
+Modern enterprise security testing is plagued by **fragmentation, operational friction, and severe security risks**:
+1. **Tooling Fragmentation:** Security teams run disparate command-line scanners (Nmap, Nuclei, OWASP ZAP, OpenVAS, Trivy) in isolation, yielding incompatible output formats, conflicting severity ratings, and massive finding duplication.
+2. **Operational Overhead:** Analysts waste hours correlating raw CLI logs, manually deduplicating identical vulnerabilities, and drafting custom reports instead of driving remediation.
+3. **Severe Platform & SSRF Risks:** Traditional scanning platforms lack strict trust boundaries. Executing unconstrained scans against user-submitted targets frequently leads to Server-Side Request Forgery (SSRF) into cloud metadata (`169.254.169.254`), accidental scanning of internal RFC 1918 networks, and potential container breakout by compromised scanner binaries.
+
+### The Kelvin Solution
+
+**Kelvin** is an enterprise-grade, modular security assessment and vulnerability management platform designed exclusively for authorized assessments. It unifies heterogeneous security scanners into a single, policy-enforced control plane with deterministic state orchestration, rootless worker sandboxing, canonical vulnerability deduplication, and compliance-grade audit logging.
+
+~~~mermaid
+flowchart LR
+    A["Target Assets & Scope Boundaries"] --> B["Kelvin Control Plane (Go 1.22+)"]
+    B --> C["Strict Target Scope & Anti-SSRF Engine"]
+    C --> D["Task Broker (Redis 7+)"]
+    D --> E["Ephemeral Rootless Workers (OCI Sandbox)"]
+    E --> F["Normalized Finding Pipeline (v1 Schema)"]
+    F --> G["Encrypted Persistence & Evidence (PostgreSQL 15+ / S3)"]
+    G --> H["Auditor & Analyst Dashboard (React 18+ SPA)"]
+~~~
+
+---
+
+## 2. Intended Users & Primary Workflows
+
+Kelvin is engineered around three primary user personas defined in [`docs/product/PERSONAS.md`](product/PERSONAS.md):
+
+| Persona | Role | Primary Workflow in Kelvin |
+| :--- | :--- | :--- |
+| **Junior AppSec Analyst** | Vulnerability Triager | Onboards authorized targets, launches baseline scan profiles, reviews normalized findings, inspects redacted evidence, and exports remediation tickets. |
+| **Senior Security Engineer** | Platform Operator | Configures custom scan profiles, validates asset ownership challenges, manages scanner adapter integrations, and inspects worker fleet health and egress policies. |
+| **Compliance & Platform Admin** | Governance Auditor | Manages organization tenant settings, inspects immutable audit trails, signs off on high-impact active scans, and generates executive compliance reports. |
+
+---
+
+## 3. Scope Matrix: MVP Capabilities vs. Long-Term Vision
+
+Kelvin strictly bifurcates product capabilities to ensure rapid validation without compromis
+```
+
+</details>
+
+### `docs/ROADMAP.md`
+**Sections:** Kelvin Platform Engineering Roadmap (225-Issue Trajectory) · 1. Overview & Phased Trajectory · 2. Release Milestones & Phase Breakdown · 3. Branching & Contribution Strategy
+
+<details>
+<summary>Inspect excerpt of <code>docs/ROADMAP.md</code></summary>
+
+```markdown
+# Kelvin Platform Engineering Roadmap (225-Issue Trajectory)
+
+## 1. Overview & Phased Trajectory
+
+Kelvin's product development is organized into six major evolutionary phases spanning 225 planned issues. Each phase delivers a functional, tested increment of capability while preserving zero-trust security invariants.
+
+~~~mermaid
+gantt
+    title Kelvin Security Platform — Engineering Roadmap
+    dateFormat  YYYY-MM
+    section Phase 1: Foundation
+    Requirements, Threat Model & Scope Engine  :active, p1_1, 2026-10, 2026-11
+    API Scaffolding, DB & Queue Abstraction     :active, p1_2, 2026-11, 2026-12
+    Milestone 1 Completion (Issues 01-25)      :milestone, m1, 2026-12, 0d
+    section Phase 2: Engine Integration
+    Sandboxed Runner & Scanner Adapters       :p2_1, 2026-12, 2027-01
+    Finding Normalization Pipeline            :p2_2, 2027-01, 2027-02
+    section Phase 3: Findings & Evidence
+    Deduplication, Correlation & Risk Scoring :p3_1, 2027-02, 2027-03
+    Executive Reporting & Export Engine        :p3_2, 2027-03, 2027-04
+    section Phase 4: Enterprise & Tenancy
+    Multi-Tenancy, SSO/SAML & RBAC            :p4_1, 2027-04, 2027-05
+    Audit Logging & Compliance Controls        :p4_2, 2027-05, 2027-06
+    section Phase 5: Continuous Monitoring
+    Scheduled Scans & Change Detection        :p5_1, 2027-06, 2027-07
+    Alerting & SIEM / Webhook Integrations    :p5_2, 2027-07, 2027-08
+    section Phase 6: Ecosystem & Advanced AI
+    Custom Plugin SDK & Marketplace           :p6_1, 2027-08, 2027-09
+    AI Remediation Analysis & Verification     :p6_2, 2027-09, 2027-10
+~~~
+
+---
+
+## 2. Release Milestones & Phase Breakdown
+
+| Phase | Milestone Title | Issue Range | Focus Areas | Exit Criteria |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phase 1** | **Foundation & Core Architecture** | `P1-01` to `P1-25` *(Current)* | Scope enforcement, threat model, API scaffolding, job queues, persistence, CI/CD | Secure baseline control plane; verifiable scope rejection; job state machine |
+| **Phase 2** | **Scanner Engines & Worker Isolation** | `P2-26` to `P2-65` | Worker daemon, Docker sandbox, network discovery, web scanner adapters, finding normalizers | Isolated containerized execution; 3 integrated scanner engines |
+| **Phase 3** | **Findings Pipeline & Risk Intelligence**| `P3-66` to `P3-110` | Vulnerability deduplication, CWE/CVE mapping, severity calculation, evidence redaction, PDF/JSON reporting | Normalized vulnerability database; zero redundant alerts for duplicate runs |
+| **Phase 4** | **Multi-Tenancy & Enterprise Governance**| `P4-111` to `P4-150`| Organization hierarchies, fine-grained RBAC, OIDC/SAML authentication, tamper-proof audit trails | Multi-tenant isolation verified by penetration tests; SOC2 readiness |
+| **Phase 5** | **Continuous Assessment & Automation**   | `P5-151` to `P5-185`| Cron-based scanning, differential attack surface mapping, Slack/Jira/Webhook dispatchers | Automated alerting on newly exposed services; CI/CD pipeline scanner plugin |
+| **Phase 6** | **Extensibility & Advanced Analytics**  | `P6-186` to `P6-225`| Third-party plugin SDK, distributed worker clustering, heuristic prioritization, automated PoC verification | Community plugin ecosystem; enterprise-scale distributed deployment |
+
+---
+
+## 3. Branching & Contribution Strategy
+
+Kelvin enforces strict branch protection and Trunk-Based Gitflow with squash merges. Direct commits to `main` are prohibited.
+
+``
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-27` (chat `#25515faa`, `Conversation-derived`):** **Kelvin** — Found at [kelvin](file:///C:/Users/USER/Desktop/Extras/pending-projects/kelvin) (`eOzkahq/Kelvin`).
+- **`2026-12-16` (chat `#b52caaba`, `Conversation-derived`):** Fetching all PRs across **DevBuildz**, **DevDigest**, and **Kelvin** to see which ones still need review.
+- **`2026-12-16` (chat `#b52caaba`, `Conversation-derived`):** - **`eOzkahq/Kelvin`:** **0** unreviewed PRs remaining (all already approved).
+- **`2026-11-18` (chat `#efdb2cc0`, `Conversation-derived`):** - **Verification**: - Regex scan of [reportsApi.ts](file:///c:/Users/USER/Desktop/Extras/pending-projects/kelvin/apps/web/src/features/reports/reportsApi.ts) confirmed zero malformed tags or entity spaces.
+- **`2026-11-18` (chat `#efdb2cc0`, `Conversation-derived`):** Frontend Reports ([reportModel.ts](file:///C:/Users/USER/Desktop/Extras/pending-projects/kelvin/apps/web/src/features/reports/reportModel.ts)) — What Differs vs.
+- **`2026-11-16` (chat `#230ae0c4`, `Conversation-derived`):** | Both files have also been copied directly into [apps/web/public/](file:///C:/Users/USER/Desktop/Extras/pending-projects/kelvin/apps/web/public/) as `logo.svg`, `favicon.svg`, and `kelvin-lockup.svg`.
+
+### Supporting Conversation Citations
+Connected **19** accessible conversation(s) (**10** direct user mention(s)) spanning `2026-11-11` → `2026-12-30`. Aliases matched: `eozkahq/kelvin`, `kelvin`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#a524c948` | Yes | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-27` | `#25515faa` | Yes | `TypeScript`, `JavaScript`, `Go`, `React`, `Tailwind`, `Redis` |
+| `2026-12-19` | `#c02e6634` | Yes | `Go`, `Redis`, `LLM` |
+| `2026-12-16` | `#b52caaba` | Yes | `Go`, `React`, `Astro`, `Tailwind`, `Drizzle`, `Vitest` |
+| `2026-12-02` | `#41a5fe00` | Yes | `TypeScript`, `Go`, `Rust`, `Electron`, `React`, `Tailwind` |
+| `2026-12-02` | `#31ab5934` | Yes | `Go`, `React`, `Tailwind` |
+| `2026-11-29` | `#aca1901e` | Yes | `Python`, `Go`, `React`, `SQLite`, `Redis`, `FastAPI` |
+| `2026-11-18` | `#efdb2cc0` | Yes | `Go`, `React`, `Docker`, `Redis`, `Playwright`, `Vitest` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-02` | `35717ee` | fix(nav): normalize PLATFORM_ADMIN role to OrgAdmin in Sidebar |
+| `2026-12-02` | `21778c2` | fix(nav): allow WorkspaceAdmin/OWNER to see Promo Codes in sidebar and link from Settings |
+| `2026-12-02` | `f51d547` | Merge pull request #789 from eOzkahq/feat/issue-788-dynamic-admin-promo-codes |
+| `2026-12-02` | `6032dd0` | fix(billing): remove hardcoded promo code and add Admin Promo Codes page |
+| `2026-12-01` | `7c6dae0` | Merge pull request #780 from eOzkahq/feat/issue-759-wire-domain-packages |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-02 (`35717ee`): fix(nav): normalize PLATFORM_ADMIN role to OrgAdmin in Sidebar
+- **Recommended next step:** Clarify and commit an explicit software license.
+- **Full handoff checklist:** **[Kelvin — What's Left / Where We Left Off →](/projects/kelvin/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/Kelvin</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Kelvin
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Phase](https://img.shields.io/badge/Status-Phase_1:_Foundation_%26_Core_Architecture-orange.svg)](#roadmap--milestones)
+[![Architecture](https://img.shields.io/badge/Architecture-Modular_Security_Platform-green.svg)](#core-architecture--technology-stack)
+
+> **Kelvin** is an enterprise-grade, modular security assessment and vulnerability management platform designed exclusively for authorized assessments. It provides a unified orchestration environment for asset inventory, strict target scope enforcement, modular scan execution, normalized findings analysis, and executive reporting.
+
+---
+
+## 📌 Core Architecture & Technology Stack
+
+Kelvin eliminates the operational fragmentation of manual security scanners by centralizing assessment policies and executing scans within sandboxed, anti-SSRF worker environments.
+
+~~~mermaid
+flowchart LR
+    A["Target Assets & Scope"] --> B["Kelvin Control Plane\n(Go 1.22+ / net/http)"]
+    B --> C["Scope & Policy Enforcement\n(Anti-SSRF & DNS Pinning)"]
+    C --> D["Job Execution Broker\n(Redis 7+ BullMQ Pattern)"]
+    D --> E["Sandboxed Worker Fleet\n(Rootless OCI Containers)"]
+    E --> F["Normalized Findings Pipeline\n(Finding Schema v1)"]
+    F --> G["Encrypted Persistence\n(PostgreSQL 15+ RLS / S3)"]
+    G --> H["Web Dashboard & Reports\n(React 18+ / Vite / Tailwind)"]
+~~~
+
+### Architectural Decisions (ADR Summary)
+- **Backend Control Plane (ADR-0001):** Implemented in **Go 1.22+** utilizing the Go standard library `net/http` as the primary HTTP framework, `go.uber.org/zap` for structured logging, and `spf13/viper` for centralized configuration.
+- **Relational Persistence Layer (ADR-0002):** Built on **PostgreSQL 15+** with database-level Row-Level Security (RLS) enforcing tenant isolation (`tenant_id = current_tenant_id()`), connection pooling via `jackc/pgx/v5`, and versioned SQL migrations managed via `golang-migrate`.
+- **Distributed Job Queue & Execution Broker (ADR-0003):** Backed by **Redis 7+** implementing a BullMQ-compatible execution queue pattern with AOF persistence, short-lived worker lease tokens, and PostgreSQL state reconciliation.
+- **Frontend SPA Architecture (ADR-0004):** **React 18+ (SPA)** with **TypeScript**, built via **Vite**, styled with **Tailwind CSS** and accessible primitives (Radix UI / shadcn), and managed via **TanStack Query** for server state.
+- **Scanner Worker Sandboxing (ADR-0005):** Disposable, unprivileged **Rootless OCI Containers** (Docker/Podman) executing with non-root UID, read-only root filesystems (`noexec` tmpfs), custom seccomp/AppArmor profiles, and strict egress proxies blocking RFC 1918 and cloud metadata (`169.254.169.254`).
+
+---
+
+## 📚 Project Documentation & Governance
+
+The platform engineering specifications are organized into canonical documentation:
+
+1. **[Product Vision & Scope](docs/PRODUCT_VISION.md) (`P1-01`):** Core problem statement, user personas, MVP capability matrix, and explicit non-goals.
+2. **[User Personas & Workflows](docs/product/PERSONAS.md) (`P1-02`):** Detailed role specifications (Analyst, Engineer, Admin) and end-to-end user journeys.
+3. **[Platform Threat Model](docs/security/THREAT_MODEL.md) (`P1-03`):** STRIDE analysis, trust boundaries, SSRF mitigations, and scanner breakout defenses.
+4. **[Acceptable Use Policy](docs/security/ACCEPTABLE_USE.md) (`P1-04`):** Target ownership challenges, verification protocols, and rules of engagement.
+5. **[Scan Profile Taxonomy](docs/architecture/SCAN_PROFILES.md) (`P1-05`):** Declarative execution budgets, check whitelists, and scan intensity modes.
+6. **[High-Level System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) (`P1-06`):** Micro-modular tier decomposition, communication protocols, and network boundaries.
+7. **[Architecture Decision Records](docs/architecture/decisions/) (`P1-07`):** Formal records (ADR-0001 to ADR-0005) establishing the tech stack.
+8. **[Repository Layout & Standards](docs/architecture/REPOSITORY_LAYOUT.md) (`P1-08`):** Monorepo structure, boundary rules, and development conventions.
+9. **[API Standards & Envelopes](docs/api/API_STANDARDS.md) (`P1-09`):** RFC 7807 problem details, correlation tracing, and standard success envelopes.
+10. **[Domain Data Model](docs/architecture/DATA_MODEL.md) (`P1-10`):** Relational Entity-Relationship Diagram (ERD) with tenant-isolated schemas.
+11. **[Unified Finding Schema](docs/architecture/FINDING_SCHEMA.md) (`P1-11`):** Canonical vulnerability normalization contracts and fingerprint deduplication.
+12. **[RBAC & Multi-Tenancy Matrix](docs/security/RBAC_MATRIX.md) (`P1-12`):** Role-based access control policies and OpenAPI security annotations.
+13. **[Engineering Roadmap & Milestones](docs/ROADMAP.md):** 225-issue trajectory across 6 evolutionary phases and Trunk-based Git branching strategy.
+14. **[MVP Definition & Phase Bifurcation](docs/MVP_AND_PHASE_BIFURCATION.md):** Detailed Phase 1 to Phase 6 scope boundaries.
+
+---
+
+## 📂 Monorepo Structure
+
+~~~text
+kelvin/
+├── apps/
+│   ├── api/            # Go 1.22+ API Control Plane (ADR-0001)
+│   ├── web/            # React 18+ / Vite / Tailwind SPA (ADR-0004)
+│   └── worker/         # Go 1.22+ Task Daemon supervising OCI Sandboxes (ADR-0005)
+├── packages/
+│   ├── schemas/        # Canonical JSON Schemas (finding.v1.json, api-envelope, etc.)
+│   └── common/         # Shared Go & TypeScript utilities (logging, crypto, redaction)
+├── db/
+│   └── migrations/     # Versioned SQL migrations for golang-migrate (ADR-0002)
+├── docs/               # Platform architecture, security, and product documentation
+├── scripts/            # Build, test, and schema validation scripts
+└── tests/              # Test fixtures and mock vulnerability targets
+~~~
+
+---
+
+## 🚀 Roadmap & Milestones
+
+Development is tracked via GitHub Milestones:
+- **Phase 1 — Foundation & Core Architecture (`P1-01` to `P1-26`)** *(In Progress)*:
+  - Establishing project vision
+```
+
+</details>

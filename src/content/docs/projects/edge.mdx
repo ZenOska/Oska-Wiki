@@ -1,0 +1,398 @@
+---
+title: "Edge"
+description: "Control plane, Go CLI, and Next.js dashboard for deploying and monitoring eOzka apps across a Dell Vostro homelab, Oracle Cloud VMs, Kaggle GPU jobs, and future bare-metal servers over Tailscale and Docker."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="edge" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/edge/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+A centrally managed, provider-agnostic infrastructure management project for **eOzka**.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Early Concept / Scaffold** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/Edge`](https://github.com/eOzkahq/Edge) |
+| **Primary Language** | [Go](/platforms/go/) |
+| **Default Branch / License** | `main` · `mit` |
+| **Documentation Depth** | README 1,226 B · **11** `/docs` & root docs |
+| **Conversation History** | **16** thread(s) (2026-11-11 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 20 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 21 root entries, README 1,226 B, 11 /docs & root docs, last commit 2026-12-28. | GitHub (eOzkahq/Edge) |
+| Recent active development | `Verified` | Last commit 2026-12-28 (2d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (6) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-11-11–2026-12-30); confirm alignment with current codebase. | 2026-12-29 #60cbcbc7, 2026-12-29 #60cbcbc7 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | None at root |
+| **Config / Manifests** | `.editorconfig`, `.env.example`, `.gitignore` |
+| **Documentation** | `CONTRIBUTING.md`, `LICENSE`, `README.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/`, `Makefile` |
+| **Other** | `.sops.yaml`, `.yamllint.yml`, `ansible/`, `applications/`, `automation/`, `cli/`, `inventory/`, `monitoring/`, `providers/`, `schemas/`, `security/`, `services/` |
+
+### README Functional Sections
+
+- **EOI — eOzka Operating Infrastructure**
+  - **Initial Environment**
+  - **Core Capabilities Planned**
+  - **Documentation**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Go`, `ansible`, `control-plane`, `devops`, `docker`, `gitops`, `go`
+- **Discussed in conversations:** `Go` (15), `React` (10), `LLM` (10), `Python` (9), `Rust` (8), `Docker` (8), `TypeScript` (7), `RAG` (7), `Tailscale` (7), `MCP` (5)
+- **CI Workflows:** `Lint`, `Secret Scan`, `Test`, `Validate Config`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/Edge/blob/main/CONTRIBUTING.md) | 2,081 B | Contributing to eOzka Operating Infrastructure (EOI) |
+| [`docs/architecture/current-state.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/current-state.md) | 3,088 B | GHOST-NODE — Verified Current State (Phase 0 Audit) |
+| [`docs/architecture/decisions/0000-template.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0000-template.md) | 477 B | Status:** Proposed \| Accepted \| Superseded - **Date:** YYYY-MM-DD - **Decision Owner:** eOzka-server-infra |
+| [`docs/architecture/decisions/0001-provider-agnostic-architecture.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0001-provider-agnostic-architecture.md) | 819 B | ADR-0001: EOI is a provider-agnostic infrastructure management project |
+| [`docs/architecture/decisions/0002-ghost-node-replaceable-hub.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0002-ghost-node-replaceable-hub.md) | 800 B | ADR-0002: GHOST-NODE is the initial central hub, not a permanent architecture dependency |
+| [`docs/architecture/decisions/0003-service-placement-over-pooled-compute.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0003-service-placement-over-pooled-compute.md) | 801 B | ADR-0003: Applications are distributed by independently deploying services, not by pooling RAM/CPU |
+| [`docs/architecture/decisions/0004-tailscale-private-networking.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0004-tailscale-private-networking.md) | 783 B | ADR-0004: Tailscale is the initial private networking layer |
+| [`docs/architecture/decisions/0005-docker-compose-per-node.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0005-docker-compose-per-node.md) | 676 B | ADR-0005: Docker Compose is the initial per-node deployment mechanism |
+| [`docs/architecture/decisions/0006-ansible-node-configuration.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0006-ansible-node-configuration.md) | 643 B | ADR-0006: Ansible is the initial node configuration tool |
+| [`docs/architecture/decisions/0007-go-for-api-and-cli.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0007-go-for-api-and-cli.md) | 641 B | ADR-0007: Go is the proposed language for the management API and CLI |
+| [`docs/architecture/decisions/0008-nextjs-typescript-dashboard.md`](https://github.com/eOzkahq/Edge/blob/main/docs/architecture/decisions/0008-nextjs-typescript-dashboard.md) | 610 B | ADR-0008: Next.js/TypeScript is the proposed dashboard stack |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to eOzka Operating Infrastructure (EOI) · Workflow: Issue -&gt; Branch -&gt; Test -&gt; PR -&gt; Review · Security & Secret Hygiene · Attribution & Integrity
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to eOzka Operating Infrastructure (EOI)
+
+Welcome to the **eOzka Operating Infrastructure (EOI)** repository. This repo is the single source of truth for EOI architecture, node inventory, provisioning automation, control-plane services, and operational runbooks.
+
+## Workflow: Issue -> Branch -> Test -> PR -> Review
+
+1. **Pick an eligible GitHub Issue** from the active phase/milestone and verify its dependencies (`blockedBy`) are resolved.
+2. **Branch from `main`** using a descriptive prefix:
+   - `feat/<issue-number>-<short-description>`
+   - `fix/<issue-number>-<short-description>`
+   - `docs/<issue-number>-<short-description>`
+   - `test/<issue-number>-<short-description>`
+   - `refactor/<issue-number>-<short-description>`
+3. **Implement small, reviewable changes** scoped to the issue. Do not mix unrelated components in one PR.
+4. **Test locally** before opening a PR (YAML/JSON schema validation, `go test`, `npm test`, `ansible-lint`, etc.).
+5. **Open a Pull Request** using `.github/pull_request_template.md`:
+   - Use Conventional Commit titles: `feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`.
+   - Link the issue (`Closes #N` or `Refs #N`). Never close parent epics prematurely.
+   - Assign `team:eozka-server-infra` members and apply relevant labels/milestones.
+   - Document exact test commands, outputs, and any environment limitations honestly.
+6. **Wait for maintainer review** before merging. Never merge your own PR automatically.
+
+## Security & Secret Hygiene
+
+- **Never commit** `.env` files, SSH private keys, Tailscale auth keys, cloud API keys, database dumps, or Terraform/OpenTofu `.tfstate` files.
+- Use secret **references** (e.g., `EOI_SSH_GHOST_NODE`) in YAML inventory and `.env.example` for dummy placeholders.
+- Pin GitHub Actions by full commit SHA with `persist-credentials: false` and least-privilege `permissions`.
+
+## Attribution & Integrity
+
+- Preserve accurate commit authorship and attribution.
+- Never fabricate test results or claim manual hardware verification that was not performed.
+```
+
+</details>
+
+### `docs/architecture/current-state.md`
+**Sections:** GHOST-NODE — Verified Current State (Phase 0 Audit) · 1. Hardware & Thermals · 2. Operating System, Storage & Boot Behavior · 3. Networking, Firewall & Identity Separation · 4. Key Gaps Identified for Phases 2 & 8
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/current-state.md</code></summary>
+
+```markdown
+# GHOST-NODE — Verified Current State (Phase 0 Audit)
+
+> **Audit Date:** 2026-12-24  
+> **Host Identity:** `homelab-ghost-node` (`ghost-node`, Dell Vostro 3400)  
+> **Note:** This document records sanitized live observations from Phase 0 discovery. Credentials, tokens, and private keys are omitted.
+
+## 1. Hardware & Thermals
+
+| Component | Verified Value |
+|---|---|
+| Vendor / Model | Dell Inc. Vostro 3400 |
+| Firmware | `1.43.0` (`2025-12-02`) |
+| CPU | 11th Gen Intel Core i3-1115G4 @ 3.00 GHz (2 cores, 4 threads, VT-x enabled) |
+| Memory | `7.5 GiB` total (`1.0 GiB` used, `6.5 GiB` available at audit), `4.0 GiB` swap (`0 B` used) |
+| Storage | Seagate Mobile HDD `ST1000LM035-1RK172` (1.00 TB) |
+| SMART Health | `PASSED` (`Reallocated_Sector_Ct: 0`, `Current_Pending_Sector: 0`, `Power_On_Hours: 13320`, `Temp: 32 C`) |
+| CPU / Thermal | Package `75.0 C` (high/crit `100.0 C`), `fan1: 0 RPM` at low load (`0.08` load avg) |
+
+## 2. Operating System, Storage & Boot Behavior
+
+- **OS:** Ubuntu `24.04.5 LTS` (`noble`), Kernel `Linux 6.8.0-155-generic`, `x86-64`
+- **Partitions & LVM (`ubuntu-vg` on `/dev/sda3`, `<928.46 GiB` PV, `<128.46 GiB` free):**
+  - `/dev/sda1`: `1.1 GiB` vfat (`/boot/efi`)
+  - `/dev/sda2`: `2.0 GiB` ext4 (`/boot`)
+  - `ubuntu-lv`: `100.00 GiB` ext4 (`/`, 12% used)
+  - `srv`: `700.00 GiB` ext4 (`/srv`, label `GHOST-SRV`, 1% used)
+- **`/srv` Layout:**
+  - `/srv/apps/{kelvin,forge,alisa,airis}`
+  - `/srv/backups/{backup-postgres.sh,backup-postgres-globals.sh,postgres/}`
+  - `/srv/databases/`
+  - `/srv/docker/{homepage,cloudflared,portainer,uptime-kuma,dozzle,postgres,redis}`
+  - `/srv/logs/`
+  - `/srv/shared/eOzka/{01-Management..09-Archives}`
+- **Systemd & Boot:**
+  - `systemctl --failed`: `0` failed units.
+  - `docker`, `tailscaled`, and `cron` are `enabled`.
+  - Default target is `graphical.target`; `/etc/systemd/system/getty@tty1.service.d/override.conf` is present.
+
+## 3. Networking, Firewall & Identity Separation
+
+- **Tailscale:** Active on `tailscale0`; peers observed: `ghost-node` (Linux) and `ghost-05` (Windows).
+- **Host Firewall (`ufw`):** Active, default `deny (incoming)`, `allow (outgoing)`.
+  - `22/tcp (OpenSSH)` allowed `Anywhere` (hardening to private network planned in Phase 2 `#56`).
+  - `445/tcp` (Samba) allowed on `tailscale0` (`smbd`/`nmbd` currently bind `0.0.0.0:139,445`).
+- **Loopback-bound Services:** `homepage` (`127.0.0.1:3002`), `uptime-kuma` (`127.0.0.1:3001`), and `portainer` (`127.0.0.1:9443`).
+- **Identity Separation:** `homelab-ghost-node` is strictly the Dell Vostro 3400 homelab. Any Oracle Cloud VM is a separate inventory entity (`oracle-*`).
+
+## 4. Key Gaps Identified for Phases 2 & 8
+
+1. Restrict SSH (`22/tcp`) to private network (`tailscale0`) after verifying emergency access (`#56`).
+2. Review Samba (`139`/`445`) interface binding so it does not listen on `0.0.0.0` outside `tailscale0`.
+3. Monitor CPU package temperature (`75 C` at idle) and laptop fan behavior (`#63`).
+4. Schedule `backup-postgres.sh` via cron/systemd timer and add encrypted off-host backup copy (`#99`, `#111`).
+```
+
+</details>
+
+### `docs/architecture/decisions/0000-template.md`
+**Sections:** ADR-NNNN: Title · Context · Considered Options · Decision · Consequences & Trade-offs · Revisit Conditions
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/decisions/0000-template.md</code></summary>
+
+```markdown
+# ADR-NNNN: Title
+
+- **Status:** Proposed | Accepted | Superseded
+- **Date:** YYYY-MM-DD
+- **Decision Owner:** eOzka-server-infra
+
+## Context
+What problem or architectural requirement motivates this decision?
+
+## Considered Options
+1. Option A
+2. Option B
+
+## Decision
+What was chosen and why.
+
+## Consequences & Trade-offs
+Positive outcomes, operational costs, and constraints introduced.
+
+## Revisit Conditions
+What concrete triggers would cause us to revisit this decision?
+```
+
+</details>
+
+### `docs/architecture/decisions/0001-provider-agnostic-architecture.md`
+**Sections:** ADR-0001: EOI is a provider-agnostic infrastructure management project · Context · Considered Options · Decision · Consequences & Trade-offs · Revisit Conditions
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/decisions/0001-provider-agnostic-architecture.md</code></summary>
+
+```markdown
+# ADR-0001: EOI is a provider-agnostic infrastructure management project
+
+- **Status:** Accepted
+- **Date:** 2026-12-24
+- **Decision Owner:** eOzka-server-infra
+
+## Context
+EOI starts with a Dell Vostro homelab and Oracle Cloud VMs, but must support future bare-metal or alternate cloud providers without rewriting application definitions.
+
+## Considered Options
+1. Lock into Oracle Cloud APIs/concepts.
+2. Isolate provider differences in `providers/` and `inventory/`.
+
+## Decision
+EOI isolates provider-specific logic in provider adapters and inventory metadata; application definitions remain provider-neutral.
+
+## Consequences & Trade-offs
+Slightly higher upfront schema design, but zero vendor lock-in for workloads.
+
+## Revisit Conditions
+Only revisit if eOzka standardizes permanently on a single managed cloud.
+```
+
+</details>
+
+### `docs/architecture/decisions/0002-ghost-node-replaceable-hub.md`
+**Sections:** ADR-0002: GHOST-NODE is the initial central hub, not a permanent architecture dependency · Context · Considered Options · Decision · Consequences & Trade-offs · Revisit Conditions
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/decisions/0002-ghost-node-replaceable-hub.md</code></summary>
+
+```markdown
+# ADR-0002: GHOST-NODE is the initial central hub, not a permanent architecture dependency
+
+- **Status:** Accepted
+- **Date:** 2026-12-24
+- **Decision Owner:** eOzka-server-infra
+
+## Context
+GHOST-NODE (Dell Vostro 3400, 8 GB RAM, 1 TB HDD) is available now, but is laptop hardware and not suitable as a permanent single point of failure.
+
+## Considered Options
+1. Hard-code Vostro IPs/paths across scripts.
+2. Reference logical `control-plane-hosts` group and keep state in Git + off-host backups.
+
+## Decision
+GHOST-NODE hosts the initial control plane while remaining replaceable by future rack/bare-metal hardware.
+
+## Consequences & Trade-offs
+Requires disciplined off-host backups and avoiding Vostro-specific hard-coding.
+
+## Revisit Conditions
+Revisited during Phase 9 rack-server migration.
+```
+
+</details>
+
+### `docs/architecture/decisions/0003-service-placement-over-pooled-compute.md`
+**Sections:** ADR-0003: Applications are distributed by independently deploying services, not by pooling RAM/CPU · Context · Considered Options · Decision · Consequences & Trade-offs · Revisit Conditions
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/decisions/0003-service-placement-over-pooled-compute.md</code></summary>
+
+```markdown
+# ADR-0003: Applications are distributed by independently deploying services, not by pooling RAM/CPU
+
+- **Status:** Accepted
+- **Date:** 2026-12-24
+- **Decision Owner:** eOzka-server-infra
+
+## Context
+Multiple heterogeneous VMs and a homelab laptop cannot behave as one single-system-image machine with pooled RAM.
+
+## Considered Options
+1. Attempt distributed memory/compute clustering.
+2. Deploy independent services communicating over explicit APIs/queues/DBs.
+
+## Decision
+EOI uses service placement across nodes over private networking, not pooled RAM or CPU.
+
+## Consequences & Trade-offs
+Applications must communicate over network APIs and handle partial node failure.
+
+## Revisit Conditions
+Never for general web/API workloads; specialized HPC/distributed ML frameworks are scoped separately.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** If you want, I can open a batch of these as properly formatted issues in `Inkesk-Dozing/beam` using your Edge/DeepLense template and CodeAtlas labels.
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** **Create the 6 issues** using the full Edge + DeepLense template and CodeAtlas labels (`3` in `Inkesk-Dozing/beam`, `3` in `Vibhu-Oska`).
+- **`2026-12-26` (chat `#f8005297`, `Conversation-derived`):** **`Edge` is now public:** `eOzkahq/Project-EOI---eOzka-Operating-Infrastructure` (`id: 1510015450`) was renamed to `eOzkahq/Edge` and switched to **`public`** (`private: False`, `visibility: public`).
+- **`2026-12-19` (chat `#da92f345`, `Conversation-derived`):** U3-LA: Illustrate Kruskal's algorithm using edge sorting and Union-Find; plus the MCQ on graph a..g asking which sequence is NOT a valid Kruskal MST.
+- **`2026-12-19` (chat `#da92f345`, `Conversation-derived`):** * *U3-LA:* Illustrate **Kruskal's algorithm** using edge sorting and Union-Find; plus the MCQ on graph `a..g` asking which sequence is NOT a valid Kruskal MST.
+- **`2026-11-11` (chat `#8d2c6b33`, `Conversation-derived`):** - Computes multi-edge reinforcement for nodes with multiple incoming connections from primary seeds using diminishing-return union calculations.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#094011f6`, `Conversation-derived`):** - **Edge cases:** `explore_k &gt; len(remaining)`, `remaining == []`, and `explore_k &lt; 0`.
+- **`2026-12-30` (chat `#a524c948`, `Conversation-derived`):** There are no automated tests for `check-skill.py` edge cases (missing frontmatter, broken relative links, invalid `name` format) or script argument validation.
+- **`2026-12-30` (chat `#c88b023f`, `Conversation-derived`):** - If you want extra buffer so none of Dec 24's remaining PRs sit near the edge, **~98** non-PR events drops Dec 24 completely.
+- **`2026-12-29` (chat `#8cfffd20`, `Conversation-derived`):** Here is the full picture of where **`eOzkahq/Edge`** stands right now, what is already built, what is still pending operationally, and what to do next.
+- **`2026-11-11` (chat `#8d2c6b33`, `Conversation-derived`):** - **Health & Rollback Endpoints**: - `GET /api/v1/repos/&#123;repo_id&#125;/ingest/health`: Evaluates repository status (`healthy`, `degraded`, `broken`), reports node/edge counts, and lists recent ingestion error logs.
+
+### Supporting Conversation Citations
+Connected **16** accessible conversation(s) (**16** direct user mention(s)) spanning `2026-11-11` → `2026-12-30`. Aliases matched: `eozkahq/edge`, `edge`, `edge cli`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#094011f6` | Yes | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-30` | `#a524c948` | Yes | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-30` | `#3fe09030` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Docker`, `PostgreSQL` |
+| `2026-12-30` | `#10125006` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Redis`, `Vitest` |
+| `2026-12-29` | `#8cfffd20` | Yes | `TypeScript`, `Go`, `Docker`, `Tailscale`, `Caddy` |
+| `2026-12-29` | `#60cbcbc7` | Yes | `Python`, `Go`, `Electron`, `React`, `Docker`, `Pytest` |
+| `2026-12-29` | `#f6ad0928` | Yes | `Go`, `Rust`, `Electron`, `LLM` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-28` | `94a8804` | Merge pull request #213 from eOzkahq/feat/kaggle-prom-scrape |
+| `2026-12-28` | `59f7713` | feat(monitoring): add eoi-gpu-workers scrape job for kaggle-t4x2-worker |
+| `2026-12-26` | `a16a2ab` | Merge pull request #212 from eOzkahq/fix/grafana-provisioning-mounts |
+| `2026-12-26` | `377adb2` | fix(monitoring): mount dashboards outside ro provisioning dir |
+| `2026-12-26` | `10cc874` | fix(monitoring): mount Grafana provisioning and EOI dashboards |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-28 (`94a8804`): Merge pull request #213 from eOzkahq/feat/kaggle-prom-scrape
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[Edge — What's Left / Where We Left Off →](/projects/edge/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/Edge</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# EOI — eOzka Operating Infrastructure
+
+A centrally managed, provider-agnostic infrastructure management project for **eOzka**.
+
+## Initial Environment
+
+- **GHOST-NODE (Dell Vostro 3400 homelab)** — Initial central management hub and selected self-hosted services.
+- **Oracle Cloud VMs** — Distributed application services and general-purpose compute.
+- **Kaggle GPU Sessions** — Ephemeral, job-based GPU workers for AI/ML workloads.
+- **Future Hardware** — Bare-metal / rack-server migration path via logical `control-plane-hosts`.
+
+## Core Capabilities Planned
+
+- Central web dashboard (Next.js + TypeScript) and Go CLI (`eoi`) backed by a Go Management API.
+- Private node connectivity over Tailscale with least-privilege ACLs.
+- Version-controlled infrastructure inventory and JSON Schema validation.
+- Automated node configuration (Ansible) and multi-node application deployment (Docker Compose).
+- Central monitoring, bounded logs, encrypted off-host backups, and audit history.
+
+## Documentation
+
+- Architecture Overview: [`docs/architecture/overview.md`](docs/architecture/overview.md)
+- Implementation Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
+- Contribution Guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+```
+
+</details>

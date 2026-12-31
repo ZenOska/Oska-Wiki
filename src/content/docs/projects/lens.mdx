@@ -1,0 +1,338 @@
+---
+title: "Lens"
+description: "Deterministic AI-agent and PR automation detector with explainable signals, behavioral shift tracking, GitHub Action, CLI, and Hono/React dashboard."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="lens" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/lens/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Open-Source AI Agent & PR Automation Detector with Explainable Signals & Behavioral Shift Monitoring Catch drive-by AI PR spam, bot-farm forks, and stealth contributor drift — 100% deterministic TypeScript engine with zero black-box dependencies.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Released / Active** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/Lens`](https://github.com/eOzkahq/Lens) |
+| **Primary Language** | [TypeScript](/platforms/typescript/) |
+| **Default Branch / License** | `main` · `Not specified` |
+| **Documentation Depth** | README 15,595 B · **2** `/docs` & root docs |
+| **Conversation History** | **9** thread(s) (2026-12-22 → 2026-12-30) |
+| **Latest Release** | `v0.1.0` (2026-12-30) |
+| **Open Issues / PRs** | 12 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 17 root entries, README 15,595 B, 2 /docs & root docs, last commit 2026-12-30. | GitHub (eOzkahq/Lens) |
+| Recent active development | `Verified` | Last commit 2026-12-30 (0d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (2) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-12-22–2026-12-30); confirm alignment with current codebase. | 2026-12-30 #094011f6, 2026-12-30 #10125006 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `packages/`, `scripts/` |
+| **Config / Manifests** | `.gitignore`, `package.json`, `pnpm-lock.yaml` |
+| **Documentation** | `ACCESS_CONTROL.md`, `AGENT_REGISTRY.md`, `CONTRIBUTING.md`, `DATABASE.md`, `MODULES.md`, `README.md`, `SECURITY.md`, `TESTING.md` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `apps/`, `pnpm-workspace.yaml`, `tsconfig.base.json` |
+
+### README Functional Sections
+
+- **eOzka Lens (`eozkahq/lens`)**
+  - **Table of Contents**
+  - **1. Origin & Core Principle**
+  - **2. Architecture & Monorepo Layout**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `TypeScript`, `ai-agent-detection`, `automation-detection`, `behavioral-analytics`, `eozka`, `github-actions`, `hono`
+- **Discussed in conversations:** `Go` (7), `React` (7), `Python` (6), `Redis` (5), `MCP` (4), `TypeScript` (4), `Rust` (4), `Docker` (4), `LLM` (4), `Tailscale` (4)
+- **CI Workflows:** `CI`, `eOzka Bot`, `eOzka Maintenance`, `eOzka PR Trigger`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/Lens/blob/main/CONTRIBUTING.md) | 2,744 B | Thanks for helping. This page covers how to pick up work and what a pull request needs before it can be merged. |
+| [`SECURITY.md`](https://github.com/eOzkahq/Lens/blob/main/SECURITY.md) | 1,362 B | \| Version \| Supported \| \| :--- \| :--- \| \| `0.1.x` \| Yes \| \| `&lt; 0.1.0` \| No \| |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to eOzka Lens · Picking up an issue · Before you start · Getting the code · Setup and checks · Pull requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to eOzka Lens
+
+Thanks for helping. This page covers how to pick up work and what a pull request needs before it can be merged.
+
+## Picking up an issue
+
+- Comment on the issue first and wait to be assigned before you start.
+- One assigned issue per person at a time.
+- An assigned issue with no activity for 2 weeks may be reassigned.
+
+## Before you start
+
+- Search open issues and pull requests first; someone may already be working on it.
+- If two pull requests fix the same thing, the earlier one gets priority.
+- Open an issue to discuss first before changing scoring weights, classification thresholds, or core dependencies.
+
+## Getting the code
+
+1. Fork the repository on GitHub, then clone your fork:
+
+   ~~~bash
+   git clone https://github.com/<your-username>/Lens.git
+   cd Lens
+   ~~~
+
+2. Add the original repository as `upstream`:
+
+   ~~~bash
+   git remote add upstream https://github.com/eOzkahq/Lens.git
+   ~~~
+
+3. Create a branch from an up-to-date `main`:
+
+   ~~~bash
+   git checkout main
+   git pull upstream main
+   git checkout -b <your-branch-name>
+   ~~~
+
+4. Install dependencies using Node >= 22 and pnpm 11+:
+
+   ~~~bash
+   pnpm install
+   ~~~
+
+## Setup and checks
+
+Run the same checks that CI runs:
+
+~~~bash
+pnpm test       # full Vitest suite (packages/engine)
+pnpm typecheck  # TypeScript check across all workspace packages
+pnpm -r build   # production build (engine, cli, action, web)
+~~~
+
+All tests and builds must pass before a pull request can be merged.
+
+## Pull requests
+
+- Keep each pull request small and focused: one issue per pull request.
+- Bug fixes and new detectors need unit or regression tests that fail without the change.
+- Use a conventional title, e.g. `feat(detectors): add push_burst temporal detector`, `docs: ...`, or `test(regression): ...`.
+- Put `Closes #N` in the description so the issue closes when the pull request is merged.
+- Follow the PR template (`How It Works`, `Files Changed`, `Verification` with actual commands run).
+- Recommended (not mandatory): sign off commits with DCO (`git commit -s`).
+
+## CI, eOzka Bot, and review
+
+- CI for first-time contributors requires maintainer approval before running.
+- `eOzka Bot` runs PR triage, CLA checks, and `/review` feedback on pull requests.
+- When a maintainer is waiting for you to reply or push, the `waiting-on-author` workflow tracks inactivity and posts follow-up reminders. Replying or pushing stops the clock.
+
+## Security and test fixtures
+
+- Never commit real GitHub tokens, emails, or un-anonymized contributor PII in `tests/fixtures/`.
+- Do not open public issues for security vulnerabilities. Report them privately via GitHub Security Advisories (`https://github.com/eOzkahq/Lens/security/advisories/new`).
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Response Targets · Security Boundaries & In-Scope Threats
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+| :--- | :--- |
+| `0.1.x` | Yes |
+| `< 0.1.0` | No |
+
+## Reporting a Vulnerability
+
+Please **do not** open a public GitHub issue for security vulnerabilities.
+
+Report vulnerabilities privately through GitHub Security Advisories:
+- https://github.com/eOzkahq/Lens/security/advisories/new
+
+### Response Targets
+- **Acknowledgement:** Within 48 hours of report submission.
+- **Triage & Assessment:** Within 5 business days.
+- **Coordinated Fix & Advisory:** Patched and released before public disclosure.
+
+## Security Boundaries & In-Scope Threats
+
+`eOzkahq/Lens` processes untrusted GitHub payloads, PR descriptions, and webhook events. The following threat classes are explicitly in scope:
+1. **Webhook Forgery & Replay:** Bypassing `X-Hub-Signature-256` HMAC validation (`verifyWebhookSignature`) or two-level `IdempotencyGuard` deduplication in `packages/engine/src/security/boundaries.ts`.
+2. **Prompt / Instruction Injection:** Untrusted PR or issue body text bypassing `sanitizeUntrustedText()` or spoofing honeypot challenge verification.
+3. **Static Analysis Isolation:** Any path where static code/text analysis executes repository code or leaks local filesystem/environment secrets.
+4. **ReDoS:** Catastrophic backtracking in regex-based text, branch-prefix, or commit-trailer detectors.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-30` (chat `#094011f6`, `Conversation-derived`):** **If you're skeptical about not using Docker:** `scripts/gen_model1_dataset.py` is pure Python (`deeplense.lens.DeepLens` + `lenstronomy 1.9.2` + `pyHalo`).
+- **`2026-12-30` (chat `#10125006`, `Conversation-derived`):** **Keep using our own `lens` CLI check** (`node packages/cli/dist/index.js user Inkesk-Dozing`) after each PR to confirm `Fast PRs` / `PR Velocity` drops back down.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#10125006`, `Conversation-derived`):** Creating the remaining roadmap issues and the `v0.1.0` release on `eOzkahq/lens` — will share the full summary as soon as it finishes.
+
+### Supporting Conversation Citations
+Connected **9** accessible conversation(s) (**5** direct user mention(s)) spanning `2026-12-22` → `2026-12-30`. Aliases matched: `eozkahq/lens`, `lens`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#10125006` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Redis`, `Vitest` |
+| `2026-12-30` | `#3fe09030` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Docker`, `PostgreSQL` |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-26` | `#f8005297` | Yes | `Python`, `Go`, `Rust`, `Electron`, `React`, `LLM` |
+| `2026-12-22` | `#10a7c34d` | Yes | — |
+| `2026-12-30` | `#094011f6` | Referenced | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+| `2026-12-29` | `#04896394` | Referenced | `MCP` |
+| `2026-12-28` | `#d8d96b5c` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-30` | `1e3c3fb` | feat(tests): add scripts/obfuscate-fixture.ts PII and token scrubber (#12) (#35) |
+| `2026-12-30` | `de183bc` | feat(detectors): add push_burst temporal detector (#10) (#34) |
+| `2026-12-24` | `2cc3f55` | chore(owners): add VANSHIKADIXIT16 to CODEOWNERS |
+| `2026-12-23` | `4844c2f` | feat(detectors): add coding_marathons temporal detector (#25) |
+| `2026-12-23` | `b928844` | docs(db): document snapshot schema and retention rules in DATABASE.md (#24) |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-30 (`1e3c3fb`): feat(tests): add scripts/obfuscate-fixture.ts PII and token scrubber (#12) (#35)
+- **Recommended next step:** Clarify and commit an explicit software license.
+- **Full handoff checklist:** **[Lens — What's Left / Where We Left Off →](/projects/lens/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/Lens</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# eOzka Lens (`eozkahq/lens`)
+
+<p align="center">
+  <strong>Open-Source AI Agent & PR Automation Detector with Explainable Signals & Behavioral Shift Monitoring</strong><br />
+  <em>Catch drive-by AI PR spam, bot-farm forks, and stealth contributor drift — 100% deterministic TypeScript engine with zero black-box dependencies.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eOzkahq/lens/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="CI" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <a href="https://pnpm.io/"><img src="https://img.shields.io/badge/Monorepo-pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm" /></a>
+  <a href="https://hono.dev/"><img src="https://img.shields.io/badge/API-Hono-E36002?style=flat-square&logo=hono&logoColor=white" alt="Hono" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/Dashboard-React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" /></a>
+  <a href="https://github.com/eOzkahq/lens/issues"><img src="https://img.shields.io/github/issues/eOzkahq/lens?style=flat-square&color=22c55e" alt="Issues" /></a>
+  <a href="https://github.com/eOzkahq/lens/blob/main/package.json"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License" /></a>
+</p>
+
+---
+
+## Table of Contents
+
+1. [Origin & Core Principle](#1-origin--core-principle)
+2. [Architecture & Monorepo Layout](#2-architecture--monorepo-layout)
+3. [Phase 0 Contracts & Security Boundaries](#3-phase-0-contracts--security-boundaries)
+4. [The 12 Explainable Behavioral Detectors](#4-the-12-explainable-behavioral-detectors)
+5. [Behavioral Shift Detection (Drift)](#5-behavioral-shift-detection-drift)
+6. [Governed Agent Registry, PR Text & Code Analyzers](#6-governed-agent-registry-pr-text--code-analyzers)
+7. [Policy Engine, `.github/lens.yml` & Honeypot](#7-policy-engine-githublensyml--honeypot)
+8. [CLI, GitHub Action & Web Dashboard API](#8-cli-github-action--web-dashboard-api)
+9. [eOzka Bot Onboarding & Self-Protection](#9-eozka-bot-onboarding--self-protection)
+10. [Quick Start & Verification](#10-quick-start--verification)
+11. [PDD v1.2 Implementation Status & Roadmap](#11-pdd-v12-implementation-status--roadmap)
+
+---
+
+## 1. Origin & Core Principle
+
+**Why we built Lens:**
+- Existing tools like AgentScan outsource detection to black-box external packages (`@unveil/identity`, `@unveil/vk`, `@unveil/interlinked`) and split logic across multiple repositories.
+- Maintainers need **transparent, auditable math** (exact weights, raw observations, evidence) and **shift detection** to catch when a previously organic contributor suddenly starts behaving like an automated script or AI agent.
+- **Core Principle:** Lens identifies automation and AI-agent involvement; it does **not** automatically equate automation with abuse.
+- **Architectural Independence:** All consumers (`CLI`, `GitHub Action`, `Hono Webhook/API`, and upcoming `CL Bot`) call the local `@eozkahq/lens-engine` directly with zero external SaaS lock-in.
+
+---
+
+## 2. Architecture & Monorepo Layout
+
+~~~mermaid
+flowchart LR
+    GH["GitHub Events / Webhooks / CLI"] --> Orch["Scan Orchestrator (runIntelligenceScan)"]
+    Orch --> Signals["12 Behavioral Detectors + Shift"]
+    Orch --> Text["PR Text Analyzer"]
+    Orch --> Code["Static Code Analyzer"]
+    Orch --> Reg["Governed Agent Registry"]
+    Signals & Text & Code & Reg --> Report["IntelligenceReport"]
+    Report --> Policy["DefaultPolicyEngine (observe | annotate | enforce | report)"]
+    Report --> Reporters["JSON / SARIF v2.1.0 / CSV"]
+~~~
+
+~~~text
+lens/
+├── .github/
+│   ├── CODEOWNERS                         # * @Inkesk-Dozing
+│   ├── lens.yml                           # Repo-level policy & self-protection config
+│   └── workflows/
+│       ├── ci.yml                         # pnpm test && pnpm -r build
+│       ├── eozka-pr-trigger.yml           # PR event signal for eOzka Bot
+│       ├── eozka-bot.yml                  # pr-bot (/review), cla-bot, issue-bot
+│       └── eozka-maintenance.yml          # Weekly dashboard & daily waiting-on-author
+├── packages/
+│   ├── engine/                            # @eozkahq/lens-engine (core intelligence, contracts, security)
+│   │   └── src/
+│   │       ├── contracts/                 # IntelligenceSubject, ScanRequest, EvidenceItem, BehavioralDetector, PolicyEngine
+│   │       ├── security/                  # verifyWebhookSignature, IdempotencyGuard, sanitizeUntrustedText, withDeadline
+│   │       ├── registry/                  # Governed agent-registry (verified | probable | pattern-match)
+│   │       ├── signals.ts                 # 12 weighted behavioral detectors
+│   │       ├── shift.ts                   # Contributor drift & repo timeline spike detection
+│   │       ├── text-analyzer.ts           # Deterministic PR description analyzer + template stripping
+│   │       ├── code-analyzer.ts           # Static file-diff & commit-message analyzer
+│   │       ├── honeypot.ts                # Opt-in hidden LLM challenge & verification
+│   │       ├── config.ts                  # .github/lens.yml parser
+│   │       ├── policy.ts                  # DefaultPolicyEngine
+│   │       ├── reporters.ts               # JSON, SARIF v2.1.0, CSV formatters
+│   │       ├── orchestrator.ts            # runIntelligenceScan()
+│   │       ├── github.ts                  # Octokit REST helpers
+│   │       └── analyzer.ts                # analyzeEvents(), analyzeUser(), scanRepository()
+│   ├── cli/                               # @eozkahq/lens-cli (`lens user`, `lens repo`, `--format json|sarif|csv`)
+│   └── action/                            # @eozkahq/lens-action (Node 22 GitHub Action)
+└── apps/
+    └── web/                               # @eozkahq/lens-web (Hono
+```
+
+</details>

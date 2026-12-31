@@ -1,0 +1,37 @@
+---
+title: Demonstrations
+description: Reproducible setup, commands, expected output, and verification dates for team demos.
+hubType: demo
+---
+
+Every demonstration entry records a goal, prerequisites, exact setup commands, expected output, known limitations, cleanup steps, and last-tested date.
+
+## Demo 1: Run & Search the Project Knowledge Hub Locally
+
+- **Project:** `ZenOska/info-website`
+- **Goal:** Start the local knowledge hub, search for projects with Pagefind, inspect category navigation, and verify the accessible Knowledge Graph table.
+- **Prerequisites:** Node.js `>= 22`, `pnpm >= 10`
+- **Last tested:** `2026-12-31`
+
+### Setup & Commands
+
+```bash
+pnpm install
+pnpm check
+pnpm build
+pnpm preview
+```
+
+### Expected Output
+
+- `pnpm check` finishes with `0 errors`.
+- `pnpm build` generates static HTML under `dist/` and indexes all pages with Pagefind.
+- `pnpm preview` serves the hub locally with working search (`Ctrl+K` / `Cmd+K`), pinned **OSKA Projects**, **eOzkahq Projects**, **Independent Projects**, and `/graph/`.
+
+### Known Limitations
+
+- RBAC authentication enforcement requires a reverse proxy / OIDC layer or backend wrapper during self-hosted deployment; the static preview runs in local `team` mode.
+
+### Cleanup
+
+Stop the preview server with `Ctrl+C`. No background services or databases are left running.

@@ -1,0 +1,756 @@
+---
+title: "CodeAtlas"
+description: "Interactive codebase intelligence engine: AST graph visualization, pgvector semantic search & 5-signal issue-to-code mapping for monorepos."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="codeatlas" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/codeatlas/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+AI-Augmented Monorepo Onboarding Engine Turn any codebase into an interactive living architecture graph, query it with RAG, and map GitHub issues to exact source code locations.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`Inkesk-Dozing/CodeAtlas`](https://github.com/Inkesk-Dozing/CodeAtlas) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 13,755 B · **13** `/docs` & root docs |
+| **Conversation History** | **23** thread(s) (2026-11-01 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 10 issue(s) · 10 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 23 root entries, README 13,755 B, 13 /docs & root docs, last commit 2026-12-08. | GitHub (Inkesk-Dozing/CodeAtlas) |
+| Recent active development | `Verified` | Last commit 2026-12-08 (1d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (3) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-11-01–2026-12-30); confirm alignment with current codebase. | 2026-12-29 #60cbcbc7, 2026-12-29 #60cbcbc7 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `packages/`, `scripts/` |
+| **Config / Manifests** | `.env.example`, `.gitignore`, `package.json`, `pnpm-lock.yaml` |
+| **Documentation** | `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `.dockerignore`, `.gitattributes`, `.pre-commit-config.yaml`, `.prettierignore`, `.prettierrc`, `apps/`, `infra/`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `turbo.json` |
+
+### README Functional Sections
+
+- **CodeAtlas**
+  - **🏷️ GitHub Discoverability & Topics**
+  - **Monorepo layout**
+  - **Quick start**
+  - **Commands**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`, `ast`, `code-search`, `developer-tools`, `knowledge-graph`, `monorepo`, `nextjs`
+- **Discussed in conversations:** `Go` (18), `React` (13), `LLM` (11), `Rust` (9), `Docker` (9), `RAG` (9), `Python` (9), `Redis` (8), `Vitest` (8), `MCP` (6)
+- **CI Workflows:** `Dependabot Updates`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`AGENTS.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/AGENTS.md) | 1,341 B | Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/CONTRIBUTING.md) | 3,310 B | Thank you for your interest in contributing to CodeAtlas. This document provides guidelines and standards for contributing features, bug fix |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/SECURITY.md) | 1,848 B | The following table lists the supported versions of CodeAtlas for security patches. |
+| [`docs/.issues/00-phase-0-foundation.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/00-phase-0-foundation.md) | 28,436 B | Phase 0 Issues: Foundation, Infrastructure & Core Skeleton |
+| [`docs/.issues/01-phase-1-ingestion-graph.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/01-phase-1-ingestion-graph.md) | 30,248 B | Phase 1 Issues: Ingestion Engine, AST Parsers & Graph Persistence |
+| [`docs/.issues/02-phase-2-mapping-search.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/02-phase-2-mapping-search.md) | 30,688 B | Phase 2 Issues: Interactive Canvas UX, Search & Issue-to-Code Mapping Engine |
+| [`docs/.issues/03-phase-3-ai-docs-rag.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/03-phase-3-ai-docs-rag.md) | 27,252 B | Phase 3 Issues: AI Summaries, Living Documentation & RAG Chat Engine |
+| [`docs/.issues/04-phase-4-saas-production.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/04-phase-4-saas-production.md) | 26,481 B | Phase 4 Issues: Multi-Tenant SaaS, Security & Production Polish |
+| [`docs/.issues/05-phase-5-prime-advanced.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/05-phase-5-prime-advanced.md) | 26,868 B | Phase 5 Issues: CodeAtlas Prime Convergence & Advanced Enterprise Capabilities |
+| [`docs/.issues/06-phase-6-flight-simulator-telemetry-ecosystem.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/06-phase-6-flight-simulator-telemetry-ecosystem.md) | 77,833 B | Phase 6 Issues: Temporal Simulation, Developer Telemetry & Verifiable Credential Ecosystem |
+| [`docs/.issues/07-phase-7-ide-extensions-micro-workspaces.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/07-phase-7-ide-extensions-micro-workspaces.md) | 45,956 B | Phase 7 Issues: IDE Extensions, Micro-Workspaces & Cross-Monorepo Federation |
+| [`docs/.issues/08-phase-8-autonomous-swe-agents-benchmarks.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/08-phase-8-autonomous-swe-agents-benchmarks.md) | 45,052 B | Phase 8 Issues: Autonomous SWE Agents, Code Repair & Benchmark Evaluation |
+| [`docs/.issues/09-phase-9-enterprise-governance-airgapped.md`](https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/docs/.issues/09-phase-9-enterprise-governance-airgapped.md) | 52,056 B | Phase 9 Issues: Enterprise Governance, Security Compliance & Air-Gapped High Availability |
+
+### `AGENTS.md`
+**Sections:** This is NOT the Turborepo you know
+
+<details>
+<summary>Inspect excerpt of <code>AGENTS.md</code></summary>
+
+```markdown
+<!-- BEGIN:turborepo-agent-rules -->
+
+# This is NOT the Turborepo you know
+
+Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
+
+Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
+
+This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
+<!-- END:turborepo-agent-rules -->
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to CodeAtlas · Development Standards & Tooling · Prerequisites · Environment Initialization · Commit Message Conventions · Allowed Types
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to CodeAtlas
+
+Thank you for your interest in contributing to CodeAtlas. This document provides guidelines and standards for contributing features, bug fixes, documentation, and infrastructure enhancements.
+
+---
+
+## Development Standards & Tooling
+
+### Prerequisites
+- **Node.js**: >= 20.0.0
+- **pnpm**: >= 9.0.0
+- **Python**: >= 3.11
+- **Docker & Docker Compose**: For PostgreSQL (pgvector), Redis, MinIO, and Ollama
+
+### Environment Initialization
+
+~~~bash
+# Clone repository
+git clone https://github.com/Inkesk-Dozing/CodeAtlas.git
+cd CodeAtlas
+
+# Install dependencies
+pnpm install
+
+# Setup local environment
+cp .env.example .env
+
+# Start infrastructure containers
+docker compose -f infra/docker-compose.yml up -d
+
+# Run database migrations
+pnpm db:migrate
+
+# Start development servers
+pnpm dev
+~~~
+
+---
+
+## Commit Message Conventions
+
+CodeAtlas strictly enforces [Conventional Commits](https://www.conventionalcommits.org/). All commit messages must follow this structure:
+
+~~~text
+<type>(<scope>): <short summary>
+
+[optional body]
+
+[optional footer(s)]
+~~~
+
+### Allowed Types
+- `feat`: A new feature implementation
+- `fix`: A bug fix
+- `docs`: Documentation changes only
+- `style`: Code style changes (formatting, missing semi-colons, etc.)
+- `refactor`: Code restructuring without functional changes
+- `perf`: Performance improvements
+- `test`: Adding or updating unit/integration/E2E tests
+- `chore`: Maintenance, build scripts, configuration changes
+- `ci`: CI/CD workflows and automation scripts
+- `build`: Dependency and monorepo build configuration
+
+### Examples
+- `feat(ingestion): add tree-sitter Python AST parser engine`
+- `fix(api): resolve async connection pool exhaustion on batch graph insert`
+- `docs(api): update OpenAPI spec for graph neighborhood endpoint`
+
+---
+
+## Pull Request Process
+
+1. **Branch Naming**: Use the pattern `<type>/<issue-number>-<short-description>` or `<type>/issue-<number>-<short-description>` (e.g., `feat/issue-42-tree-sitter-parser` or `fix/issue-108-jwt-expiry`).
+2. **Issue Linking**: Every Pull Request must link to an existing GitHub issue using `Closes #<issue-id>` or `Fixes #<issue-id>`.
+3. **Linting & Formatting**: Ensure code adheres to Prettier, ESLint, and Ruff formatting rules before committing:
+   ~~~bash
+   pnpm lint
+   ruff check apps/api
+   ~~~
+4. **Unit & Integration Testing**: All pull requests must pass unit and integration tests with zero regression:
+   ~~~bash
+   pnpm test
+   python apps/api/benchmark_mapping.py --threshold 0.75
+   ~~~
+5. **Code Review Criteria**: Pull requests require at least one approving review from a core maintainer and green CI build checks.
+
+---
+
+## Pre-Commit Hooks & Quality Gates
+
+CodeAtlas utilizes pre-commit hooks (`.pre-commit-config.yaml`) to safeguard codebase integrity:
+- **Secret Scanning & Key Detection**: Scans for private keys, secrets, and large files.
+- **Python Quality Gate**: Automatically runs Ruff linting and formatting on `apps/api/`.
+- **Frontend Quality Gate**: Runs ESLint and TypeScript checks across Next.js and shared packages.
+- **Commit Linter**: Ensures commit messages conform to the Conventional Commits specification.
+
+To install pre-commit hooks locally:
+~~~bash
+pip install pre-commit
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+~~~
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Contact Protocol · Response Timelines · Disclosure Policy
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+The following table lists the supported versions of CodeAtlas for security patches.
+
+| Version | Supported          |
+| ------- | ------------------ |
+| 0.1.x   | :white_check_mark: |
+| < 0.1.0 | :x:                |
+
+## Reporting a Vulnerability
+
+The CodeAtlas project team takes security seriously. If you discover a security vulnerability within CodeAtlas, please follow these guidelines to report it privately:
+
+### Contact Protocol
+
+- **Do NOT** open a public GitHub issue for security vulnerabilities.
+- Submit reports directly via GitHub Private Vulnerability Reporting or email the security response team at `security@codeatlas.dev`.
+- Include detailed steps to reproduce, potential impact analysis, and proof-of-concept payloads where applicable.
+
+### Response Timelines
+
+- **Acknowledgement**: Within 24 hours of report receipt.
+- **Initial Assessment & CVSS Scoring**: Within 48 hours.
+- **Remediation & Patch Release**: Within 7 business days for Critical/High severity vulnerabilities, 30 days for Medium/Low.
+
+### Disclosure Policy
+
+We practice Coordinated Vulnerability Disclosure (CVD). We ask reporters to allow us a reasonable time frame to remediate the issue prior to public release.
+
+## Security Scanning & CI/CD Pipeline Controls
+
+CodeAtlas implements continuous automated security scanning:
+
+1. **Dependency Vulnerability Scanning**: Automated Snyk and Dependabot checks blocking critical/high CVE merges.
+2. **Static Application Security Testing (SAST)**: CodeQL scans executed on every pull request targeting `main`.
+3. **Secret Detection**: TruffleHog pre-commit hooks and GitHub Secret Scanning protecting against hardcoded credentials, JWT keys, and API tokens.
+4. **Container Image Scanning**: Trivy vulnerability scanning for `apps/api` and `apps/web` Docker build artifacts.
+```
+
+</details>
+
+### `docs/.issues/00-phase-0-foundation.md`
+**Sections:** Phase 0 Issues: Foundation, Infrastructure & Core Skeleton · 📊 Phase 0 Visual Architecture & Technical Blueprint Suite · 1. Monorepo & Container Infrastructure Architecture Flowchart · 2. GitHub OAuth Authentication & Session Sequence Diagram · 3. Git Branching & Release Strategy · Issue 1: Monorepo Orchestration with Turborepo & pnpm Workspaces
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/00-phase-0-foundation.md</code></summary>
+
+```markdown
+# Phase 0 Issues: Foundation, Infrastructure & Core Skeleton
+
+This document details all Phase 0 issues for CodeAtlas covering repository initialization, monorepo orchestration, Docker local development environment, database migrations, authentication, CI/CD pipelines, and baseline testing.
+
+---
+
+## 📊 Phase 0 Visual Architecture & Technical Blueprint Suite
+
+### 1. Monorepo & Container Infrastructure Architecture Flowchart
+
+~~~mermaid
+flowchart TD
+    subgraph Developer_Workspace["Local Developer Environment"]
+        Turborepo["Turborepo + pnpm Workspaces Orchestrator"]
+        NextWeb["Next.js 14 Frontend App (Port 3000)"]
+        FastAPIApp["FastAPI REST & WebSocket API (Port 8000)"]
+        SharedPkg["@codeatlas/shared (TypeScript Contracts)"]
+    end
+
+    subgraph Container_Tier["Docker Compose Local Services"]
+        Postgres["PostgreSQL 16 + pgvector Extension (Port 5432)"]
+        RedisStore["Redis 7 In-Memory Cache & Broker (Port 6379)"]
+        MinIOObject["MinIO S3-Compatible Object Store (Port 9000)"]
+        OllamaLocal["Ollama Local Neural Inference Engine (Port 11434)"]
+    end
+
+    subgraph CI_Automation["GitHub Actions CI Pipeline"]
+        LintTest["Turborepo Lint & Typecheck Matrix"]
+        PytestRunner["Pytest Asyncio Backend Test Harness"]
+        PlaywrightE2E["Playwright E2E Integration Suite"]
+    end
+
+    Turborepo --> NextWeb
+    Turborepo --> FastAPIApp
+    NextWeb --> SharedPkg
+    FastAPIApp --> Postgres
+    FastAPIApp --> RedisStore
+    FastAPIApp --> MinIOObject
+    FastAPIApp --> OllamaLocal
+    Developer_Workspace -.->|Git Push| CI_Automation
+~~~
+
+### 2. GitHub OAuth Authentication & Session Sequence Diagram
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant User as Developer Browser
+    participant Web as Next.js Web App
+    participant API as FastAPI Backend (/auth)
+    participant GH as GitHub OAuth Gateway
+    participant DB as PostgreSQL (users, sessions)
+
+    User->>Web: Click "Sign in with GitHub"
+    Web->>API: GET /api/v1/auth/github/login
+    API-->>Web: Redirect 302 (GitHub OAuth URL + CSRF state)
+    Web-->>User: Navigate to github.com/login/oauth/authorize
+    User->>GH: Authorize CodeAtlas App Permissions
+    GH-->>Web: Redirect to callback URL with auth code & state
+    Web->>API: POST /api/v1/auth/github/callback (code, state)
+    API->>GH: POST https://github.com/login/oauth/access_token
+    GH-->>API: Return GitHub Access Token
+    API->>GH: GET https://api.github.com/user
+    GH-->>API: Return User Profile (id, login, email, avatar)
+    API->>DB: Upsert User Record & Create Session Token
+    DB-->>API: Commit Success
+    API-->>Web: Set HTTP-Only Secure Cookie (JWT Session)
+    Web-->>User: Redirect to User Dashboard (/dashboard)
+~~~
+
+### 3. Git Branching & Release Strategy
+
+~~~mermaid
+gitGraph
+    commit id: "v0.1.0-init"
+    branch develop
+    checkout develop
+    commit id: "feat: turborepo"
+    commit id: "feat: docker-compose"
+    branch feat/auth-oauth
+    checkout feat/auth-oauth
+    commit id: "feat: github-oauth"
+    commit id: "test: auth-endpoints"
+    checkout develop
+    merge feat/auth-oauth id: "merge: oauth-flow"
+    branch feat/database-schema
+    checkout feat/database-schema
+    commit id: "feat: alembic-models"
+    checkout develop
+    merge feat/database-schema id: "merge: schema-v1"
+    checkout main
+    merge develop id: "release: v0.2.0-foundation" tag: "M0-GA"
+~~~
+
+---
+
+### Issue 1: Monorepo Orchestration with Turborepo & pnpm Workspaces
+- **GitHub Tra
+```
+
+</details>
+
+### `docs/.issues/01-phase-1-ingestion-graph.md`
+**Sections:** Phase 1 Issues: Ingestion Engine, AST Parsers & Graph Persistence · 📊 Phase 1 Visual Architecture & Technical Blueprint Suite · 1. Multi-Language Repository Ingestion & AST Extraction Flowchart · 2. Asynchronous Ingestion & pgvector Persistence Sequence Diagram · 3. Graph Database Schem
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/01-phase-1-ingestion-graph.md</code></summary>
+
+```markdown
+# Phase 1 Issues: Ingestion Engine, AST Parsers & Graph Persistence
+
+This document details all Phase 1 issues for CodeAtlas covering repository cloning, multi-language Abstract Syntax Tree (AST) parsing, entity extraction, relational dependency graph construction, pgvector embedding generation, and incremental webhook updates.
+
+---
+
+## 📊 Phase 1 Visual Architecture & Technical Blueprint Suite
+
+### 1. Multi-Language Repository Ingestion & AST Extraction Flowchart
+
+~~~mermaid
+flowchart TD
+    subgraph Ingestion_Pipeline["Repository Cloning & Discovery"]
+        RepoURL["Git Repository URL / Webhook Trigger"]
+        ShallowClone["Shallow Cloner (depth=1, blob:none)"]
+        FileScanner["Language Classifier & Tree-sitter Allocator"]
+    end
+
+    subgraph Parser_Matrix["Tree-sitter Language Grammars"]
+        TSParser["TypeScript / JavaScript Grammar"]
+        PyParser["Python Grammar"]
+        RustParser["Rust Grammar"]
+        GoParser["Go Grammar"]
+        JavaParser["Java / C# Grammar"]
+    end
+
+    subgraph Graph_Extraction["AST Node & Edge Extraction Engine"]
+        SymbolTable["Symbol Table & Scope Resolver"]
+        ImportResolver["Import Path Normalizer & Call Linker"]
+        ORMDetector["ORM Model Extractor (Prisma, SQLAlchemy)"]
+        RouteDetector["API Route Extractor (FastAPI, Express)"]
+    end
+
+    subgraph Persistence_Tier["Graph & Vector Storage"]
+        PostgresGraph["PostgreSQL 16 (Repositories, Files, Nodes, Edges)"]
+        EmbeddingGen["Local Embedding Generator (768-d Vector)"]
+        HNSWIndex["pgvector HNSW Semantic Vector Index"]
+    end
+
+    RepoURL --> ShallowClone
+    ShallowClone --> FileScanner
+    FileScanner --> TSParser
+    FileScanner --> PyParser
+    FileScanner --> RustParser
+    FileScanner --> GoParser
+    FileScanner --> JavaParser
+
+    TSParser --> SymbolTable
+    PyParser --> SymbolTable
+    RustParser --> SymbolTable
+    GoParser --> SymbolTable
+    JavaParser --> SymbolTable
+
+    SymbolTable --> ImportResolver
+    SymbolTable --> ORMDetector
+    SymbolTable --> RouteDetector
+
+    ImportResolver --> PostgresGraph
+    ORMDetector --> PostgresGraph
+    RouteDetector --> PostgresGraph
+
+    SymbolTable --> EmbeddingGen
+    EmbeddingGen --> HNSWIndex
+~~~
+
+### 2. Asynchronous Ingestion & pgvector Persistence Sequence Diagram
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant Client as Frontend Web App
+    participant API as FastAPI Ingestion Router
+    participant Celery as Celery Distributed Worker
+    participant Git as Git Daemon
+    participant TreeSitter as Tree-sitter Multi-Parser
+    participant DB as PostgreSQL + pgvector
+
+    Client->>API: POST /api/v1/repos/index (repo_url)
+    API->>DB: Insert Repository Record (status: 'queued')
+    API->>Celery: Enqueue Task `tasks.index_repository(repo_id)`
+    API-->>Client: 202 Accepted (job_id, status: 'queued')
+    
+    Celery->>Git: Execute Shallow Fetch (depth=1)
+    Git-->>Celery: Repository Blobs Mounted in Memory
+    Celery->>TreeSitter: Parse Source Files into Concrete ASTs
+    TreeSitter-->>Celery: Emits Typed Nodes (Classes, Functions, Imports)
+    Celery->>DB: Batch Insert Nodes & Caller-Callee Edges
+    Celery->>Celery: Generate 768-d Semantic Embeddings
+    Celery->>DB: Upsert Vectors into pgvector HNSW Table
+    Celery->>DB: Update Repository Record (status: 'indexed')
+    Celery-->>API: Task Completed Notification via Redis Pub/Sub
+    API-->>Client: WebSocket Push Event: 'indexing:completed'
+~~~
+
+### 3. Graph Database Schem
+```
+
+</details>
+
+### `docs/.issues/02-phase-2-mapping-search.md`
+**Sections:** Phase 2 Issues: Interactive Canvas UX, Search & Issue-to-Code Mapping Engine · 📊 Phase 2 Visual Architecture & Technical Blueprint Suite · 1. React Flow Interactive Canvas & State Architecture Flowchart · 2. 6-Signal Issue-to-Code Mapping Pipeline Sequence Diagram · 3. Canvas Interaction & Search State Diagram
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/02-phase-2-mapping-search.md</code></summary>
+
+```markdown
+# Phase 2 Issues: Interactive Canvas UX, Search & Issue-to-Code Mapping Engine
+
+This document details all Phase 2 issues for CodeAtlas covering React Flow canvas rendering, graph virtualization, hybrid natural language search, GitHub issue ingestion, and the 5-signal issue-to-code ranking algorithm.
+
+---
+
+## 📊 Phase 2 Visual Architecture & Technical Blueprint Suite
+
+### 1. React Flow Interactive Canvas & State Architecture Flowchart
+
+~~~mermaid
+flowchart TD
+    subgraph UI_Canvas["Next.js React Flow Canvas"]
+        Viewport["Canvas Camera Viewport (Pan, Zoom)"]
+        NodeRenderer["Custom Architecture Node Components"]
+        EdgeRenderer["Animated Bezier & Straight Call Edges"]
+        MinimapOverlay["Interactive Viewport Minimap"]
+    end
+
+    subgraph State_Management["Zustand Client Store"]
+        GraphState["Graph Topology Store (nodes, edges)"]
+        SelectionState["Selected Node & Active Subgraph"]
+        FilterState["Layer Filters (API, Domain, DB, Tests)"]
+        SearchQueryState["Active Search Query & Matched Symbols"]
+    end
+
+    subgraph Layout_Engine["Automated Graph Layout Engines"]
+        DagreLayout["Dagre Hierarchical Directed Graph Layout"]
+        ForceLayout["Force-Directed Spring Physics Simulation"]
+    end
+
+    subgraph Search_Engine["Hybrid Retrieval Subsystem"]
+        BM25["BM25 Lexical Keyword Search"]
+        VectorSearch["pgvector HNSW Cosine Similarity Search"]
+        RankFusion["Reciprocal Rank Fusion (RRF) Scorer"]
+    end
+
+    Viewport --> NodeRenderer
+    Viewport --> EdgeRenderer
+    NodeRenderer <--> GraphState
+    SelectionState --> NodeRenderer
+    FilterState --> DagreLayout
+    DagreLayout --> GraphState
+    ForceLayout --> GraphState
+    SearchQueryState --> BM25
+    SearchQueryState --> VectorSearch
+    BM25 --> RankFusion
+    VectorSearch --> RankFusion
+    RankFusion --> SelectionState
+~~~
+
+### 2. 6-Signal Issue-to-Code Mapping Pipeline Sequence Diagram
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as Contributing Engineer
+    participant UI as CodeAtlas Canvas
+    participant API as FastAPI Ranker Service
+    participant VectorDB as PostgreSQL pgvector
+    participant BM25 as Elasticsearch / In-Memory Index
+    participant Git as Git Commit Churn Matrix
+
+    Dev->>UI: Select Issue: "Fix OAuth Token Expiration Bug"
+    UI->>API: POST /api/v1/issues/rank-symbols (issue_id)
+    par Lexical & Vector Query
+        API->>BM25: BM25 Lexical Match (Title + Body)
+        BM25-->>API: Top 20 Lexical Candidates
+        API->>VectorDB: Cosine Semantic Similarity Search
+        VectorDB-->>API: Top 20 Semantic Candidates
+    end
+    API->>Git: Query Historical Bug-Fix Co-Change Frequency
+    Git-->>API: Churn & Blame Weights
+    API->>API: Compute 6-Signal Weighted Score (RRF)
+    API-->>UI: Return Ranked AST Symbols with Confidence Scores
+    UI->>UI: Highlight Root Cause Nodes with Glowing Pulsing Rings
+    UI-->>Dev: Display In-Editor Code Location & Recommended First Step
+~~~
+
+### 3. Canvas Interaction & Search State Diagram
+
+~~~mermaid
+stateDiagram-v2
+    [*] --> IdleOverview: Initial Load (Repository Overview)
+    
+    state IdleOverview {
+        [*] --> RenderAllNodes: Display High-Level Modules
+        RenderAllNodes --> AwaitInteraction: Listen for Clicks or Search
+    }
+
+    IdleOverview --> SymbolFocused: User Clicks AST Node
+    
+    state SymbolFocused {
+        [*] --> DimUnrelatedNodes: Opacity = 0.15 for Outside Nodes
+        DimUnrelatedNodes --> HighlightCal
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** If you want, I can open a batch of these as properly formatted issues in `Inkesk-Dozing/beam` using your Edge/DeepLense template and CodeAtlas labels.
+- **`2026-12-29` (chat `#60cbcbc7`, `Conversation-derived`):** **Create the 6 issues** using the full Edge + DeepLense template and CodeAtlas labels (`3` in `Inkesk-Dozing/beam`, `3` in `Vibhu-Oska`).
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** Wed, Nov 29, 2026 14:18:10
+Fixed quote handling in `git commit` using `-F` and resumed the `CodeAtlas` PR pipeline (`task-859`) for the remaining **85** issues (`#141`–`#225`; 7 already opened).
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-29` (chat `#04896394`, `Conversation-derived`):** remote drift:** Local [CodeAtlas](file:///C:/Users/USER/Desktop/Extras/pending-projects/CodeAtlas) is a (`v1.0.0` once Phase 9 wraps, or `v0.8.0` now for M0–M8).
+- **`2026-12-29` (chat `#04896394`, `Conversation-derived`):** - Pull local [CodeAtlas](file:///C:/Users/USER/Desktop/Extras/pending-projects/CodeAtlas) forward from `#352` to `#475`.
+- **`2026-12-27` (chat `#25515faa`, `Conversation-derived`):** **CodeAtlas** — Found at [CodeAtlas](file:///C:/Users/USER/Desktop/Extras/pending-projects/CodeAtlas) (`Inkesk-Dozing/CodeAtlas`).
+- **`2026-12-27` (chat `#d5c6aac0`, `Conversation-derived`):** Reported the CodeAtlas inspection findings, auth gating notes, Next.js build error (`@dagrejs/dagre` missing), and all screenshot paths to the caller via `send_message`.
+- **`2026-12-21` (chat `#0aa334d3`, `Conversation-derived`):** - [backup](file:///C:/Users/USER/Desktop/Extras/pending-projects/backup) — No `.git` at root; contains `codeatlas` (has `.git`), `Resume-and-Thread` (no `.git`), and `readme.md`.
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** now analyze the codeatlas repository for total issues in it whats pending and everything give me a report
+udpate issues upto 150 on github and then start PR for them as well gotcha ?
+
+### Supporting Conversation Citations
+Connected **23** accessible conversation(s) (**18** direct user mention(s)) spanning `2026-11-01` → `2026-12-30`. Aliases matched: `inkesk-dozing/codeatlas`, `codeatlas`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-30` | `#10125006` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Redis`, `Vitest` |
+| `2026-12-30` | `#3fe09030` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Docker`, `PostgreSQL` |
+| `2026-12-30` | `#a524c948` | Yes | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-29` | `#04896394` | Yes | `MCP` |
+| `2026-12-29` | `#f6ad0928` | Yes | `Go`, `Rust`, `Electron`, `LLM` |
+| `2026-12-29` | `#60cbcbc7` | Yes | `Python`, `Go`, `Electron`, `React`, `Docker`, `Pytest` |
+| `2026-12-29` | `#4d6096ce` | Yes | `Go`, `Rust` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-08` | `b7fe783` | feat: Autonomous Vulnerability Remediation for Dependabot CVEs (Refs #445) (#475) |
+| `2026-12-08` | `3830577` | feat: Mock Dependency Injection Generator for Isolated Testing (Refs #444) (#474) |
+| `2026-12-08` | `2615ce8` | feat: Automated Documentation Sync Bot on Code Modification (Refs #443) (#473) |
+| `2026-12-08` | `fadca96` | feat: Agent Task Queue Priority Scheduler with Redis Streams (Refs #442) (#472) |
+| `2026-12-08` | `b99b9b1` | feat: Dynamic Context Slicing based on Call Graph Reachability (Refs #441) (#471) |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-08 (`b7fe783`): feat: Autonomous Vulnerability Remediation for Dependabot CVEs (Refs #445) (#475)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[CodeAtlas — What's Left / Where We Left Off →](/projects/codeatlas/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/CodeAtlas</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# CodeAtlas
+
+<p align="center">
+  <strong>AI-Augmented Monorepo Onboarding Engine</strong><br />
+  <em>Turn any codebase into an interactive living architecture graph, query it with RAG, and map GitHub issues to exact source code locations.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Inkesk-Dozing/CodeAtlas/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%2FCD-passing-success?style=flat-square&logo=githubactions" alt="CI/CD" /></a>
+  <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="License: Apache 2.0" /></a>
+  <a href="https://www.python.org/downloads/release/python-3110/"><img src="https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-14%20App%20Router-black?style=flat-square&logo=next.js" alt="Next.js 14" /></a>
+  <a href="https://reactflow.dev/"><img src="https://img.shields.io/badge/React%20Flow-Interactive%20Canvas-ff0072?style=flat-square" alt="React Flow" /></a>
+  <a href="https://github.com/pgvector/pgvector"><img src="https://img.shields.io/badge/Postgres-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white" alt="pgvector" /></a>
+  <a href="https://turbo.build/repo"><img src="https://img.shields.io/badge/Turborepo-Monorepo-000000?style=flat-square&logo=turborepo" alt="Turborepo" /></a>
+  <a href="https://github.com/Inkesk-Dozing/CodeAtlas/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome" /></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#core-features">Features</a> •
+  <a href="#api-surface-29-routes">API Surface</a> •
+  <a href="docs/README.md">Full Documentation</a> •
+  <a href="docs/issues/README.md">Engineering Issue Backlog (300 Issues across Phases 0–9)</a> •
+  <a href="docs/roadmap/unified-platform-roadmap.md">CodeAtlas Prime Roadmap</a>
+</p>
+
+---
+
+## 🏷️ GitHub Discoverability & Topics
+
+`codebase-visualization` • `architecture-graph` • `monorepo` • `developer-tools` • `react-flow` • `ast-parser` • `tree-sitter` • `rag` • `pgvector` • `fastapi` • `nextjs` • `turborepo` • `code-search` • `issue-mapping` • `onboarding` • `knowledge-graph` • `software-architecture` • `ollama` • `code-intelligence` • `celery`
+
+---
+
+~~~
+┌──────────────┐   GitHub App    ┌──────────────────┐    pgvector    ┌───────────────┐
+│   GitHub     │ ──────────────▶ │  Ingestion API   │ ─────────────▶ │  PostgreSQL   │
+│  webhooks    │                 │  (FastAPI+Celery)│                │  + pgvector   │
+└──────────────┘                 └────────┬─────────┘                └───────┬───────┘
+                                          │ clone → parse → extract → embed   │
+                                          ▼                                   │
+                                 ┌──────────────────┐                         │
+                                 │  Ollama (LLM +   │◀────────────────────────┘
+                                 │  embeddings)     │        retrieval
+                                 └────────┬─────────┘
+                                          │
+┌──────────────┐    REST/WebSocket  ┌─────▼───────────┐   React Flow   ┌──────────┐
+│   Next.js    │ ◀───────────────── │   API Gateway   │ ◀───────────── │  Graph   │
+│   Frontend   │                   │  rate-limited   │                │  Engine  │
+└──────────────┘                   └─────────────────┘                └──────────┘
+~~~
+
+## Monorepo layout
+
+~~~
+CodeAtlas/
+├── apps/
+│   ├── api/                 FastAPI backend (Python 3.11)
+│   │   ├── routers/         auth, repos, graph, chronos, omniquery,
+│   │   │                    search, ingestion, issues, summaries, chat, webhooks
+│   │   ├── services/
+│   │   │   ├── auth.py      JWT (RS256/HS256), GitHub OAuth
+│   │   │   ├── mapping/     5-signal issue → code ranker
+│   │   │   ├── ai/          LLM client, summaries, RAG chat
+│   │   │   └── ingestion/   clone → parse → graph extraction
+│   │   ├── parsers/         regex-based JS/TS + Python parsers
+│   │   ├── tasks/           Celery app + ingestion pipeline
+│   │   ├── migrations/      Alembic (0001_initial, 15 tables)
+│   │   └── tests/           55 unit/integration tests
+│   └── web/                 Next.js 14 + React Flow + Zustand
+├── packages/shared/         shared TS types + design tokens
+├── infra/docker-compose.yml postgres·pgvector, redis, minio, ollama
+├── docs/                    full planning documentation (01–15)
+└── .github/workflows/ci.yml lint → typecheck → test → build → push
+~~~
+
+## Quick start
+
+~~~bash
+# 1. Infrastructure
+cp .env.example .env
+docker compose -f infra/docker-compose.yml up -d
+
+# 2. Backend
+cd apps/api
+python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+alembic upgrade head
+uvicorn main:app --reload                             # http://localhost:8000/docs
+
+# 3. Frontend (new terminal)
+pnpm install
+pnpm dev                                                # or: pnpm --filter @codeatlas/web dev
+~~~
+
+> `pnpm dev` runs API + web together via Turborepo (backend deps must be
+> installed in your active Python environment).
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm install` | install all workspace dependencies |
+| `pnpm dev` | start API (`:8000`) + web (`:3000`) together |
+| `pnpm --filter @codeatlas/web dev` | start Next.js dev server only |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` | run checks across the monorepo |
+| `pnpm build` | production build of web + shared |
+| `pnpm db:migrate` | apply database migra
+```
+
+</details>

@@ -1,0 +1,23 @@
+---
+title: Embedded Workspace
+description: Full-page view of the multi-tab Project Knowledge Hub Workspace (Notepad, xterm.js Terminal, Research, History, and Demo tabs).
+hubType: operation
+---
+
+Use the **Workspace** dock at the bottom of **any page** — or click **Open Workspace Now** below to launch the full multi-tab area with **Notepad**, **Markdown Preview**, **Version Recovery**, **Split Pane**, **Reorderable Tabs**, and the **`xterm.js` Terminal**.
+
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin:1rem 0;">
+  <button type="button" class="hub-dock-btn" onclick="window.__HUB_WORKSPACE__?.openTab('notepad')">📝 New Notepad Tab</button>
+  <button type="button" class="hub-dock-btn" onclick="window.__HUB_WORKSPACE__?.openTab('terminal')">&gt;_ New Terminal Tab (xterm.js)</button>
+  <button type="button" class="hub-dock-btn" onclick="window.__HUB_WORKSPACE__?.openTab('research')">🔬 Research Scratchpad</button>
+  <button type="button" class="hub-dock-btn" onclick="window.__HUB_WORKSPACE__?.openTab('history')">🕒 Command History Log</button>
+  <button type="button" class="hub-dock-btn" onclick="window.__HUB_WORKSPACE__?.openTab('demo')">▶ Demo Workspace</button>
+</div>
+
+## Capabilities Included
+
+- **Multi-tab bar:** Open multiple tabs simultaneously, close individual tabs, **drag-and-drop reorder** (or `Alt+←` / `Alt+→`), active-tab indicator, and `●` unsaved-change indicator.
+- **Split-pane & resizable layout:** Toggle side-by-side panes, drag the vertical split divider, and drag the top bar to resize height. Automatically adapts to single-pane layout on mobile.
+- **Per-user local persistence:** Switch operator profile (`inkesk`, `harsh`, `kushagra`, `anveshna`, `vanshika`) to scope drafts in browser storage, with a **Restore open tabs** toggle.
+- **Notepad tabs:** Rename inline, Write / Split / Preview XSS-safe Markdown, debounced autosave, manual save (`Ctrl+S`), in-note search with match count, copy content, link to project + wiki entry type, author & timestamp tracking, **version history & restore**, and **Export as Wiki Draft (`.md`)**.
+- **Terminal tabs (`xterm.js`):** Real terminal widget with scrollback, text selection, copy/paste, Clear, Interrupt (`Ctrl+C`), Restart, command history (`↑`/`↓`), **Attach Output to Project Note** (redacted), and an explicit **Backend Sandbox: Disconnected (Not Configured)** status. See [Secure Terminal Sandbox Architecture](/operations/terminal-sandbox/).

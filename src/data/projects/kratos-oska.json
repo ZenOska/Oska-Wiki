@@ -1,0 +1,41 @@
+{
+  "id": "kratos-oska",
+  "name": "KratOS-Oska",
+  "summary": "Phone Operating System",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/KratOS-Oska",
+  "repoUrl": "https://github.com/ZenOska/KratOS-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "at-risk",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-09-11 (`9f91962`): Initial commit",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `9f91962` (2026-09-11): \"Initial commit\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "operating-system",
+    "phone"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-09-11T20:31:15Z",
+  "updatedAt": "2026-09-11T21:10:18Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/KratOS-Oska",
+    "sourceUrl": "https://github.com/ZenOska/KratOS-Oska",
+    "sourceFile": "README + 3 /docs + 0 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.719Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

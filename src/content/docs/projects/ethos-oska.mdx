@@ -1,0 +1,327 @@
+---
+title: "EthOS-Oska"
+description: "Desktop Operating System"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="ethos-oska" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/ethos-oska/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+A short, one-line description of your project.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Early Concept / Scaffold** |
+| **Category** | ★ OSKA Projects |
+| **Repository** | [`ZenOska/EthOS-Oska`](https://github.com/ZenOska/EthOS-Oska) |
+| **Primary Language** | [Unspecified / Scaffold](/platforms/unspecified/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 1,529 B · **3** `/docs` & root docs |
+| **Conversation History** | **2** thread(s) (2026-10-29 → 2026-12-02) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 0 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 8 root entries, README 1,529 B, 3 /docs & root docs, last commit 2026-09-11. | GitHub (ZenOska/EthOS-Oska) |
+| Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-09-11 (110d ago), but conversations mention this project as recently as 2026-12-02. | GitHub + chats |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | None at root |
+| **Config / Manifests** | `.gitignore` |
+| **Documentation** | `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | — |
+
+### README Functional Sections
+
+- **Project Name**
+  - **Table of Contents**
+  - **About**
+  - **Getting Started**
+    - **Prerequisites**
+    - **Installation**
+  - **Usage**
+  - **Contributing**
+  - **License**
+  - **Contact**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `desktop`, `operating-system`
+- **Discussed in conversations:** `Go` (2), `React` (2), `Tailwind` (2), `TypeScript` (1), `Rust` (1), `Prisma` (1), `MCP` (1)
+- **CI Workflows:** `CI`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CHANGELOG.md`](https://github.com/ZenOska/EthOS-Oska/blob/main/CHANGELOG.md) | 384 B | All notable changes to this project will be documented in this file. |
+| [`CONTRIBUTING.md`](https://github.com/ZenOska/EthOS-Oska/blob/main/CONTRIBUTING.md) | 1,648 B | Thank you for considering contributing to this project! Please take a moment to review these guidelines. |
+| [`SECURITY.md`](https://github.com/ZenOska/EthOS-Oska/blob/main/SECURITY.md) | 1,046 B | \| Version \| Supported \| \| ------- \| ------------------ \| \| latest \| :white_check_mark: \| |
+
+### `CHANGELOG.md`
+**Sections:** Changelog · [Unreleased] · Added · Changed · Deprecated · Removed
+
+<details>
+<summary>Inspect excerpt of <code>CHANGELOG.md</code></summary>
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial project template structure
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing · Code of Conduct · How to Contribute · Reporting Bugs · Suggesting Features · Pull Requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing
+
+Thank you for considering contributing to this project! Please take a moment to review these guidelines.
+
+## Code of Conduct
+
+By participating in this project, you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## How to Contribute
+
+### Reporting Bugs
+
+Before submitting a bug report, please check the [existing issues](../../issues) to avoid duplicates.
+
+When filing a bug report, include:
+- A clear, descriptive title
+- Steps to reproduce the problem
+- Expected vs actual behaviour
+- Your environment (OS, language version, etc.)
+
+### Suggesting Features
+
+Open a [feature request issue](../../issues/new?template=feature_request.md) with:
+- A clear description of the proposed feature
+- The motivation / use case behind it
+- Any alternatives you have considered
+
+### Pull Requests
+
+1. Fork the repository and create your branch from `main`:
+   ~~~bash
+   git checkout -b feature/my-new-feature
+   ~~~
+2. Make your changes and add tests where applicable.
+3. Ensure all tests pass.
+4. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/):
+   ~~~
+   feat: add new feature
+   fix: correct a bug
+   docs: update documentation
+   ~~~
+5. Push to your fork and open a Pull Request against `main`.
+6. Fill in the pull request template completely.
+
+## Development Setup
+
+~~~bash
+# Clone your fork
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+
+# Install dependencies
+# (replace with your package manager command)
+~~~
+
+## Style Guide
+
+- Follow the coding conventions already present in the project.
+- Keep commits small and focused.
+- Write clear commit messages.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Disclosure Policy
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported          |
+| ------- | ------------------ |
+| latest  | :white_check_mark: |
+
+## Reporting a Vulnerability
+
+**Please do not report security vulnerabilities through public GitHub issues.**
+
+To report a security vulnerability, please email **security@example.com** with:
+
+- A description of the vulnerability
+- Steps to reproduce the issue
+- Potential impact of the vulnerability
+- Any suggested mitigations (optional)
+
+You should receive a response within **48 hours**. If you do not, please follow up to ensure the original message was received.
+
+After the initial reply, the security team will keep you informed about the progress toward a fix and a full announcement. We may ask for additional information or guidance.
+
+## Disclosure Policy
+
+Once a vulnerability is confirmed and a fix is ready, we will:
+
+1. Prepare a fix and release it as quickly as possible.
+2. Notify you so you can update as soon as the patch is available.
+3. Publish a security advisory in this repository.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- No explicit TODO / blocker sentences were automatically extracted from accessible prose.
+
+### Supporting Conversation Citations
+Connected **2** accessible conversation(s) (**0** direct user mention(s)) spanning `2026-10-29` → `2026-12-02`. Aliases matched: `ethos`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-02` | `#31ab5934` | Referenced | `Go`, `React`, `Tailwind` |
+| `2026-10-29` | `#84cc9bdb` | Referenced | `TypeScript`, `Go`, `Rust`, `React`, `Tailwind`, `Prisma` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-09-11` | `b420b58` | Initial commit |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-09-11 (`b420b58`): Initial commit
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[EthOS-Oska — What's Left / Where We Left Off →](/projects/ethos-oska/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>ZenOska/EthOS-Oska</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Project Name
+
+> A short, one-line description of your project.
+
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-Apache2.0-red.svg)](LICENSE)
+
+## Table of Contents
+
+- [About](#about)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
+- [Contact](#contact)
+
+## About
+
+Describe your project in a few sentences. What problem does it solve? Why was it built?
+
+## Getting Started
+
+### Prerequisites
+
+List any software or tools required before installing the project.
+
+~~~
+Example: Node.js >= 18, Python >= 3.10
+~~~
+
+### Installation
+
+Step-by-step instructions to set up the project locally.
+
+~~~bash
+# Clone the repository
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+
+# Install dependencies
+# (replace with your package manager command)
+~~~
+
+## Usage
+
+Show examples of how to use the project after installation.
+
+~~~bash
+# Example command
+~~~
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started.
+
+## License
+
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+
+## Contact
+
+Your Name – [@your_twitter](https://twitter.com/your_twitter) – your.email@example.com
+
+Project Link: [https://github.com/your-username/your-repo](https://github.com/your-username/your-repo)
+```
+
+</details>

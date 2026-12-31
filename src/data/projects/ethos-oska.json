@@ -1,0 +1,41 @@
+{
+  "id": "ethos-oska",
+  "name": "EthOS-Oska",
+  "summary": "Desktop Operating System",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/EthOS-Oska",
+  "repoUrl": "https://github.com/ZenOska/EthOS-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "at-risk",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-09-11 (`b420b58`): Initial commit",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `b420b58` (2026-09-11): \"Initial commit\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "desktop",
+    "operating-system"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-09-11T20:32:38Z",
+  "updatedAt": "2026-09-11T21:08:50Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/EthOS-Oska",
+    "sourceUrl": "https://github.com/ZenOska/EthOS-Oska",
+    "sourceFile": "README + 3 /docs + 2 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.714Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

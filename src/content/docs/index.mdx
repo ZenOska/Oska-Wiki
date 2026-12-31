@@ -1,0 +1,72 @@
+---
+title: Project Knowledge Hub
+description: Command center for OSKA Projects, eOzkahq Projects, and Independent Projects.
+hubType: home
+template: doc
+---
+
+import ProjectCardGrid from '../../components/ProjectCardGrid.astro';
+import { getCollection } from 'astro:content';
+import { isStale, isVisibleInBuild } from '../../lib/visibility';
+
+export const allProjects = (await getCollection('projects'))
+  .map((e) => e.data)
+  .filter((p) => isVisibleInBuild(p.visibility));
+
+export const oskaCount = allProjects.filter((p) => p.category === 'oska').length;
+export const eozkahqCount = allProjects.filter((p) => p.category === 'eozkahq').length;
+export const indepCount = allProjects.filter((p) => p.category === 'independent').length;
+export const staleProjects = allProjects.filter((p) => isStale(p.pushedAt, 60));
+export const blockedProjects = allProjects.filter((p) => p.health === 'blocked' || p.blockers.length > 0);
+
+A calm, self-hosted engineering hub for everything owned, maintained, or explored by the team. Press **`Ctrl+K`** (or **`Cmd+K`**) to search projects, decisions, demos, runbooks, and relationships.
+
+## Quick Jump
+
+| Section | Count / Scope | Link |
+| :--- | :---: | :--- |
+| **★ OSKA Projects (Pinned)** | {oskaCount} projects | [Browse OSKA Projects](/projects/oska/) |
+| **eOzkahq Projects** | {eozkahqCount} projects | [Browse eOzkahq Projects](/projects/eozkahq/) |
+| **Independent Projects** | {indepCount} projects | [Browse Independent Projects](/projects/independent/) |
+| **What's Left / Where We Left Off** | All 27 projects (commits, gaps, next steps) | [Open Handoff Rollup](/whats-left/) |
+| **Knowledge Graph** | Typed relationships + accessible table | [Open Graph](/graph/) |
+| **Demonstrations** | Reproducible setup & checks | [View Demos](/demos/) |
+| **Decisions & ADRs** | Stack, source-of-truth, category mapping, RBAC | [Read ADRs](/decisions/) |
+| **Runbooks & Operations** | Self-hosting, RBAC, backup/restore | [Open Operations](/operations/) |
+| **Team Conventions** | Authoring, imports, PR/issue standards | [Read Conventions](/conventions/) |
+
+<div class="hub-pinned-panel">
+
+## ★ OSKA Projects (Pinned)
+
+Every project containing `Oska` / `OSKA` is pinned here for daily visibility.
+
+<ProjectCardGrid category="oska" sortBy="pushedAt" />
+
+</div>
+
+## eOzkahq Projects
+
+Includes `CodeAtlas` (originating in `Inkesk-Dozing`) and `DevBuildz` (`eOzkahq/DevBuildz` only — the separate `devbuildz` catalog is intentionally excluded).
+
+<ProjectCardGrid category="eozkahq" sortBy="pushedAt" />
+
+## Continue Where We Left Off
+
+All **27 mapped repositories** were verified from GitHub during initial import. Human handoff fields (*last completed work*, *where work stopped*, *recommended next step*, *blockers*) are initialized as `Not yet documented` or `Needs verification` so nothing is invented.
+
+- **Current team priority:** Verify READMEs, active branches, and handoff state for the top active repos (`Nous-Oska`, `KarionOska-CE`, `Karion-Oska`, `Vibhu-Oska`, `HomeLab-Skill`, `AutoDeploy`, `Lens`, `Decipher`, `Edge`, `CodeAtlas`).
+- **Blocked projects:** {blockedProjects.length} confirmed blocked (`needs verification` across remaining repos).
+- **Stale repositories (>60 days since last push):** {staleProjects.length} flagged with amber `⚠ Stale` badges.
+
+## Recently Updated Projects
+
+<ProjectCardGrid limit={6} sortBy="pushedAt" />
+
+## Recent Decisions
+
+- [ADR-0001: Astro + Starlight Documentation Stack](/decisions/)
+- [ADR-0002: Git as Primary Source of Truth & Manual Override Precedence](/decisions/)
+- [ADR-0003: Visibility Boundary (`public` vs `team` vs `private`)](/decisions/)
+- [ADR-0004: Explicit Category Mapping (`OSKA`, `eOzkahq`, `Independent`)](/decisions/)
+- [ADR-0005: RBAC Model for `inkesk`, `harsh`, `kushagra`, `anveshna`, `vanshika`](/decisions/)

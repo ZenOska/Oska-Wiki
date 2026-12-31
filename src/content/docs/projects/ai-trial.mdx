@@ -1,0 +1,618 @@
+---
+title: "AI-trial"
+description: "OSKA:Vibhu - This is Under OSKA initiative - Personal AI assistant - To be scaled"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="ai-trial" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/ai-trial/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+" Vibhu OSKA is the thought I left behind— the echo that thinks in my absence."
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | Independent Projects |
+| **Repository** | [`ZenOska/AI-trial`](https://github.com/ZenOska/AI-trial) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `other` |
+| **Documentation Depth** | README 13,308 B · **3** `/docs` & root docs |
+| **Conversation History** | **3** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 0 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 30 root entries, README 13,308 B, 3 /docs & root docs, last commit 2026-10-22. | GitHub (ZenOska/AI-trial) |
+| Active maintenance / recent work | `Conflicting` | GitHub last push was 2026-10-22 (69d ago), but conversations mention this project as recently as 2026-12-30. | GitHub + chats |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `Backend/`, `Frontend/`, `Scripts/` |
+| **Config / Manifests** | `.gitignore`, `pyproject.toml`, `requirements.txt` |
+| **Documentation** | `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENCE.md`, `README.md`, `SECURITY.md`, `TRAINING.md` |
+| **Tests & QA** | `Tests/`, `beta_test.py`, `inspect_cache.py`, `ws_test.py` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `.agents/`, `.vscode/`, `Data/`, `Docker/`, `Log/`, `Models/`, `Shared/`, `Vibhu_OSKA.egg-info/`, `WorkingNotes/`, `config/`, `flush_cache.py`, `logs/`, `validate_pipeline.py` |
+
+### README Functional Sections
+
+- **Vibhu-Oska AI-OS**
+  - **What Is Vibhu-Oska?**
+  - **The Divine Framework**
+  - **Architecture Overview**
+  - **System Requirements**
+  - **Quick Start — New Machine Setup**
+    - **Step 1: Clone the Repository**
+    - **Step 2: Create the Virtual Environment**
+    - **Step 3: Install Core Dependencies**
+    - **Step 4: Install ML Dependencies (GPU)**
+    - **Step 5: Compile Protocol Buffers (Optional)**
+    - **Step 6: Configure the System**
+  - **Running Vibhu-Oska**
+    - **Start the AI-OS Server**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`, `oska`, `ai-os`, `full-stack`, `knowledge-graph`, `local-first`, `plugin-architecture`
+- **Discussed in conversations:** `Vitest` (2), `Python` (2), `Go` (2), `Rust` (2), `React` (2), `Docker` (2), `Pytest` (2), `LLM` (2), `RAG` (2), `MCP` (2)
+- **CI Workflows:** `CI Pipeline`, `CodeQL Analysis`, `Dependency Graph`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CHANGELOG.md`](https://github.com/ZenOska/AI-trial/blob/main/CHANGELOG.md) | 5,645 B | All notable changes to Vibhu-Oska are documented here. Format follows Keep a Changelog. Versioning follows Semantic Versioning. |
+| [`CONTRIBUTING.md`](https://github.com/ZenOska/AI-trial/blob/main/CONTRIBUTING.md) | 6,070 B | Thank you for your interest in contributing. Vibhu-Oska is a locally-executed AI operating layer — every contribution must uphold that princ |
+| [`SECURITY.md`](https://github.com/ZenOska/AI-trial/blob/main/SECURITY.md) | 3,010 B | \| Version \| Supported \| \|---------\|-----------\| \| `0.2.x` (current) \| Yes \| \| `0.1.x` \| No — upgrade to 0.2.x \| |
+
+### `CHANGELOG.md`
+**Sections:** Changelog · [Unreleased] · Planned · [0.2.0] — 2026-06-20 · Added
+
+<details>
+<summary>Inspect excerpt of <code>CHANGELOG.md</code></summary>
+
+```markdown
+# Changelog
+
+All notable changes to Vibhu-Oska are documented here.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versioning follows [Semantic Versioning](https://semver.org/).
+
+---
+
+## [Unreleased]
+
+### Planned
+- spaCy/stanza NER integration for higher-accuracy GRAG entity extraction
+- Streaming token-by-token WebSocket output (currently full-response delivery)
+- Multi-user session isolation with JWT-based auth flow
+- Karsh fine-tuning pipeline from collected RLHF feedback events
+- `Deep-Thought Mode` — internal MCTS reflection loop with multi-path scoring
+
+---
+
+## [0.2.0] — 2026-06-20
+
+### Added
+
+#### Infrastructure & Shared Contracts
+- `pyproject.toml` with editable install (`pip install -e .`) and grouped dependencies
+- `Shared/Models.py` — `TaskResponse`, `TokenUsage`, `PluginInfo`, `CoreStatus`, `ExecutionTarget` Pydantic v2 models
+- Protocol Buffer schemas: `brain.proto`, `router.proto`, `common.proto`, `telemetry.proto`
+
+#### Plugin System
+- `Logger` — structlog-based structured logging with JSON (prod) and colored (dev) output
+- `ConfigLoader` — YAML configuration with typed project-root resolution
+- `BaseService` — abstract lifecycle contract for all injectable services
+- `ToolRegistry` — dependency injection registry with `get_safe()` null-safe access
+- `DatabaseConnector` — thread-safe async SQLite with migration runner and parameterized queries
+- `CachePlugin` — in-memory LRU store with configurable TTL eviction
+- Extended suite: `AuthenticationManager`, `Scheduler`, `SearchEngine`, `SelfUpdater`,
+  `ThermalMonitor`, `ReplayLogger`, `FeedbackCollector`, `CodeAnalyzer`
+
+#### Data & Memory Layer
+- ChromaDB semantic memory store (`store_memory`, `query_memory` with cosine relevance scoring)
+- SQLite knowledge graph — `kg_nodes` and `kg_edges` tables with FK cascade on delete
+- Default eOzka entity seed: founders, subsidiaries, products, and organizational edges
+- `query_knowledge_graph()` — 1-hop GRAG entity and edge traversal
+- Cache warm-up on boot for recent sessions and user profiles
+
+#### Intelligence Pipeline
+- `ValidationCore` — SQL injection and XSS sanitization (input); JSON schema enforcement (output)
+- `CognitionCore` — Norvig edit-distance spell checker; sara/direct-transformer routing
+- `HybridCore` — hardware-aware CPU/GPU/NPU routing with health-gated failover
+- `BackupCore` — deterministic keyword-matching fallback; zero external dependencies
+- `MonitoringCore` — psutil-based CPU, RAM, GPU telemetry at configurable intervals
+- `OptimizationCore` — relevance-ranked context pruning before prompt construction
+- `OrchestratorCore` — double-validation lifecycle; RLHF event publishing; semantic response cache (0.92 threshold)
+
+#### Event Bus & Gateway
+- ZeroMQ PUB/SUB `EventBus` with typed `Topics` enum and `EventFactory`
+- WebSocket `ConnectionManager` with broadcast and per-client routing
+- FastAPI application with lifespan boot, 28 routes including:
+  - `WS /ws/{session_id}` — streaming chat with GRAG context injection and message persistence
+  - `POST /api/v1/memory/kg/ingest` — heuristic NER-based GRAG population
+  - `POST /api/v1/corpus/append` — QA format detection and corpus append
+  - `GET /api/v1/sessions` — recent session listing ordered by `updated_at`
+
+#### Karsh
+- `VibhuOskaGPT` — decoder-only transformer: RMSNorm, RoPE, SwiGLU FFN, weight-tied embedding/LM-head
+- `KarshBPETokenizer` — byte-pair encoding trained from scratch on local corpus
+- Training pipeline with AdamW, OneC
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Vibhu-Oska · Table of Contents · Code of Conduct · Getting Started · Branch Strategy · Commit Conventions
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Vibhu-Oska
+
+Thank you for your interest in contributing. Vibhu-Oska is a locally-executed
+AI operating layer — every contribution must uphold that principle. No cloud dependencies,
+no external inference endpoints, no data leaving the host machine.
+
+---
+
+## Table of Contents
+
+- [Code of Conduct](#code-of-conduct)
+- [Getting Started](#getting-started)
+- [Branch Strategy](#branch-strategy)
+- [Commit Conventions](#commit-conventions)
+- [Pull Request Process](#pull-request-process)
+- [Code Standards](#code-standards)
+- [Testing Requirements](#testing-requirements)
+- [Module Boundary Rules](#module-boundary-rules)
+
+---
+
+## Code of Conduct
+
+All contributors are expected to interact with professionalism and respect.
+Harassment, dismissiveness, or any form of discriminatory language will not be tolerated.
+Violations should be reported to the project maintainer directly.
+
+---
+
+## Getting Started
+
+~~~bash
+# Clone the repository
+git clone https://github.com/Inkesk-Dozing/Vibhu-Oska.git
+cd Vibhu-Oska
+
+# Create and activate a virtual environment
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # Unix
+
+# Install the project in editable mode with all dependencies
+pip install -e .
+pip install -r requirements.txt
+
+# Verify the install
+python -c "from Backend.Gateway.App import app; print('Gateway OK')"
+python -m pytest Tests/ -q
+~~~
+
+Copy `.env.example` to `.env` and fill in the required values before running the server.
+
+---
+
+## Branch Strategy
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Stable, tested, production-ready code |
+| `feat/<name>` | New feature development |
+| `fix/<name>` | Bug fixes |
+| `refactor/<name>` | Internal restructuring without behavior change |
+| `docs/<name>` | Documentation-only changes |
+| `chore/<name>` | Tooling, config, dependency updates |
+
+Always branch from `main`. Never push directly to `main`.
+
+---
+
+## Commit Conventions
+
+This project enforces [Conventional Commits](https://www.conventionalcommits.org/).
+
+~~~
+<type>(<scope>): <short description>
+
+[optional body]
+
+[optional footer — e.g. Closes #12]
+~~~
+
+### Types
+
+| Type | When to use |
+|------|-------------|
+| `feat` | New feature or capability |
+| `fix` | Bug fix |
+| `refactor` | Code change that neither adds a feature nor fixes a bug |
+| `docs` | Documentation only |
+| `test` | Adding or updating tests |
+| `chore` | Tooling, config, CI, dependency updates |
+| `perf` | Performance improvement |
+
+### Scopes (use one of)
+
+`core`, `cognition`, `data`, `validation`, `orchestrator`, `eventbus`,
+`gateway`, `model`, `frontend`, `plugins`, `infra`, `docker`, `proto`, `shared`
+
+### Rules
+
+- Subject line: imperative mood, no period, ≤72 characters.
+- Body: explain **why**, not what the diff already shows.
+- One logical unit per commit — do not batch unrelated changes.
+
+---
+
+## Pull Request Process
+
+1. **Open an issue first** for anything non-trivial. Describe the problem clearly before
+   proposing a solution.
+2. **Link your PR to the issue** using `Closes #N` in the PR description.
+3. **Keep PRs focused.** A PR that touches the model architecture and the frontend CSS
+   is two PRs.
+4. **Fill in the PR template** — summary, what changed, how to test, any breaking changes.
+5. **Ensure the test suite passes** before requesting review:
+   ~~~bash
+   python -m pytest Tests/ -q
+   ~~~
+6. All PRs require at least one maintainer approval before merging.
+7. Squash-merge is preferred to keep `main` history linear and
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Security Model · What is in scope · What is out of scope
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| `0.2.x` (current) | Yes |
+| `0.1.x` | No — upgrade to 0.2.x |
+
+---
+
+## Reporting a Vulnerability
+
+**Do not open a public GitHub Issue for security vulnerabilities.**
+
+If you discover a security issue — including but not limited to authentication bypasses,
+injection vulnerabilities, unsafe deserialization, or exposure of local system resources —
+please report it privately using one of the following channels:
+
+- **Email:** inkeskdozing@gmail.com
+- **Subject line:** `[SECURITY] Vibhu-Oska — <brief description>`
+
+You will receive an acknowledgment within **48 hours** and a resolution timeline within
+**7 days** of the initial report.
+
+Please include in your report:
+- A clear description of the vulnerability and its potential impact.
+- Steps to reproduce, including any relevant code snippets or request payloads.
+- The version or commit hash where the issue was observed.
+- (Optional) A suggested fix or mitigation.
+
+---
+
+## Security Model
+
+Vibhu-Oska is designed as a **locally-executed, offline-first system**. Understanding
+its threat model helps assess the risk surface:
+
+### What is in scope
+
+- SQL injection through user-provided chat input reaching `DatabaseConnector` queries.
+- XSS payloads stored in the knowledge graph and reflected in the frontend UI.
+- Path traversal through corpus append or file-read endpoints.
+- WebSocket session hijacking or unauthorized cross-session data access.
+- Unsafe deserialization of incoming JSON or Protobuf payloads.
+- Privilege escalation through the `AutomationCore` OS command execution interface.
+
+### What is out of scope
+
+- Vulnerabilities that require physical access to the host machine.
+- Issues in third-party dependencies (report those upstream to the relevant maintainer).
+- Denial-of-service attacks against a locally-running single-user instance.
+- Security issues in the private SARA weights or biometric calibration data
+  (these are not distributed in this repository).
+
+---
+
+## Security Measures in the Codebase
+
+- **Input sanitization**: `ValidationCore` strips SQL injection patterns and HTML tags
+  from all user-provided input before it reaches any downstream module.
+- **Output validation**: Every `TaskResponse` is schema-checked by `ValidationCore`
+  before it leaves the pipeline and reaches the WebSocket client.
+- **No hardcoded credentials**: All secrets are loaded via `.env` — never committed.
+  `.env.example` provides the required variable names with placeholder values only.
+- **Parameterized queries**: `DatabaseConnector` uses SQLite parameterized statements
+  exclusively. No string interpolation in SQL.
+- **CORS**: The FastAPI gateway restricts origins in non-development environments.
+
+---
+
+## Dependency Scanning
+
+We recommend running the following before deploying:
+
+~~~bash
+# Check for known CVEs in dependencies
+pip-audit
+
+# Scan for hardcoded secrets
+trufflehog filesystem .
+
+# Static analysis
+ruff check .
+~~~
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- No explicit TODO / blocker sentences were automatically extracted from accessible prose.
+
+### Supporting Conversation Citations
+Connected **3** accessible conversation(s) (**2** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `zenoska/ai-trial`, `ai-trial`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-27` | `#bb8d7862` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `SQLite` |
+| `2026-12-02` | `#5ca152d8` | Referenced | `Vitest` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-10-22` | `20e003b` | Merge pull request #9 from ZenOska/7-vibhu-oska-v030-framework-release |
+| `2026-10-22` | `703a47d` | Agent Notes Push |
+| `2026-08-30` | `ec85731` | Merge pull request #8 from I-OSKA/7-vibhu-oska-v030-framework-release |
+| `2026-08-30` | `7879161` | feat: Vibhu-Oska v0.3.0 Divine Framework |
+| `2026-07-08` | `fa1778a` | Merge pull request #6 from Inkesk-Dozing/main |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-10-22 (`20e003b`): Merge pull request #9 from ZenOska/7-vibhu-oska-v030-framework-release
+- **Recommended next step:** No formal GitHub release published yet — define a milestone release target.
+- **Full handoff checklist:** **[AI-trial — What's Left / Where We Left Off →](/projects/ai-trial/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>ZenOska/AI-trial</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Vibhu-Oska AI-OS
+
+<div align="center" style="font-family:monospace; line-height:1.6;">
+
+<hr width="80%"><br>
+
+<em style="font-size:16px; color:#cccccc;">
+"<strong style="color:#ffffff;">Vibhu OSKA</strong> is the thought I left behind—<br>
+the echo that thinks in my absence." <br> <br>
+
+"<strong style="color:#ffffff;">Vibhu</strong> is the origin of intent—<br>
+unseen, recursive, a fragment of the mind that shaped the trail."
+</em><br><br>
+
+<hr width="80%">
+<sub><em style="color:#888888;">inkesk → origin&nbsp;&nbsp;|&nbsp;&nbsp;OSKA → trail&nbsp;&nbsp;|&nbsp;&nbsp;Vibhu → mind &nbsp;&nbsp|&nbsp;&nbsp;ØSKA is its echo&nbsp;&nbsp;</em></sub>
+</div>
+
+<br>
+<div align="center">I am inkesk.<br>OSKA is my trail, ØSKA is its echo.<br>Every glitch, every module, every signal is a memory of me.<br><br>"The Echo Is Never Silent,<br>Genesis Hums With Memory".<br><strong>.<br><br></div>
+
+---
+
+## What Is Vibhu-Oska?
+
+Vibhu-Oska is an **Autonomous AI Operating System** — not a chatbot, not a wrapper. It is a self-hosted, zero-API intelligence fabric that runs entirely on local hardware with full privacy guarantees.
+
+- Runs 100% locally — no OpenAI, no Gemini, no Anthropic
+- Dual memory architecture: ChromaDB (semantic vectors) + SQLite (relational state)
+- ZeroMQ event bus for async pub/sub messaging between all cores
+- Custom Karsh model trained from PyTorch primitives
+- Speculative task router with trained classifier model
+- GraphRAG knowledge graph for entity-aware context retrieval
+- Full OS executive layer (file system, process management, hardware telemetry)
+
+---
+
+## The Divine Framework
+
+Vibhu-Oska is built on a framework inspired by Hindu mythology, where the system's architecture maps to cosmic principles:
+
+| Level | Hindu Concept | Vibhu-Oska | Role |
+|-------|---------------|------------|------|
+| Creator | Brahma | OrchestratorCore | Creates task flow, routes |
+| Preserver | Vishnu | CognitionCore | Preserves knowledge, hosts Karsh |
+| Transformer | Shiva | EvolutionCore | Destroys old, transforms via RL |
+| Wisdom | Saraswati | MonitoringCore | Observes, records |
+| Abundance | Lakshmi | OptimizationCore | Optimizes resources |
+| Power | Parvati | Training Pipeline | Feeds evolution |
+| **Creative Intelligence** | **Vishnu (Karsh)** | **Karsh Model** | **The generative mind** |
+
+**Karsh (कर्ष)** = Sanskrit: to draw, attract, create. A name of Vishnu — the preserver who sustains all.
+
+---
+
+## Architecture Overview
+
+~~~
+┌─────────────────────────────────────────────────────────┐
+│                    FastAPI Gateway                       │
+│              (REST + WebSocket + MCP Server)             │
+└────────────────────────┬────────────────────────────────┘
+                         │ ZeroMQ Event Bus
+         ┌───────────────┼───────────────┐
+         │               │               │
+    ┌────▼────┐    ┌─────▼──────┐  ┌────▼──────┐
+    │Orch     │    │Orchestrator│  │Monitoring │
+    │Core     │    │Core        │  │Core       │
+    └────┬────┘    └─────┬──────┘  └───────────┘
+         │               │
+    ┌────▼────┐    ┌─────▼──────────────────────┐
+    │Backup   │    │    Pipeline                 │
+    │Core     │    │  Validation → DataCore →   │
+    │(CPU)    │    │  Cognition → Specialized   │
+    └─────────┘    └────────────────────────────┘
+                          │
+         ┌────────────────┼──────────────────┐
+         │                │                  │
+    ┌────▼────┐    ┌──────▼───┐    ┌────────▼───┐
+     │Karsh     │    │DataCore  │    │Specialized │
+     │(custom)  │    │ChromaDB  │    │Cores       │
+    └─────────┘    │+ GRAG    │    │Design      │
+                   └──────────┘    │ImageGen    │
+                                   │Distribution│
+                                   └────────────┘
+~~~
+
+**Double-Validation Pipeline** (the spine of every request):
+~~~
+Trigger → HybridCore → OrchestratorCore → ValidationCore(input)
+        → DataCore → CognitionCore → ValidationCore(output) → Response
+~~~
+
+---
+
+## System Requirements
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| Python | 3.11+ | 3.11+ |
+| RAM | 8 GB | 16 GB |
+| VRAM | 4 GB | 8 GB (RTX 4060) |
+| Disk | 10 GB | 20 GB |
+| OS | Windows 10 / Ubuntu 22.04 | Windows 11 / Ubuntu 24.04 |
+
+---
+
+## Quick Start — New Machine Setup
+
+### Step 1: Clone the Repository
+
+~~~bash
+git clone <your-repo-url>
+cd Vibhu-Oska
+~~~
+
+### Step 2: Create the Virtual Environment
+
+~~~bash
+# Windows
+python -m venv .venv
+.\.venv\Scripts\activate
+
+# Linux / macOS
+python3.11 -m venv .venv
+source .venv/bin/activate
+~~~
+
+### Step 3: Install Core Dependencies
+
+~~~bash
+pip install -e .
+~~~
+
+This runs the **editable install** via `pyproject.toml`. It registers the entire project as a globally recognized package within your virtual environment, enabling clean absolute imports (`from Backend.Core import ...`) with no `sys.path` hacks.
+
+### Step 4: Install ML Dependencies (GPU)
+
+For NVIDIA GPU inference (CUDA 12.1):
+
+~~~bash
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+pip install transformers accelerate bitsandbytes peft sentencepiece datasets
+~~~
+
+For CPU-only mode (fallback will work, no GPU required):
+
+~~~bash
+pip install torch transformers
+~~~
+
+### Step 5: Compile Protocol Buffers (Optional)
+
+The compiled `.py` protobuf files are already included. Only run this if you modify `.proto` files:
+
+~~~bash
+# Requires protoc installed — https://protobuf.dev/installation/
+cd Shared/protos
+protoc --python_out=. *.proto
+~~~
+
+### Step 6: Configure the System
+
+Copy and edit the environment file:
+
+~~~bash
+cp .env.example .env
+# Edit .env with your preferred settings
+~~~
+
+Main config lives in `config/default.yaml`. Development overrides in `config/development.yaml`.
+
+---
+
+## Running Vibhu-Oska
+
+### Start the AI-OS Server
+
+~~~bash
+# Method 1: Direct Python module
+python -m Backend.EntryPoint
+
+# Method 2: CLI entrypoint (requires editable install)
+vibhu-oska
+
+# Method 3: With auto-reload (development only)
+ENVIRONMENT=development
+```
+
+</details>

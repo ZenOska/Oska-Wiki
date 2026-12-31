@@ -1,0 +1,40 @@
+{
+  "id": "lucent-oska",
+  "name": "Lucent-Oska",
+  "summary": "Augmented Reality",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/Lucent-Oska",
+  "repoUrl": "https://github.com/ZenOska/Lucent-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "at-risk",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-09-11 (`a3d03ec`): Initial commit",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `a3d03ec` (2026-09-11): \"Initial commit\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "augmented-reality"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-09-11T20:42:20Z",
+  "updatedAt": "2026-09-11T21:01:19Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Lucent-Oska",
+    "sourceUrl": "https://github.com/ZenOska/Lucent-Oska",
+    "sourceFile": "README + 3 /docs + 4 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.706Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

@@ -1,0 +1,50 @@
+---
+title: "Edge — What's Left / Where We Left Off"
+description: "Stopping point, gaps, cross-check status, and next steps for eOzkahq/Edge."
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+---
+
+← **[Edge Full Research Dossier](/projects/edge/)** · **[Portfolio Rollup](/whats-left/)**
+
+## Stopping Point Snapshot
+
+| Field | State |
+| :--- | :--- |
+| **Stage** | **Early Concept / Scaffold** |
+| **Last Commit** | `2026-12-28` · `94a8804` — Merge pull request #213 from eOzkahq/feat/kaggle-prom-scrape |
+| **Conversation Span** | `2026-11-11` → `2026-12-30` (16 chat(s)) |
+| **Docs Analyzed** | 11 file(s) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 20 issue(s) · 0 PR(s) |
+
+## Verified Present
+
+- [x] README present (1,226 B)
+- [x] 11 repo doc file(s) analyzed (`docs/` & root docs)
+- [x] 16 Antigravity conversation(s) connected (16 direct user mentions)
+- [x] CI / workflows detected (Lint, Secret Scan, Test, Validate Config)
+- [x] License declared (`mit`)
+
+## What's Left / Identified Gaps
+
+- [ ] Add automated unit/integration tests and document test commands.
+- [ ] No formal GitHub release published yet — define a milestone release target.
+- [ ] Move beyond initial scaffold/concept by implementing core runtime modules.
+- [ ] Triage **20** open GitHub issue(s).
+- [ ] Confirm human owner role, verified local setup commands, and live demo link.
+
+## Conversation-Derived Open Tasks
+
+- **`2026-12-30` (chat `#094011f6`, `Conversation-derived`):** - **Edge cases:** `explore_k &gt; len(remaining)`, `remaining == []`, and `explore_k &lt; 0`.
+- **`2026-12-30` (chat `#a524c948`, `Conversation-derived`):** There are no automated tests for `check-skill.py` edge cases (missing frontmatter, broken relative links, invalid `name` format) or script argument validation.
+- **`2026-12-30` (chat `#c88b023f`, `Conversation-derived`):** - If you want extra buffer so none of Dec 24's remaining PRs sit near the edge, **~98** non-PR events drops Dec 24 completely.
+- **`2026-12-29` (chat `#8cfffd20`, `Conversation-derived`):** Here is the full picture of where **`eOzkahq/Edge`** stands right now, what is already built, what is still pending operationally, and what to do next.
+- **`2026-11-11` (chat `#8d2c6b33`, `Conversation-derived`):** - **Health & Rollback Endpoints**: - `GET /api/v1/repos/&#123;repo_id&#125;/ingest/health`: Evaluates repository status (`healthy`, `degraded`, `broken`), reports node/edge counts, and lists recent ingestion error logs.
+
+## Recommended Continuation Path
+
+1. Add automated unit/integration tests and document test commands.
+2. Reconcile any `Conflicting` or `Stale` entries shown in the [Research Dossier](/projects/edge/).
+3. Update manual overrides in `src/data/projects/edge.json`.

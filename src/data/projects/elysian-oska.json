@@ -1,0 +1,40 @@
+{
+  "id": "elysian-oska",
+  "name": "Elysian-Oska",
+  "summary": "Spatial Computing",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/Elysian-Oska",
+  "repoUrl": "https://github.com/ZenOska/Elysian-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "at-risk",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-09-11 (`9057add`): Initial commit",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `9057add` (2026-09-11): \"Initial commit\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "spatial-computing"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-09-11T20:42:30Z",
+  "updatedAt": "2026-09-11T21:01:45Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Elysian-Oska",
+    "sourceUrl": "https://github.com/ZenOska/Elysian-Oska",
+    "sourceFile": "README + 3 /docs + 4 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.702Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

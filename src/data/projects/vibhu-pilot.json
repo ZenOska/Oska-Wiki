@@ -1,0 +1,40 @@
+{
+  "id": "vibhu-pilot",
+  "name": "vibhu-pilot",
+  "summary": "Standalone installable and compilable distribution of **Vibhu-Oska Pilot Mode**. Control your desktop by voice or text with numbered window inspection, `PilotGuard` approval gates,",
+  "category": "independent",
+  "sourceOrg": "Inkesk-Dozing",
+  "repoFullName": "Inkesk-Dozing/vibhu-pilot",
+  "repoUrl": "https://github.com/Inkesk-Dozing/vibhu-pilot",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "unknown",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-12-27 (`ce960ad`): feat(overlay,ci): add Tauri Oska Bar hotkey overlay and multi-OS release workflow",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `ce960ad` (2026-12-27): \"feat(overlay,ci): add Tauri Oska Bar hotkey overlay and multi-OS release workflow\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Create structured `docs/` documentation (architecture, setup, API/CLI reference).",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "Python"
+  ],
+  "defaultBranch": "main",
+  "license": "Not specified",
+  "pushedAt": "2026-12-27T14:07:56Z",
+  "updatedAt": "2026-12-27T14:07:54Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "Inkesk-Dozing",
+    "sourceRepo": "Inkesk-Dozing/vibhu-pilot",
+    "sourceUrl": "https://github.com/Inkesk-Dozing/vibhu-pilot",
+    "sourceFile": "README + 0 /docs + 3 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.815Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

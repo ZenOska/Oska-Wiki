@@ -1,0 +1,369 @@
+---
+title: "HomeLab-Skill"
+description: "One-stop AI Agent Skill for Ubuntu Samba/Tailscale NAS, cross-OS clickable drives (Windows/macOS/Linux), POSIX ACL project isolation, and free cloud GPU bridging (Kaggle/Colab)."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="homelab-skill" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/homelab-skill/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+The one-stop AI Agent Skill for Ubuntu Samba + Tailscale NAS storage, cross-OS clickable network drives (Windows, macOS, Linux), POSIX ACL project isolation, and purely free cloud GPU bridging (Kaggle, Google Colab, Hugging Face ZeroGPU).**
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Released / Active** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/HomeLab-Skill`](https://github.com/eOzkahq/HomeLab-Skill) |
+| **Primary Language** | [Shell](/platforms/shell/) |
+| **Default Branch / License** | `main` · `mit` |
+| **Documentation Depth** | README 6,729 B · **2** `/docs` & root docs |
+| **Conversation History** | **12** thread(s) (2026-12-21 → 2026-12-30) |
+| **Latest Release** | `v1.0.0` (2026-12-21) |
+| **Open Issues / PRs** | 17 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 12 root entries, README 6,729 B, 2 /docs & root docs, last commit 2026-12-30. | GitHub (eOzkahq/HomeLab-Skill) |
+| Recent active development | `Verified` | Last commit 2026-12-30 (0d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `scripts/` |
+| **Config / Manifests** | None at root |
+| **Documentation** | `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `SKILL.md` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `examples/`, `llms-full.txt`, `llms.txt`, `references/` |
+
+### README Functional Sections
+
+- **HomeLab-Skill**
+  - **Why This Skill Exists**
+  - **Architecture**
+  - **30-Second Install**
+  - **When AI Agents Should Activate This Skill**
+  - **Cross-OS Drive Support**
+  - **Free Cloud GPU Bridge**
+  - **Repository Structure**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Shell`, `agent-skills`, `ai-agents`, `automation`, `claude-code`, `codex`, `devops`
+- **Discussed in conversations:** `Go` (12), `Python` (10), `Docker` (10), `React` (8), `Tailscale` (8), `LLM` (7), `Rust` (6), `TypeScript` (5), `Redis` (5), `Pytest` (5)
+- **CI Workflows:** `Lint and validate`, `eOzka Bot`, `eOzka Maintenance`, `eOzka PR Trigger`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/HomeLab-Skill/blob/main/CONTRIBUTING.md) | 3,763 B | Thanks for helping. This page covers how to pick up work, run local checks, and what a pull request needs before it can be merged. |
+| [`SECURITY.md`](https://github.com/eOzkahq/HomeLab-Skill/blob/main/SECURITY.md) | 1,434 B | \| Version \| Supported \| \| :--- \| :--- \| \| `main` \| Yes \| |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to HomeLab-Skill · Picking up an issue · Before you start · Getting the code · Setup and checks · Pull requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to HomeLab-Skill
+
+Thanks for helping. This page covers how to pick up work, run local checks, and what a pull request needs before it can be merged.
+
+## Picking up an issue
+
+- Comment on the issue first and wait to be assigned before you start.
+- One assigned issue per person at a time.
+- An assigned issue with no activity for 2 weeks may be reassigned.
+
+## Before you start
+
+- Search open issues and pull requests first; someone may already be working on it.
+- If two pull requests fix the same thing, the earlier one gets priority.
+- Open an issue to discuss first before changing core behavior, permission models, or dependencies.
+
+## Getting the code
+
+1. Fork the repository on GitHub, then clone your fork:
+
+   ~~~bash
+   git clone https://github.com/<your-username>/HomeLab-Skill.git
+   cd HomeLab-Skill
+   ~~~
+
+2. Add the original repository as `upstream`:
+
+   ~~~bash
+   git remote add upstream https://github.com/eozkahq/HomeLab-Skill.git
+   ~~~
+
+3. Create a branch from an up-to-date `main`:
+
+   ~~~bash
+   git checkout main
+   git pull upstream main
+   git checkout -b <your-branch-name>
+   ~~~
+
+## Setup and checks
+
+Run the same checks CI runs before opening your pull request:
+
+~~~bash
+# Lint all shell scripts
+shellcheck scripts/*.sh
+
+# Validate Jupyter notebooks as JSON
+for nb in examples/*.ipynb; do python3 -m json.tool "$nb" > /dev/null; done
+
+# Validate SKILL.md frontmatter and relative Markdown links
+python3 scripts/check-skill.py SKILL.md
+~~~
+
+ShellCheck and metadata/link validation must pass.
+
+## Pull requests
+
+- Keep each pull request small and focused: one issue per pull request.
+- Bug fixes and new CLI flags should include verification steps or tests covering the change.
+- Use a conventional title, e.g. `fix(acl): preserve project isolation on setup-nas-node.sh re-run`, `feat(cli): ...`, or `docs: ...`.
+- Put `Closes #N` or `Fixes #N` in the description so the issue closes when the pull request is merged.
+- Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md).
+
+## Security, privacy, and AI disclosure
+
+- **No private data:** Never commit real Tailscale IPs, hostnames, organization names, usernames, SSH keys, Samba passwords, or Tailscale auth keys (`tskey-auth-...`).
+- **Generic placeholders only:** Use `NAS-NODE`, `ORG-SHARED`, `team-internal`, `proj-alpha`, `/srv/shared/org`, and RFC 6598 example IPs (`100.64.0.10`).
+- **Least privilege:** New server scripts and workflows must use least-privilege defaults (`nologin` shells, `127.0.0.1` bindings behind Tailscale Serve, `permissions: contents: read` in GitHub Actions).
+- **AI disclosure:** AI coding assistants are welcome when you review, understand, and locally verify all changes and note the AI assistance in the PR template.
+
+## CI, bot checks, and review
+
+- CI for first-time contributors needs a maintainer to approve it, so it may take a little time to run.
+- Once a pull request is opened, **eOzka Bot** (`eozka-bot[bot]`) runs automated PR and CLA checks. You can request an on-demand bot review with `/review` or `@eozka-bot review`.
+- When a maintainer is waiting for you to reply or push, the `waiting on author` label is added. After 14 days with no reply or push, a reminder is posted; after 30 days, the issue or pull request is closed. Replying or pushing stops the clock, and closed items can be reopened when you pick them up again.
+
+## Community
+
+- Setup or troubleshooting questions: [Q&A Discussions](https://github.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Response Targets · Security Boundaries & In-Scope Threats
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+| :--- | :--- |
+| `main` | Yes |
+
+## Reporting a Vulnerability
+
+Please **do not** open a public GitHub issue for security vulnerabilities.
+
+Report vulnerabilities privately through GitHub Security Advisories:
+- https://github.com/eOzkahq/HomeLab-Skill/security/advisories/new
+
+### Response Targets
+- **Acknowledgement:** Within 48 hours of report submission.
+- **Triage & Assessment:** Within 5 business days.
+- **Coordinated Fix & Advisory:** Patched and released before public disclosure.
+
+## Security Boundaries & In-Scope Threats
+
+`eOzkahq/HomeLab-Skill` provisions Ubuntu Samba/Tailscale NAS nodes, POSIX ACL isolation, cross-OS drive mounts (`mount-windows.ps1`, `mount-macos.sh`), and cloud GPU bridges. The following threat classes are explicitly in scope:
+
+1. **Privilege Escalation & ACL Bypass:** Flaws in `setup-nas-node.sh`, `create-project.sh`, or `add-smb-user.sh` that weaken POSIX ACL project isolation or grant unintended root/Samba access.
+2. **Command & Path Injection:** Unsanitized project names, usernames, or mount paths passed into shell or PowerShell scripts.
+3. **Credential & Key Exposure:** Hardcoded or logged Samba credentials, Tailscale auth keys, or SSH keys in scripts, examples, or cloud GPU bridging workflows.
+4. **Network & Share Exposure:** Misconfigurations that expose Samba shares outside the intended Tailscale/LAN boundary.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#a524c948`, `Conversation-derived`):** What Failed in HomeLab-Skill#35 (Run echo "PR) In HomeLab-Skill's .github/workflows/eozka-pr-trigger.yml, the run: echo "PR #$&#123;&#123; ...
+- **`2026-12-30` (chat `#a524c948`, `Conversation-derived`):** - Added [.github/workflows/linked-issue.yml](file:///C:/Users/USER/Desktop/Extras/eOzkull/HomeLab-Skill/.github/workflows/linked-issue.yml) to remind PR authors when `Closes #N` / `Fixes #N` is missing.
+- **`2026-12-30` (chat `#c88b023f`, `Conversation-derived`):** Let me know if you want to drop a quick note for `@KrishRaj007` or open a small follow-up issue on `HomeLab-Skill` to document the `127.0.0.1:18080` bridge cell.
+- **`2026-12-26` (chat `#f8005297`, `Conversation-derived`):** --- ### What Failed in `HomeLab-Skill#35` (`Run echo "PR`) In `HomeLab-Skill`'s `.github/workflows/eozka-pr-trigger.yml`, the `run: echo "PR #$&#123;&#123; ...
+- **`2026-12-26` (chat `#f8005297`, `Conversation-derived`):** Fixing that broken `echo "PR` line in `HomeLab-Skill`'s `eozka-pr-trigger.yml` (one-time fix).
+
+### Supporting Conversation Citations
+Connected **12** accessible conversation(s) (**8** direct user mention(s)) spanning `2026-12-21` → `2026-12-30`. Aliases matched: `homelab-skill`, `eozkahq/homelab-skill`, `homelab`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#a524c948` | Yes | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-30` | `#3fe09030` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Docker`, `PostgreSQL` |
+| `2026-12-29` | `#8cfffd20` | Yes | `TypeScript`, `Go`, `Docker`, `Tailscale`, `Caddy` |
+| `2026-12-29` | `#95e16e67` | Yes | `Python`, `Go`, `Docker`, `Tailscale` |
+| `2026-12-28` | `#d8d96b5c` | Yes | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+| `2026-12-26` | `#f8005297` | Yes | `Python`, `Go`, `Rust`, `Electron`, `React`, `LLM` |
+| `2026-12-26` | `#df3986fb` | Yes | `Python`, `Go`, `Pytest`, `Tailscale` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-30` | `8c4d7b1` | Merge pull request #72 from eOzkahq/feat/nodes-inventory |
+| `2026-12-30` | `cecb89f` | feat(cloud): add hybrid homelab and cloud node inventory example |
+| `2026-12-30` | `58f1ac9` | Merge pull request #71 from eOzkahq/feat/remove-smb-user |
+| `2026-12-30` | `e98c841` | feat(auth): add scripts/remove-smb-user.sh for Samba offboarding |
+| `2026-12-30` | `adcf86c` | Merge pull request #70 from eOzkahq/fix/setup-nas-acl-isolation |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-30 (`8c4d7b1`): Merge pull request #72 from eOzkahq/feat/nodes-inventory
+- **Recommended next step:** Triage **17** open GitHub issue(s).
+- **Full handoff checklist:** **[HomeLab-Skill — What's Left / Where We Left Off →](/projects/homelab-skill/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/HomeLab-Skill</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+<div align="center">
+
+# HomeLab-Skill
+
+**The one-stop AI Agent Skill for Ubuntu Samba + Tailscale NAS storage, cross-OS clickable network drives (Windows, macOS, Linux), POSIX ACL project isolation, and purely free cloud GPU bridging (Kaggle, Google Colab, Hugging Face ZeroGPU).**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![Skill Spec](https://img.shields.io/badge/Agent_Skill-SKILL.md-8b5cf6?style=flat-square)](./SKILL.md)
+[![Platforms](https://img.shields.io/badge/OS-Ubuntu_%7C_Windows_%7C_macOS_%7C_Linux-238636?style=flat-square)](#cross-os-drive-support)
+[![Free GPUs](https://img.shields.io/badge/Cloud_GPU-Kaggle_%7C_Colab_%7C_ZeroGPU-orange?style=flat-square)](#free-cloud-gpu-bridge)
+
+</div>
+
+---
+
+## Why This Skill Exists
+
+Most homelab guides break in production on two things: **permission leaks** (Samba `force group` or inherited `setfacl` defaults exposing restricted project folders) and **fragmented client UX** (shares that work on Windows but crawl or break on macOS Finder, or cloud GPU notebooks that can't reach private NAS storage).
+
+**HomeLab-Skill** gives any AI coding assistant (Antigravity, Claude Code, Codex, Cursor, Windsurf) a complete, battle-tested runbook and ready-to-run scripts to provision, mount, secure, and automate the entire stack.
+
+---
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    W["Windows (wsdd2 + Z: Drive)"] --> TS["Tailscale Mesh VPN (Zero Public Ports)"]
+    M["macOS (Avahi + vfs_fruit Finder)"] --> TS
+    L["Linux (systemd CIFS Automount)"] --> TS
+    B["Any Browser (Filebrowser + Tailscale Serve)"] --> TS
+    G["Free Cloud GPUs (Kaggle / Colab Userspace Tailscale)"] --> TS
+    TS --> NAS["Ubuntu NAS Node (Samba + POSIX ACLs + UFW)"]
+~~~
+
+---
+
+## 30-Second Install
+
+Add `HomeLab-Skill` to your AI coding agent:
+
+- **Antigravity (Workspace):**
+  ~~~bash
+  git clone https://github.com/eozkahq/HomeLab-Skill .agents/skills/homelab-skill
+  ~~~
+- **Antigravity (Global):**
+  ~~~bash
+  git clone https://github.com/eozkahq/HomeLab-Skill ~/.gemini/config/skills/homelab-skill
+  ~~~
+- **Claude Code / Codex:**
+  ~~~bash
+  git clone https://github.com/eozkahq/HomeLab-Skill ~/.claude/skills/homelab-skill
+  ~~~
+- **Skills CLI (`npx skills`):**
+  ~~~bash
+  npx skills add https://github.com/eozkahq/HomeLab-Skill
+  ~~~
+
+---
+
+## When AI Agents Should Activate This Skill
+
+| User Intent / Problem | What This Skill Handles | Script / Reference |
+| :--- | :--- | :--- |
+| *"Set up an Ubuntu NAS with department & project folders"* | Creates directory tree, `team-internal` group, `2770` setgid, and default POSIX ACLs | [setup-nas-node.sh](./scripts/setup-nas-node.sh) |
+| *"Isolate a project folder so only its team can access it"* | Strips inherited `team-internal` ACLs (`setfacl -R -b`) and applies project-only group ACLs | [create-project.sh](./scripts/create-project.sh) |
+| *"Make my NAS appear as a clickable drive on Windows/Mac/Linux"* | Configures `wsdd2`, `avahi-daemon`, Samba `vfs_fruit`, persistent `Z:` drive, Finder Login Items, and `Filebrowser` | [02-cross-os-drive-mounting.md](./references/02-cross-os-drive-mounting.md) |
+| *"Set up private browser access to my NAS"* | Runs Filebrowser on localhost and exposes it through Tailscale HTTPS | [setup-filebrowser-serve.sh](./scripts/setup-filebrowser-serve.sh) |
+| *"Onboard a team member without giving SSH/sudo access"* | Creates `--shell /usr/sbin/nologin` Linux account + individual `smbpasswd` | [add-smb-user.sh](./scripts/add-smb-user.sh) |
+| *"Connect free Google Colab / Kaggle GPUs to my homelab"* | Runs Tailscale userspace networking (`--tun=userspace-networking` + SOCKS5) for `rsync` & private GPU APIs | [colab-kaggle-tailscale-gpu.ipynb](./examples/colab-kaggle-tailscale-gpu.ipynb) |
+| *"Harden, back up, and audit my homelab"* | Tailscale-only UFW firewall (`445/tcp`), `pg_dumpall` + `restic`/`rsync` backups, and ACL leak audit | [homelab-healthcheck.sh](./scripts/homelab-healthcheck.sh) |
+
+---
+
+## Cross-OS Drive Support
+
+- **Windows 10/11:** `wsdd2` Network Discovery + [mount-windows.ps1](./scripts/mount-windows.ps1) (`cmdkey` + `net use Z: /persistent:yes`).
+- **macOS:** `avahi-daemon` (`_smb._tcp` + `model=Xserve`) + Samba `vfs_fruit` & `streams_xattr` + [mount-macos.sh](./scripts/mount-macos.sh).
+- **Linux Desktop:** GNOME/Nautilus bookmarks + `x-systemd.automount,_netdev` `/etc/fstab` config.
+- **Browser / Mobile:** `Filebrowser` on `127.0.0.1:8080` exposed privately over HTTPS via `tailscale serve`.
+
+---
+
+## Free Cloud GPU Bridge
+
+Includes a verified, **no-credit-card** GPU reference ([03-free-gpu-and-tailscale-bridge.md](./references/03-free-gpu-and-tailscale-bridge.md)):
+
+- **Kaggle Notebooks:** Dual NVIDIA T4 (2× 16 GB VRAM), ~30 GPU hrs/week, phone verification only.
+- **Google Colab (Free):** NVIDIA T4 (16 GB VRAM), Google account only.
+- **Hugging Face ZeroGPU:** Time-sliced high-VRAM inference for Gradio demos.
+
+---
+
+## Repository Structure
+
+~~~text
+HomeLab-Skill/
+├── SKILL.md                                  # Agent skill entry point (frontmatter + playbooks)
+├── llms.txt                                  # Machine-readable index for LLM crawlers & RAG
+├── README.md                                 # Human & GitHub overview
+├── LICENSE                                   # MIT License
+├── references/
+│   ├── 01-storage-and-acls.md                # Ubuntu NAS tree, Samba & POSIX ACL isolation
+│   ├── 02-cross-os-drive-mounting.md         # Windows, macOS, Linux & Filebrowser mounting
+│   ├── 03-free-gpu-and-tailscale-bridge.md   # Free GPU tiers & Tailscale userspace bridge
+│   └── 04-homelab-automation-security.md     # UFW firewall, Tailscale SSH, backups & health checks
+├── scripts/
+│   ├── setup-nas-node.sh                     # Idempotent Ubuntu NAS + discovery setup
+│   ├── create-project.sh                     # Isolated project folder + group + clean ACLs
+│   ├── add-smb-user.sh                       # Non-sudo Samba user onboarding
+│   ├── hom
+```
+
+</details>

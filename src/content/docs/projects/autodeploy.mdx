@@ -1,0 +1,655 @@
+---
+title: "AutoDeploy"
+description: "Open-source self-hosted PaaS and infrastructure platform in Go. Deploy Docker apps, databases, domains, SSL, and homelab servers with zero-downtime rollback and MCP."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="autodeploy" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/autodeploy/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+Open-Source Application Deployment & Infrastructure Management Platform Deploy, host, monitor, and manage Dockerized applications, databases, domains, SSL, and multi-server homelab or cloud infrastructure from one lightweight Go control plane.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | eOzkahq Projects |
+| **Repository** | [`eOzkahq/AutoDeploy`](https://github.com/eOzkahq/AutoDeploy) |
+| **Primary Language** | [Go](/platforms/go/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 8,578 B · **13** `/docs` & root docs |
+| **Conversation History** | **13** thread(s) (2026-11-29 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 9 issue(s) · 0 PR(s) |
+| **Homepage / Demo** | [https://eozkahq.github.io/AutoDeploy](https://eozkahq.github.io/AutoDeploy) |
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 12 root entries, README 8,578 B, 13 /docs & root docs, last commit 2026-12-30. | GitHub (eOzkahq/AutoDeploy) |
+| Recent active development | `Verified` | Last commit 2026-12-30 (0d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (1) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-11-29–2026-12-30); confirm alignment with current codebase. | 2026-12-30 #3fe09030 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `cmd/`, `internal/` |
+| **Config / Manifests** | `.gitignore`, `go.mod` |
+| **Documentation** | `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | — |
+
+### README Functional Sections
+
+- **AutoDeploy**
+  - **GitHub Discoverability & Topics**
+  - **Why AutoDeploy?**
+    - **Core Differentiators**
+  - **Architecture Overview**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Go`, `autodeploy`, `buildkit`, `cicd`, `cloudflare-tunnel`, `deployment`, `devops`
+- **Discussed in conversations:** `Go` (12), `React` (11), `Python` (10), `Docker` (8), `LLM` (8), `Rust` (7), `Redis` (7), `RAG` (6), `MCP` (6), `Tailscale` (6)
+- **CI Workflows:** `eOzka Bot`, `eOzka Maintenance`, `eOzka PR Trigger`, `PR Checks`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CHANGELOG.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/CHANGELOG.md) | 894 B | All notable changes to **AutoDeploy** will be documented in this file. |
+| [`CONTRIBUTING.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/CONTRIBUTING.md) | 4,291 B | Thanks for helping build **AutoDeploy**. This page covers how to pick up work, run local checks, and what a pull request needs before it can |
+| [`SECURITY.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/SECURITY.md) | 1,300 B | Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.** |
+| [`docs/architecture/ARCHITECTURE.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/ARCHITECTURE.md) | 4,364 B | Version:** 1.0 **Status:** Baseline Architecture (Phase 0) **Architectural Style:** 5-Layer Modular Monolith in Go |
+| [`docs/architecture/DATABASE.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/DATABASE.md) | 1,823 B | AutoDeploy - Database Architecture & Dual-Engine Strategy |
+| [`docs/architecture/DATA_FLOW.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/DATA_FLOW.md) | 3,444 B | AutoDeploy - Core Deployment & Durable Runner Data Flows |
+| [`docs/architecture/DECISIONS.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/DECISIONS.md) | 329 B | This directory records key technical and architectural decisions for **AutoDeploy** so contributors understand why choices were made and wha |
+| [`docs/architecture/MODULES.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/MODULES.md) | 4,194 B | AutoDeploy - Module Boundaries & Package Contracts |
+| [`docs/architecture/adr/0000-template.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/architecture/adr/0000-template.md) | 428 B | Status:** Proposed \| Accepted \| Superseded **Date:** YYYY-MM-DD |
+| [`docs/community/COMMUNITY.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/community/COMMUNITY.md) | 1,085 B | Welcome to the **AutoDeploy** open-source community, built and maintained by **eOzka**. |
+| [`docs/deployment/INSTALLATION.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/deployment/INSTALLATION.md) | 716 B | AutoDeploy is distributed as a single Go binary with embedded UI assets and SQLite (WAL mode) by default. |
+| [`docs/deployment/SERVER_SETUP.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/deployment/SERVER_SETUP.md) | 746 B | This guide describes preparing a Linux VPS or homelab node to be managed by AutoDeploy over SSH. |
+| [`docs/development/CODING_STANDARDS.md`](https://github.com/eOzkahq/AutoDeploy/blob/main/docs/development/CODING_STANDARDS.md) | 1,220 B | All contributions to **AutoDeploy** follow these conventions to keep the modular monolith readable, safe, and easy to review. |
+
+### `CHANGELOG.md`
+**Sections:** Changelog · [Unreleased] · Added
+
+<details>
+<summary>Inspect excerpt of <code>CHANGELOG.md</code></summary>
+
+```markdown
+# Changelog
+
+All notable changes to **AutoDeploy** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Master Product Definition Document (`docs/product/PDD.md`), vision, roadmap, and non-goals
+- Apache License 2.0 (`LICENSE`), `CONTRIBUTING.md`, `SECURITY.md`, and `CODEOWNERS`
+- 5-layer modular monolith architecture (`ARCHITECTURE.md`, `MODULES.md`, `DATA_FLOW.md`, `DATABASE.md`)
+- Baseline security model, STRIDE threat model, and RBAC/MCP access control specs
+- Testing strategy and minimal footprint benchmark plan (`TESTING.md`)
+- Provider adapter contracts (`PROVIDERS.md`) and MCP server specification (`MCP.md`)
+- Initial Phase 1 Go control-plane module (`go.mod`, `cmd/autodeploy`, `internal/config`)
+```
+
+</details>
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to AutoDeploy · Picking Up an Issue · Before You Start · Getting the Code · Setup and Checks · Pull Requests
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to AutoDeploy
+
+Thanks for helping build **AutoDeploy**. This page covers how to pick up work, run local checks, and what a pull request needs before it can be merged.
+
+---
+
+## Picking Up an Issue
+
+- Comment on the issue first and wait to be assigned before you start.
+- One assigned issue per person at a time.
+- An assigned issue with no activity for 2 weeks may be reassigned.
+
+---
+
+## Before You Start
+
+- Search open issues and pull requests first; someone may already be working on it.
+- If two pull requests fix the same thing, the earlier one gets priority.
+- Open an issue to discuss first before changing architecture, module boundaries (`docs/architecture/MODULES.md`), or dependencies.
+- Check `docs/product/NON_GOALS.md` before proposing new features.
+
+---
+
+## Getting the Code
+
+1. Fork the repository on GitHub, then clone your fork:
+
+   ~~~bash
+   git clone https://github.com/<your-username>/AutoDeploy.git
+   cd AutoDeploy
+   ~~~
+
+2. Add the original repository as `upstream`:
+
+   ~~~bash
+   git remote add upstream https://github.com/eOzkahq/AutoDeploy.git
+   ~~~
+
+3. Create a branch from an up-to-date `main` using a clean prefix (`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `security/`, `test/`):
+
+   ~~~bash
+   git checkout main
+   git pull upstream main
+   git checkout -b feat/<short-description>
+   ~~~
+
+---
+
+## Setup and Checks
+
+Run the same checks that CI runs before pushing:
+
+~~~bash
+# Go control plane (Go 1.23+)
+go vet ./...
+go test -race ./...
+
+# Frontend dashboard (once web/ is initialized)
+cd web && npm ci && npm run build && npm test
+~~~
+
+For documentation changes, make sure relative links and Mermaid diagrams render cleanly and that Markdown files contain **no em dashes or mid dots**.
+
+---
+
+## Pull Requests
+
+- Keep each pull request small and focused: **one issue per pull request**.
+- Respect package dependency boundaries in `docs/architecture/MODULES.md`.
+- Bug fixes need a regression test that fails without the fix.
+- Never commit real secrets, private keys, tokens, or private server IP addresses.
+- Use a **Conventional Commit** PR title, e.g. `feat(deployer): add TCP readiness probe`, `fix(infra): handle SSH timeout`, or `docs(ops): clarify homelab setup`.
+- Put `Closes #N` or `Fixes #N` in the PR description so the issue closes automatically when merged.
+
+---
+
+## CI, eOzka Bot, and Review
+
+- CI for first-time contributors may require a maintainer to approve the workflow run.
+- **eOzka Bot (`eozka-bot[bot]`):**
+  - Automatically triages your PR, checks formatting/security/diff risk, applies size/type labels, and posts a single updating review comment.
+  - After pushing fixes, you can comment `/review` or `@eozka-bot review` to re-run the bot review.
+- **eOzka CLA:** First-time contributors will be prompted to sign the [eOzka CLA](https://github.com/eOzkahq/.github/blob/main/CLA.md) by posting the signature phrase on the PR.
+- **Waiting on Author:** When a maintainer is waiting for you to reply or push, they add the `waiting on author` label. After 14 days with no reply or push, the maintenance bot posts a reminder; after 30 days, the issue or pull request is closed. Replying or pushing stops the clock.
+
+---
+
+## AI-Assisted Contributions Policy
+
+You may use AI coding assistants while contributing, provided that:
+
+1. You understand and verify every line of code, test, and documentation you submit.
+2. You disclose significant AI assistance in your pull request description.
+3. You take full responsibility for corre
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Reporting a Vulnerability · Preferred Channel: GitHub Security Advisories · Alternative Contact · Response Timeline · Supported Versions
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Reporting a Vulnerability
+
+**Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.**
+
+AutoDeploy manages servers, SSH credentials, container builds, and application secrets. If you discover a security vulnerability, please report it privately so we can investigate and release a fix before public disclosure.
+
+### Preferred Channel: GitHub Security Advisories
+
+1. Go to the [AutoDeploy Security Advisories](https://github.com/eOzkahq/AutoDeploy/security/advisories) page.
+2. Click **Report a vulnerability**.
+3. Include a clear description, affected component/version, reproduction steps or proof of concept, and potential impact.
+
+### Alternative Contact
+
+If you cannot use GitHub Security Advisories, email **security@eozka.com** (or reach out privately to `@Inkesk-Dozing`).
+
+---
+
+## Response Timeline
+
+- **Initial Acknowledgment:** Within 48 hours.
+- **Triage & Assessment:** Within 5 business days.
+- **Coordinated Disclosure:** We will work with you to validate, patch, and publish a release advisory before public disclosure.
+
+---
+
+## Supported Versions
+
+AutoDeploy is currently in **Phase 0 (Foundation)** prior to `v1.0.0`. Security fixes will be applied directly to `main` and the latest minor release once tagged.
+```
+
+</details>
+
+### `docs/architecture/ARCHITECTURE.md`
+**Sections:** AutoDeploy - System Architecture · 1. Architectural Philosophy · 2. Dependency Direction Rules · 3. Control-Plane & Target-Node Topology · 4. Durable Server-
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/ARCHITECTURE.md</code></summary>
+
+```markdown
+# AutoDeploy - System Architecture
+
+**Version:** 1.0  
+**Status:** Baseline Architecture (Phase 0)  
+**Architectural Style:** 5-Layer Modular Monolith in Go  
+
+---
+
+## 1. Architectural Philosophy
+
+AutoDeploy is designed as a **modular monolith** compiled into a single Go binary with embedded React + Vite static assets.
+
+Starting as a modular monolith avoids the operational and memory overhead of distributed microservices (message brokers, service meshes, multi-process orchestration) on constrained VPS and homelab hardware, while preserving strict internal package boundaries so individual components can be extracted later if scale demands it.
+
+~~~mermaid
+flowchart TB
+    subgraph DX["Developer Interface Layer"]
+        UI["Embedded React + Vite UI"]
+        CLI["autodeploy CLI"]
+        API["/api/v1 REST API"]
+        MCP["Built-in MCP Server"]
+    end
+
+    subgraph Core["Core Application Layer"]
+        App["Application Lifecycle"]
+        Deploy["Deployment Engine & Runner"]
+        Build["Build Orchestrator"]
+        Workflow["Workflow & Scheduler"]
+    end
+
+    subgraph Infra["Infrastructure Layer"]
+        SSH["SSH Connector"]
+        Agent["Optional Go Agent (mTLS)"]
+        Proxy["Reverse Proxy & SSL"]
+        Tunnel["Optional Tunnel Adapter"]
+    end
+
+    subgraph Found["Platform Foundation Layer"]
+        Auth["Auth, Sessions & RBAC"]
+        Vault["AES-256-GCM Secret Vault"]
+        Store["SQLite (WAL) / PostgreSQL"]
+        Audit["Structured Logs & Audit"]
+    end
+
+    subgraph Ext["Extension Layer"]
+        Providers["Provider SDK (Cloud, DNS, S3)"]
+        Plugins["Plugin SDK & Sandbox"]
+        Templates["Service Templates"]
+    end
+
+    DX --> Core
+    Core --> Infra
+    Core --> Found
+    Infra --> Found
+    Ext --> Core
+    Ext --> Infra
+~~~
+
+---
+
+## 2. Dependency Direction Rules
+
+To keep the codebase maintainable and testable:
+
+1. **Top-Down Dependencies Only:** `Developer Interface` -> `Core Application` -> `Infrastructure` -> `Platform Foundation`.
+2. **No Circular Imports:** Sibling packages inside `internal/` communicate via Go interfaces defined by the consumer or shared domain types in `internal/domain`.
+3. **Foundation Is Leaf-Level:** `internal/store`, `internal/security`, and `internal/config` never import `internal/deployer` or `internal/api`.
+4. **External Integrations Behind Interfaces:** Docker/BuildKit, SSH, Agent, Reverse Proxy, Cloudflare Tunnel, DNS, and S3 live behind explicit Go interfaces so unit tests can run with fast in-memory fakes.
+
+---
+
+## 3. Control-Plane & Target-Node Topology
+
+AutoDeploy separates the **Control Plane** (state, API, UI, scheduler) from **Target Nodes** (where builds and containers run). On single-node installs, both reside on the same Linux host.
+
+~~~mermaid
+sequenceDiagram
+    participant Dev as Developer / Webhook
+    participant CP as Control Plane (Go)
+    participant DB as SQLite / PostgreSQL
+    participant Node as Target Node (SSH / Agent)
+
+    Dev->>CP: Trigger Deployment (Commit SHA)
+    CP->>DB: Persist state = queued -> building
+    CP->>Node: Start Detached Runner (BuildKit + Isolation)
+    Node-->>CP: Checkpoint state = staging
+    Node->>Node: Run Readiness Probes (HTTP / TCP / Cmd)
+    alt Probes Pass
+        Node->>Node: Switch Proxy Traffic & Preserve Prev Release
+        CP->>DB: Update state = active
+    else Probes Fail
+        Node->>Node: Auto-Rollback to Previous Release
+        CP->>DB: Update state = rolled_back
+    end
+~~~
+
+---
+
+## 4. Durable Server-
+```
+
+</details>
+
+### `docs/architecture/DATABASE.md`
+**Sections:** AutoDeploy - Database Architecture & Dual-Engine Strategy · 1. Dual-Engine Parity Architecture · 2. SQLite Configuration (Single-Node Default) · 3. Versioned Migrations & CI Parity · 4. Safe Backups & Snapshots
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/DATABASE.md</code></summary>
+
+```markdown
+# AutoDeploy - Database Architecture & Dual-Engine Strategy
+
+**Version:** 1.0  
+**Related:** [System Architecture](ARCHITECTURE.md) | [Module Boundaries](MODULES.md)  
+
+AutoDeploy uses **SQLite** as its zero-dependency default database for single-node and homelab installs, and supports **PostgreSQL** for larger or scale-out deployments behind the same `internal/store` repository interfaces.
+
+---
+
+## 1. Dual-Engine Parity Architecture
+
+~~~mermaid
+flowchart LR
+    App["internal/app & internal/deployer"] --> Repo["internal/store Interfaces"]
+    Repo --> SQLite["SQLite Driver (WAL + FK + Busy Timeout)"]
+    Repo --> PG["PostgreSQL Driver (pgx Pool)"]
+    SQLMig["Embedded Versioned SQL Migrations"] --> SQLite
+    SQLMig --> PG
+~~~
+
+---
+
+## 2. SQLite Configuration (Single-Node Default)
+
+To avoid `SQLITE_BUSY` errors under concurrent background workers and HTTP requests:
+
+- Enable **WAL mode** (`PRAGMA journal_mode = WAL;`).
+- Enable **foreign keys** (`PRAGMA foreign_keys = ON;`).
+- Set **busy timeout** (`PRAGMA busy_timeout = 5000;`).
+- Serialize write transactions where appropriate and keep transactions short (never hold a DB transaction open across SSH or Docker network calls).
+
+---
+
+## 3. Versioned Migrations & CI Parity
+
+- Migrations live as numbered, embedded SQL files (`0001_initial_schema.sql`, etc.) tracked in a `schema_migrations` table.
+- All schema changes must apply cleanly to **both** SQLite and PostgreSQL.
+- Every PR touching `internal/store` must pass the dual-engine CI integration matrix (`sqlite` + `postgres`).
+
+---
+
+## 4. Safe Backups & Snapshots
+
+- SQLite backups must use online backup APIs or `VACUUM INTO` rather than raw file copy while WAL writes are active.
+- Control-plane upgrades automatically snapshot the database and dry-run pending migrations before switching binaries.
+```
+
+</details>
+
+### `docs/architecture/DATA_FLOW.md`
+**Sections:** AutoDeploy - Core Deployment & Durable Runner Data Flows · 1. Deployment State Machine · 2. Readiness-Gated Rollout & Automatic Rollback · 3. Durable Server-Side Execution & SSH-Disconnect Reconciliation · 4. Build Isolation & Secret Boundary
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/DATA_FLOW.md</code></summary>
+
+```markdown
+# AutoDeploy - Core Deployment & Durable Runner Data Flows
+
+**Version:** 1.0  
+**Related:** [System Architecture](ARCHITECTURE.md) | [Module Boundaries](MODULES.md)  
+
+This document details the end-to-end execution, readiness gating, disconnect reconciliation, and rollback data flows in AutoDeploy.
+
+---
+
+## 1. Deployment State Machine
+
+Every deployment transitions strictly through persisted states in SQLite / PostgreSQL. Invalid transitions are rejected with typed domain errors and recorded in `audit_events`.
+
+~~~mermaid
+stateDiagram-v2
+    [*] --> queued: Enqueue Commit SHA
+    queued --> building: Acquire Per-App Lock
+    building --> staging: BuildKit Image Tagged
+    building --> failed: Build Error / Timeout
+    staging --> verifying: Container Started
+    verifying --> active: Readiness Probes Pass
+    verifying --> rolling_back: Probes Fail / Timeout
+    rolling_back --> rolled_back: Previous Release Restored
+~~~
+
+---
+
+## 2. Readiness-Gated Rollout & Automatic Rollback
+
+Traffic is never switched to a staged container until HTTP, TCP, or command readiness probes pass consecutive success thresholds after the configured startup grace period.
+
+~~~mermaid
+sequenceDiagram
+    participant CP as Control Plane (Go)
+    participant Node as Target Node (Docker + BuildKit)
+    participant Proxy as Reverse Proxy / Tunnel
+    participant Prev as Previous Healthy Container
+    participant New as Staged Container
+
+    CP->>Node: Start BuildKit in Isolated Workspace
+    Node-->>CP: Image Built (autodeploy/app:rel-42)
+    CP->>Node: Start Staged Container (Prev stays running)
+    Node->>New: Poll Readiness Probe (HTTP / TCP / Cmd)
+    alt Readiness Passes
+        CP->>Proxy: Atomic Switch Upstream -> New
+        CP->>Node: Keep Previous Release Image Preserved
+        CP->>Node: Gracefully Stop Prev Container
+    else Readiness Fails
+        CP->>Node: Stop & Clean Up Unhealthy Staged Container
+        Note over Prev,Proxy: Prev remains live with zero dropped requests
+        CP->>CP: Record rolled_back + Failure Diagnostics
+    end
+~~~
+
+---
+
+## 3. Durable Server-Side Execution & SSH-Disconnect Reconciliation
+
+Deployments execute via a detached runner on the target node that writes checkpoint state to disk. If SSH drops or the control plane restarts mid-deploy, AutoDeploy reconciles state upon reconnection without leaving orphan containers.
+
+~~~mermaid
+sequenceDiagram
+    participant CP as Control Plane
+    participant SSH as SSH Connector
+    participant Runner as Detached Node Runner
+    participant Disk as Node Checkpoint State
+
+    CP->>SSH: Launch Detached Runner (deploy-id-99)
+    SSH->>Runner: Start Build & Stage
+    Runner->>Disk: Write checkpoint: building
+    Note over CP,SSH: Temporary SSH Disconnect / Restart
+    Runner->>Disk: Continue & write checkpoint: active
+    CP->>SSH: Reconnect & Query Runner Checkpoint
+    SSH-->>CP: Return checkpoint: active + container_id
+    CP->>CP: Reconcile DB State & Sync Logs
+~~~
+
+---
+
+## 4. Build Isolation & Secret Boundary
+
+- **Build Time:** Ephemeral workspace with CPU/RAM/disk quotas, execution timeout, and mandatory cleanup on success, failure, or timeout. Control-plane secrets and runtime env secrets are **never** mounted into BuildKit.
+- **Runtime:** Encrypted secrets from the AES-256-GCM vault are injected only when creating the application container, and all build/runtime logs pass through the secret redaction filter before persistence.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-30` (chat `#3fe09030`, `Conversation-derived`):** Whenever you want to start creating the AutoDeploy GitHub repo, labels, milestones, or Phase 0 issues/PRs using these rules, just say the word!
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-30` (chat `#3fe09030`, `Conversation-derived`):** /goal
+`C:\Users\USER\Desktop\Extras\pending-projects\AutoDeploy` is currently empty.
+- **`2026-12-30` (chat `#3fe09030`, `Conversation-derived`):** ### Ready for Next Steps How would you like to proceed in `C:\Users\USER\Desktop\Extras\pending-projects\AutoDeploy`?
+- **`2026-12-28` (chat `#d8d96b5c`, `Conversation-derived`):** * **`eOzkahq/AutoDeploy`** — Already has `SECURITY.md` and `config.yml` (only missing `.github/ISSUE_TEMPLATE/security_disclosure.yml` if you want that added too).
+- **`2026-12-26` (chat `#f8005297`, `Conversation-derived`):** So AutoDeploy is 100% set up properly — we just need to add that workflow_run PR-lookup snippet to eozka-pr-bot.yml in eOzkahq/.github so eozka-bot[bot] comments on PRs.
+- **`2026-12-26` (chat `#f8005297`, `Conversation-derived`):** Save, then re-run that failed `AutoDeploy` workflow run!
+- **`2026-12-16` (chat `#b52caaba`, `Conversation-derived`):** Approving the remaining **72** unreviewed PRs in `anveshna25/AutoDeploy` and then **squash-merging** all **72 open PRs** (#123–#306) in ascending order.
+
+### Supporting Conversation Citations
+Connected **13** accessible conversation(s) (**7** direct user mention(s)) spanning `2026-11-29` → `2026-12-30`. Aliases matched: `autodeploy`, `eozkahq/autodeploy`, `auto-deploy`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#3fe09030` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Docker`, `PostgreSQL` |
+| `2026-12-30` | `#10125006` | Yes | `TypeScript`, `Python`, `Go`, `React`, `Redis`, `Vitest` |
+| `2026-12-30` | `#a524c948` | Yes | `Python`, `Go`, `Docker`, `PostgreSQL`, `LLM`, `RAG` |
+| `2026-12-28` | `#d8d96b5c` | Yes | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+| `2026-12-26` | `#f8005297` | Yes | `Python`, `Go`, `Rust`, `Electron`, `React`, `LLM` |
+| `2026-12-16` | `#b52caaba` | Yes | `Go`, `React`, `Astro`, `Tailwind`, `Drizzle`, `Vitest` |
+| `2026-11-29` | `#aca1901e` | Yes | `Python`, `Go`, `React`, `SQLite`, `Redis`, `FastAPI` |
+| `2026-12-30` | `#094011f6` | Referenced | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-30` | `31340b5` | feat(security): implement slog JSON logger with automatic secret redaction (#76) |
+| `2026-12-30` | `447628f` | ci(bot): skip dashboard job on fork pull_request_review events (#75) |
+| `2026-12-25` | `8f895fe` | Merge pull request #74 from KrishRaj007/docs/issue-71-ops-guides |
+| `2026-12-25` | `297f05e` | docs(ops): add homelab, troubleshooting, and release guides |
+| `2026-12-24` | `b2b8e93` | chore(owners): add VANSHIKADIXIT16 to CODEOWNERS |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-30 (`31340b5`): feat(security): implement slog JSON logger with automatic secret redaction (#76)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[AutoDeploy — What's Left / Where We Left Off →](/projects/autodeploy/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>eOzkahq/AutoDeploy</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# AutoDeploy
+
+<p align="center">
+  <strong>Open-Source Application Deployment & Infrastructure Management Platform</strong><br />
+  <em>Deploy, host, monitor, and manage Dockerized applications, databases, domains, SSL, and multi-server homelab or cloud infrastructure from one lightweight Go control plane.</em>
+</p>
+
+<p align="center">
+  <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="License: Apache 2.0" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.23+" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-Vite%20Embedded-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React + Vite" /></a>
+  <a href="https://www.sqlite.org/"><img src="https://img.shields.io/badge/Persistence-SQLite%20%7C%20PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white" alt="SQLite and PostgreSQL" /></a>
+  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Runtime-Docker%20%2B%20BuildKit-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker + BuildKit" /></a>
+  <a href="https://github.com/eOzkahq/AutoDeploy/blob/main/.github/PULL_REQUEST_TEMPLATE.md"><img src="https://img.shields.io/badge/DCO-Required-lightgrey.svg?style=flat-square" alt="DCO Required" /></a>
+  <a href="https://github.com/eOzkahq/AutoDeploy/issues"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome" /></a>
+</p>
+
+<p align="center">
+  <a href="#why-autodeploy">Why AutoDeploy</a> |
+  <a href="#architecture-overview">Architecture</a> |
+  <a href="#8-phase-engineering-roadmap">Roadmap</a> |
+  <a href="docs/product/PDD.md">Master PDD</a> |
+  <a href="https://github.com/eOzkahq/AutoDeploy/milestones">Milestones</a> |
+  <a href="https://github.com/eOzkahq/AutoDeploy/issues">Issues</a>
+</p>
+
+---
+
+## GitHub Discoverability & Topics
+
+`autodeploy` | `self-hosted` | `paas` | `deployment` | `devops` | `docker` | `buildkit` | `golang` | `react` | `homelab` | `infrastructure` | `cicd` | `zero-downtime` | `rollback` | `sqlite` | `postgresql` | `cloudflare-tunnel` | `mcp-server` | `open-source` | `eozka`
+
+---
+
+## Why AutoDeploy?
+
+Deploying and operating applications still forces developers to stitch together separate tools for Git webhooks, Docker builds, reverse proxies, SSL certificates, database backups, logs, and server monitoring. AutoDeploy unifies these workflows into a single **Go modular monolith** with an embedded **React + Vite** dashboard - built for VPS hosts, cloud VMs, mini PCs, and home servers alike.
+
+~~~
++--------------+   Git Webhook   +--------------------+   BuildKit    +-------------------+
+|  GitHub /    | --------------> |  Control Plane     | ------------> |  Isolated Build   |
+|  GitLab / BB |                 |  (Go Monolith)     |               |  Workspace        |
++--------------+                 +---------+----------+               +---------+---------+
+                                           |                                    |
+                                  SQLite / |                                    v
+                                PostgreSQL |                          +-------------------+
+                                           v                          |  Staged Container |
++--------------+   HTTPS / Tunnel +--------------------+  Readiness   +---------+---------+
+|  Users /     | <-------------- |  Reverse Proxy /   | <----------------------+
+|  AI (MCP)    |                 |  CF Tunnel + SSL   |   Pass -> Activate | Fail -> Auto-Rollback
++--------------+                 +--------------------+
+~~~
+
+### Core Differentiators
+
+- **Readiness-Gated Zero-Downtime Deploys:** Traffic never switches to a new release until HTTP, TCP, or command readiness probes pass. Healthy previous releases stay preserved for instant automatic or manual rollback.
+- **Minimal Footprint Architecture:** Single Go binary with embedded React + Vite static assets and SQLite (WAL mode) by default, scaling out to PostgreSQL when needed. Engineered for constrained homelab and small VPS hardware.
+- **SSH-First, Agent-Optional:** Onboard Linux servers over SSH with strict host-key pinning and detached server-side execution that survives disconnects. Add the optional Go agent later for live streaming and NAT traversal.
+- **Homelab & NAT Ready:** Optional Cloudflare Tunnel adapter for zero-config ingress behind home NAT, plus one-click templates for PostgreSQL, Redis, MinIO, Ollama, Qdrant, n8n, Jellyfin, and Home Assistant.
+- **Native Structured Logging & Observability:** Built-in JSON log ingestion with secret redaction, search, retention/rotation, health checks, and native error tracking.
+- **AI-Native via Built-In MCP Server:** Inspect apps, servers, health, and redacted logs from compatible AI tools using the same RBAC model (read-only by default, scoped writes with audit trails).
+
+---
+
+## Architecture Overview
+
+AutoDeploy uses a **5-layer modular monolith** with strict internal package boundaries so external contributors can understand, test, and extend individual modules cleanly.
+
+~~~mermaid
+flowchart TB
+    DX["Developer Interface: Embedded React UI | CLI | /api/v1 REST | MCP Server"] --> Core["Core App: Lifecycle | Deployer | Pipeline | Workflow"]
+    Core --> Infra["Infrastructure: SSH | Go Agent | Proxy | SSL | Tunnels | DNS"]
+    Core --> Found["Platform Foundation: Auth | RBAC | Vault | SQLite/Postgres | Audit"]
+    Ext["Extension Layer: Provider SDK | Plugin SDK | Service Templates"] --> Core
+    Ext --> Infra
+~~~
+
+| Layer | Responsibilities | Proposed Stack |
+| :--- | :--- | :--- |
+| **Platform Foundation** | Auth, RBAC, config, AES-256-GCM vault, dual-DB migrations, audit logs | Go, SQLite / PostgreSQL |
+| **Core Application** | App lifecycle, BuildKit builds, durable runner, readiness, rollback | Go, Doc
+```
+
+</details>

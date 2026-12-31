@@ -1,0 +1,725 @@
+---
+title: "DIKE"
+description: "Distributed Idempotency Key Engine (DIKE): high-throughput reverse proxy and 3-tier storage engine that prevents duplicate transactions across retries."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="dike" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/dike/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+[](LICENSE) [](docs/ARCHITECTURE.md) [](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) [](package.json)
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/DIKE`](https://github.com/Inkesk-Dozing/DIKE) |
+| **Primary Language** | [TypeScript](/platforms/typescript/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 6,886 B · **12** `/docs` & root docs |
+| **Conversation History** | **8** thread(s) (2026-11-01 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 19 issue(s) · 1 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 17 root entries, README 6,886 B, 12 /docs & root docs, last commit 2026-12-19. | GitHub (Inkesk-Dozing/DIKE) |
+| Recent active development | `Verified` | Last commit 2026-12-19 (11d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (2) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-11-01–2026-12-30); confirm alignment with current codebase. | 2026-11-01 #8a17e144, 2026-11-01 #8a17e144 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `src/` |
+| **Config / Manifests** | `.env.example`, `.gitignore`, `package-lock.json`, `package.json`, `tsconfig.json` |
+| **Documentation** | `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | `load-tests/`, `tests/`, `vitest.config.ts` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `.eslintrc.json`, `plugins/` |
+
+### README Functional Sections
+
+- **DIKE: Distributed Idempotency Key Engine**
+  - **⚡ Quickstart**
+  - **📌 Executive Architecture & Highlights**
+    - **Key Capabilities**
+  - **📚 Platform Engineering Documentation**
+  - **🛠️ Technology Stack**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `TypeScript`, `api-gateway`, `distributed-systems`, `fastify`, `idempotency`, `nodejs`, `payment-processing`
+- **Discussed in conversations:** `Go` (6), `Rust` (5), `React` (5), `Docker` (5), `Redis` (5), `LLM` (4), `RAG` (3), `MCP` (3), `TypeScript` (3), `Python` (3)
+- **CI Workflows:** `Dependabot Updates`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/CONTRIBUTING.md) | 2,978 B | Thank you for your interest in contributing to the Distributed Idempotency Key Engine (DIKE). |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/SECURITY.md) | 2,204 B | Security updates and critical hotfixes are actively provided for the following development channels: |
+| [`docs/.issues/01-phase-1-foundation-and-core-engine.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/01-phase-1-foundation-and-core-engine.md) | 25,216 B | This document details all Phase 1 implementation issues for the Distributed Idempotency Key Engine (DIKE), establishing runtime scaffolding, |
+| [`docs/.issues/02-phase-2-concurrency-and-parking.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/02-phase-2-concurrency-and-parking.md) | 19,656 B | Phase 2: Distributed Concurrency & Connection Parking |
+| [`docs/.issues/03-phase-3-proxy-and-attestation.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/03-phase-3-proxy-and-attestation.md) | 17,855 B | Phase 3: Transparent Proxy & Attestation Receipts |
+| [`docs/.issues/04-phase-4-gateway-ecosystem-and-plugins.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/04-phase-4-gateway-ecosystem-and-plugins.md) | 13,655 B | This document details all Phase 4 implementation issues for the Distributed Idempotency Key Engine (DIKE), focusing on native service mesh f |
+| [`docs/.issues/05-phase-5-developer-console-and-audit-ui.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/05-phase-5-developer-console-and-audit-ui.md) | 19,073 B | This document details all Phase 5 implementation issues for the Distributed Idempotency Key Engine (DIKE), focusing on the developer managem |
+| [`docs/.issues/06-phase-6-advanced-security-and-multi-region.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/06-phase-6-advanced-security-and-multi-region.md) | 14,115 B | Phase 6: Advanced Security & Multi-Region Replication |
+| [`docs/.issues/07-phase-7-polyglot-sdks-and-k8s-operator.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/07-phase-7-polyglot-sdks-and-k8s-operator.md) | 15,068 B | This document details all Phase 7 implementation issues for the Distributed Idempotency Key Engine (DIKE), completing the 74-issue platform |
+| [`docs/.issues/labels.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/.issues/labels.md) | 5,544 B | DIKE Label Taxonomy & GitHub Issue Governance |
+| [`docs/ARCHITECTURE.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/ARCHITECTURE.md) | 10,117 B | DIKE Enterprise Architectural Specification & Design Rationale |
+| [`docs/DATA_MODEL.md`](https://github.com/Inkesk-Dozing/DIKE/blob/main/docs/DATA_MODEL.md) | 8,669 B | DIKE Domain Data Model & Persistence Specification |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to DIKE · 1. Development & Branching Workflow · 2. Commit Message Standards (Conventional Commits) · Approved Types · 3. Code Quality & Architecture Constraints · 4. Testing & Verification
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to DIKE
+
+Thank you for your interest in contributing to the Distributed Idempotency Key Engine (DIKE).
+
+As a proprietary distributed infrastructure platform, all contributions must adhere to strict code-quality, cryptographic safety, and architectural standards enforced by the repository Codeowners:
+- **Kushagra Bhardwaj**: `@kush05bhardwaj`
+- **Mrinal Prakash**: `@mrinalprakashfsd`
+
+---
+
+## 1. Development & Branching Workflow
+
+We utilize a Gitflow-derived trunk development model:
+
+1. **Create an Issue Branch**:
+   - Feature branches: `feat/<issue-number>-<short-description>` (e.g. `feat/1-project-scaffolding`)
+   - Bugfix branches: `fix/<issue-number>-<short-description>`
+   - Refactor branches: `refactor/<short-description>`
+2. **Synchronize with Trunk**: Ensure your local branch is rebased on `main` before submitting a Pull Request.
+3. **Run Quality Gates**: Ensure all linting, static analysis, and Vitest suites pass locally before pushing.
+
+---
+
+## 2. Commit Message Standards (Conventional Commits)
+
+All commit messages must follow the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/) specification:
+
+~~~text
+<type>(<scope>): <short description in present tense>
+
+[optional body describing technical rationale and architectural impact]
+
+[optional footer referencing issue, e.g. Fixes #1]
+~~~
+
+### Approved Types
+- `feat`: A new architectural capability, route, or engine feature
+- `fix`: A bug fix or race-condition remediation
+- `docs`: Documentation modifications or visual diagram updates
+- `test`: Addition or refactoring of unit, integration, or k6 stress tests
+- `perf`: Latency reduction, SIMD acceleration, or memory optimization
+- `refactor`: Code reorganization with zero change to external contract
+- `chore`: Tooling, dependency maintenance, or CI pipeline modifications
+
+---
+
+## 3. Code Quality & Architecture Constraints
+
+- **Language Runtime**: Node.js 24 LTS with TypeScript 5+.
+- **Strict Typing**: Compiles under `exactOptionalPropertyTypes`, `strictNullChecks`, and `noUncheckedIndexedAccess`. Zero use of `any`.
+- **Zero Heavy Unused Dependencies**: All dependencies must have proven high throughput and active maintenance.
+- **Pure State Transitions**: The FSM core (`src/core/fsm.ts`) and streaming hasher (`src/core/hasher.ts`) must remain pure and free from hidden I/O side-effects.
+
+---
+
+## 4. Testing & Verification
+
+- Every new functional capability must include comprehensive test coverage in Vitest.
+- State machines and distributed lock components require exhaustive boundary condition tests and race condition simulation harnesses.
+- PRs that reduce overall test coverage will not be merged.
+
+---
+
+## 5. Pull Request Review Process
+
+1. Open your PR against `main`.
+2. Link the corresponding GitHub issue in the PR description (e.g., `Resolves #1`).
+3. Mandatory codeowner review: Every PR requires formal review and approval from either `@kush05bhardwaj` or `@mrinalprakashfsd` before merging.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · 1. Supported Versions · 2. Reporting a Vulnerability · 3. Vulnerability Response Timeline · 4. Threat Modeling Context
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## 1. Supported Versions
+
+Security updates and critical hotfixes are actively provided for the following development channels:
+
+| Version Channel | Supported | Notes |
+| :--- | :---: | :--- |
+| `main` (trunk) | :white_check_mark: | Active development channel |
+| `< 1.0.0` (alpha/beta) | :white_check_mark: | Actively hardened against distributed state vulnerabilities |
+
+---
+
+## 2. Reporting a Vulnerability
+
+The Codeowners and engineering maintainers take security and cryptographic state integrity seriously. If you discover a potential vulnerability in the Distributed Idempotency Key Engine (DIKE)—such as:
+- Distributed lease race conditions or zombie-writer fencing violations
+- Hash collision bypasses or semantic AST payload discrepancies
+- Authentication/Authorization bypass in control plane or admin routes
+- Cryptographic receipt signature tampering (Ed25519 / HMAC)
+- Unredacted customer secret leakage in telemetry streams
+
+**DO NOT file a public GitHub issue.**
+
+Please report security vulnerabilities privately via GitHub Coordinated Vulnerability Disclosure:
+1. Navigate to the DIKE repository [Security Advisories tab](https://github.com/Inkesk-Dozing/DIKE/security/advisories/new).
+2. Click **Report a vulnerability**.
+3. Direct private correspondence to the Codeowners:
+   - **Kushagra Bhardwaj**: `@kush05bhardwaj`
+   - **Mrinal Prakash**: `@mrinalprakashfsd`
+
+---
+
+## 3. Vulnerability Response Timeline
+
+Upon receipt of a vulnerability disclosure, the Codeowners commit to the following SLA:
+
+- **Initial Acknowledgment**: Within 24 hours of submission.
+- **Triage & Threat Assessment**: Within 48 hours, reproducing the defect and assessing the STRIDE threat category.
+- **Remediation & Patch Release**: Critical vulnerabilities patched within 7 business days, accompanied by regression test coverage in `tests/race/` or `tests/security/`.
+- **Public Disclosure**: Coordinated after affected deployments and hotfix releases have been published.
+
+---
+
+## 4. Threat Modeling Context
+
+For a comprehensive breakdown of DIKE's STRIDE threat model, replay mitigations, and fencing token security architectures, consult [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+```
+
+</details>
+
+### `docs/.issues/01-phase-1-foundation-and-core-engine.md`
+**Sections:** Phase 1: Foundation & Core Engine · Foundational Repository Governance, Proprietary Licensing, and Architecture Documentation Baseline · Target Files · 1. Problem Statement · 2. Governance & Security Boundary Diagram
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/01-phase-1-foundation-and-core-engine.md</code></summary>
+
+```markdown
+# Phase 1: Foundation & Core Engine
+
+This document details all Phase 1 implementation issues for the Distributed Idempotency Key Engine (DIKE), establishing runtime scaffolding, the core finite state machine, streaming hashing, PostgreSQL storage, Fastify server architecture, and automated quality gates.
+
+---
+title: "Foundational Repository Governance, Proprietary Licensing, and Architecture Documentation Baseline"
+labels: ["phase:phase-1", "type:chore", "priority:P0-critical", "component:tooling"]
+milestone: "M1: Foundation & Core Engine"
+---
+
+## Foundational Repository Governance, Proprietary Licensing, and Architecture Documentation Baseline
+
+### Target Files
+- [`LICENSE`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/LICENSE)
+- [`.github/CODEOWNERS`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/.github/CODEOWNERS)
+- [`SECURITY.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/SECURITY.md)
+- [`CONTRIBUTING.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/CONTRIBUTING.md)
+- [`.env.example`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/.env.example)
+- [`.gitignore`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/.gitignore)
+- [`README.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/README.md)
+- [`docs/ARCHITECTURE.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/docs/ARCHITECTURE.md)
+- [`docs/DATA_MODEL.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/docs/DATA_MODEL.md)
+- [`docs/THREAT_MODEL.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/docs/THREAT_MODEL.md)
+- [`docs/ROADMAP.md`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/docs/ROADMAP.md)
+
+### 1. Problem Statement
+High-throughput distributed systems infrastructure engines cannot scale reliably or maintain legal and operational integrity without an unambiguous governance foundation, strict security vulnerability disclosure protocols, automated Codeowner approval gates, and a comprehensive mathematical architecture baseline. Without explicit proprietary licensing, intellectual property ownership is ambiguous; without formal security policies, discovered vulnerabilities risk public zero-day disclosure; and without a structured architectural reference, implementation details drift from deterministic distributed systems principles.
+
+### 2. Governance & Security Boundary Diagram
+~~~mermaid
+flowchart TD
+    subgraph GovernanceBoundary["Repository Governance & Legal Architecture"]
+        License["LICENSE<br/>(Proprietary Agreement: Kushagra Bhardwaj & Mrinal Prakash)"]
+        Codeowners[".github/CODEOWNERS<br/>(Mandatory Approvals: @kush05bhardwaj & @mrinalprakashfsd)"]
+        Security["SECURITY.md<br/>(Coordinated Vulnerability Disclosure & 24h Response SLA)"]
+        Contributing["CONTRIBUTING.md<br/>(Conventional Commits & Vitest Quality Mandates)"]
+    end
+
+    subgraph TechnicalDocs["Living Architectural Baseline (/docs)"]
+        Arch["docs/ARCHITECTURE.md<br/>(3-Tier Storage, BLAKE3 Hashing, Connection Parking)"]
+        DataModel["docs/DATA_MODEL.md<br/>(PostgreSQL DDL, GiST Indexes, Redis Lua Schemas)"]
+        ThreatModel["docs/THREAT_MODEL.md<br/>(STRIDE Matrix, Fencing Tokens, Replay Mitigations)"]
+        Roadmap["docs/ROADMAP.md<br/>(74-Issue Trajectory & Evolutionary Schedule)"]
+    end
+
+    GovernanceBoundary --> TechnicalDocs
+    GovernanceBoundary --> PullRequests["Incoming Pull Requests (Requires 100% Codeowner
+```
+
+</details>
+
+### `docs/.issues/02-phase-2-concurrency-and-parking.md`
+**Sections:** Phase 2: Distributed Concurrency & Connection Parking · Redis Connection Pool with Sentinel & Cluster Auto-Discovery · Target Files · 1. Problem Statement · 2. Topology Architecture Diagram · 3. Technical Specification
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/02-phase-2-concurrency-and-parking.md</code></summary>
+
+```markdown
+# Phase 2: Distributed Concurrency & Connection Parking
+
+This document details all Phase 2 implementation issues for the Distributed Idempotency Key Engine (DIKE), focusing on Redis distributed leases, Lua atomic scripts, monotonic fencing tokens, async connection parking, zero-downtime socket draining, and high-concurrency race testing.
+
+---
+title: "Redis Connection Pool with Sentinel & Cluster Auto-Discovery"
+labels: ["phase:phase-2", "type:feature", "priority:P0-critical", "component:storage/redis"]
+milestone: "M2: Distributed Concurrency & Parking"
+---
+
+## Redis Connection Pool with Sentinel & Cluster Auto-Discovery
+
+### Target Files
+- [`src/storage/redis.ts`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/storage/redis.ts)
+- [`src/storage/redis_pool.ts`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/storage/redis_pool.ts)
+
+### 1. Problem Statement
+Multi-instance deployments of DIKE require a high-throughput, low-latency distributed state store to coordinate leases across cluster nodes with support for Sentinel and Redis Cluster failovers without manual intervention.
+
+### 2. Topology Architecture Diagram
+~~~mermaid
+flowchart TD
+    subgraph DIKECluster["DIKE Microservice Cluster"]
+        N1["DIKE Node 1"]
+        N2["DIKE Node 2"]
+        N3["DIKE Node 3"]
+    end
+
+    subgraph RedisTopology["High-Availability Redis Tier"]
+        Sentinel["Redis Sentinel Pool (Failover Monitoring)"]
+        Master[("Redis Master (Lease Leader)")]
+        Replica1[("Redis Replica 1")]
+        Replica2[("Redis Replica 2")]
+    end
+
+    N1 <--> Sentinel
+    N2 <--> Sentinel
+    N3 <--> Sentinel
+
+    N1 --> Master
+    N2 --> Master
+    N3 --> Master
+
+    Master -->|Asynchronous Replication| Replica1
+    Master -->|Asynchronous Replication| Replica2
+~~~
+
+### 3. Technical Specification
+- Implement Redis client wrapper using `ioredis` with automated reconnection backoff.
+- Implement health checks and connection lifecycle handlers.
+- Support standalone Redis, Redis Sentinel, and Redis Cluster configurations via unified connection strings.
+- Configure slot hash tags (`{tenant}:{key}`) ensuring related keys map to identical cluster shards.
+
+### 4. Acceptance Criteria
+- [ ] Connects cleanly to Redis 7+, Dragonfly, and Redis Cluster instances.
+- [ ] Auto-reconnects with exponential jittered backoff upon temporary network drop.
+
+---
+title: "Atomic Lease Acquisition via Custom Redis Lua Script"
+labels: ["phase:phase-2", "type:feature", "priority:P0-critical", "component:storage/redis/lua"]
+milestone: "M2: Distributed Concurrency & Parking"
+---
+
+## Atomic Lease Acquisition via Custom Redis Lua Script
+
+### Target Files
+- [`src/storage/lua/acquire_lease.lua`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/storage/lua/acquire_lease.lua)
+
+### 1. Problem Statement
+Checking if a key is resolved, verifying the payload fingerprint, and creating an execution lease must occur in a single atomic operation to eliminate race conditions between concurrent requests.
+
+### 2. Process Flow Diagram
+~~~mermaid
+flowchart TD
+    A[Incoming Lease Request] --> B{Key in Hot Cache?}
+    B -->|Yes| C[Return RESOLVED + Cached Body]
+    B -->|No| D{Active Lease Exists?}
+    D -->|Yes: Hash Match| E[Return IN_PROGRESS: Park Connection]
+    D -->|Yes: Hash Mismatch| F[Return 422: Payload Mismatch Error]
+    D -->|No| G[Acquire Lease: Set STARTED + Generate Fencing Token]
+~~~
+
+### 3. Technical Specification
+- Implement Lua script executing atomi
+```
+
+</details>
+
+### `docs/.issues/03-phase-3-proxy-and-attestation.md`
+**Sections:** Phase 3: Transparent Proxy & Attestation Receipts · Fastify Transparent Reverse Proxy Plugin Architecture · Target Files · 1. Problem Statement · 2. Architecture Diagram · 3. Technical Specification
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/03-phase-3-proxy-and-attestation.md</code></summary>
+
+```markdown
+# Phase 3: Transparent Proxy & Attestation Receipts
+
+This document details all Phase 3 implementation issues for the Distributed Idempotency Key Engine (DIKE), focusing on the transparent reverse proxy architecture, response stream multiplexing, cryptographic attestation receipts, OpenTelemetry observability, and large payload handling.
+
+---
+title: "Fastify Transparent Reverse Proxy Plugin Architecture"
+labels: ["phase:phase-3", "type:feature", "priority:P0-critical", "component:proxy"]
+milestone: "M3: Proxy & Attestation"
+---
+
+## Fastify Transparent Reverse Proxy Plugin Architecture
+
+### Target Files
+- [`src/proxy/handler.ts`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/proxy/handler.ts)
+- [`src/proxy/upstream.ts`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/proxy/upstream.ts)
+
+### 1. Problem Statement
+To support zero-code integration with existing backend architectures, DIKE must run as a high-performance reverse proxy that transparently forwards requests to target upstream servers with minimal latency overhead.
+
+### 2. Architecture Diagram
+~~~mermaid
+flowchart LR
+    Client[Client Application] -->|HTTP Mutation Request| Proxy["DIKE Reverse Proxy Engine"]
+    Proxy -->|Inspect Idempotency-Key| Guard{Header Present?}
+    Guard -->|No: Pass-through| Target[Target Upstream API]
+    Guard -->|Yes: Evaluate State| Engine[DIKE Core Engine]
+    Engine -->|Fresh Mutation| Target
+~~~
+
+### 3. Technical Specification
+- Configure Fastify proxy pipeline routing inbound requests to upstream targets.
+- Preserve original client headers, cookies, and HTTP verb.
+- Forward real client IP addresses via `X-Forwarded-For` and `X-Forwarded-Proto`.
+
+### 4. Acceptance Criteria
+- [ ] Passes transparent traffic through to mock upstream backend with < 0.5ms proxy overhead.
+- [ ] Preserves all standard HTTP request and response headers.
+
+---
+title: "Selective Idempotency Interception & Pass-Through Pipeline"
+labels: ["phase:phase-3", "type:feature", "priority:P0-critical", "component:proxy/interceptor"]
+milestone: "M3: Proxy & Attestation"
+---
+
+## Selective Idempotency Interception & Pass-Through Pipeline
+
+### Target Files
+- [`src/proxy/interceptor.ts`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/src/proxy/interceptor.ts)
+
+### 1. Problem Statement
+Only mutation requests (`POST`, `PUT`, `PATCH`) carrying the `Idempotency-Key` header should trigger locking logic; read requests (`GET`, `HEAD`, `OPTIONS`) must bypass state allocation entirely to avoid unnecessary database and Redis overhead.
+
+### 2. Interception Decision Flow
+~~~mermaid
+flowchart TD
+    In[Incoming HTTP Request] --> MethodCheck{Method in POST, PUT, PATCH?}
+    MethodCheck -->|No: GET, HEAD, OPTIONS| DirectBypass[Bypass Idempotency: Direct Passthrough]
+    MethodCheck -->|Yes: Mutation Call| HeaderCheck{Has 'Idempotency-Key' Header?}
+    HeaderCheck -->|No| StrictCheck{Strict Mode Enabled?}
+    StrictCheck -->|Yes| RequireHeader[Emit 400 Bad Request: Missing Idempotency-Key]
+    StrictCheck -->|No| DirectBypass
+    HeaderCheck -->|Yes| RouteToEngine[Route to DIKE FSM Locking Engine]
+~~~
+
+### 3. Technical Specification
+- Implement request pre-handler hook.
+- Filter by HTTP method: bypass idempotency pipeline for safe/idempotent methods (`GET`, `HEAD`, `OPTIONS`, `DELETE`).
+- If `Idempotency-Key` is absent on a `POST` request, pass directly to upstream without state tracking (unless strict enforcement mode is enabled).
+
+### 4. Acceptance Criteria
+- [
+```
+
+</details>
+
+### `docs/.issues/04-phase-4-gateway-ecosystem-and-plugins.md`
+**Sections:** Phase 4: Gateway Ecosystem & Native Plugins · Envoy Proxy WebAssembly (WASM) Filter Architecture in Rust · Target Files · 1. Problem Statement · 2. Architecture Diagram · 3. Technical Specification
+
+<details>
+<summary>Inspect excerpt of <code>docs/.issues/04-phase-4-gateway-ecosystem-and-plugins.md</code></summary>
+
+```markdown
+# Phase 4: Gateway Ecosystem & Native Plugins
+
+This document details all Phase 4 implementation issues for the Distributed Idempotency Key Engine (DIKE), focusing on native service mesh filters, Envoy WebAssembly (WASM) plugins, Kong Gateway integrations, Cloudflare edge workers, and ingress policy enforcement.
+
+---
+title: "Envoy Proxy WebAssembly (WASM) Filter Architecture in Rust"
+labels: ["phase:phase-4", "type:feature", "priority:P0-critical", "component:mesh/envoy"]
+milestone: "M4: Gateway Ecosystem & Plugins"
+---
+
+## Envoy Proxy WebAssembly (WASM) Filter Architecture in Rust
+
+### Target Files
+- [`plugins/envoy-wasm/Cargo.toml`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/plugins/envoy-wasm/Cargo.toml)
+- [`plugins/envoy-wasm/src/lib.rs`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/plugins/envoy-wasm/src/lib.rs)
+
+### 1. Problem Statement
+High-throughput Kubernetes clusters running Istio or Envoy cannot afford the latency of routing requests through an external sidecar proxy. DIKE must execute directly inside Envoy's worker threads via WebAssembly.
+
+### 2. Architecture Diagram
+~~~mermaid
+flowchart LR
+    Client[Ingress Traffic] --> Envoy["Envoy Proxy (C++)"]
+    subgraph EnvoyMemory["Envoy Worker Thread Memory"]
+        WASM["DIKE WASM Filter (Rust)"]
+    end
+    Envoy --> WASM
+    WASM <-->|Async Redis Socket| Redis[(L2 Redis Cluster)]
+    WASM -->|Cache Hit: Direct HTTP 200| Client
+    WASM -->|Leader: Forward| UpstreamPod[Upstream Pod API]
+~~~
+
+### 3. Technical Specification
+- Implement Rust crate targeting `wasm32-unknown-unknown` using `proxy-wasm`.
+- Compile to `.wasm` bytecode compatible with Envoy 1.28+.
+- Implement Envoy root context and stream context hooks:
+  - `on_http_request_headers`
+  - `on_http_request_body`
+  - `on_http_response_headers`
+  - `on_http_response_body`
+
+### 4. Acceptance Criteria
+- [ ] Compiles to $< 2MB$ optimized WebAssembly binary.
+- [ ] Passes Envoy WASM test harness with zero memory leaks.
+
+---
+title: "Envoy WASM HTTP Header & Streaming Body Digest Interceptor"
+labels: ["phase:phase-4", "type:feature", "priority:P0-critical", "component:mesh/envoy"]
+milestone: "M4: Gateway Ecosystem & Plugins"
+---
+
+## Envoy WASM HTTP Header & Streaming Body Digest Interceptor
+
+### Target Files
+- [`plugins/envoy-wasm/src/filter.rs`](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/plugins/envoy-wasm/src/filter.rs)
+
+### 1. Problem Statement
+The Envoy filter must inspect the `Idempotency-Key` header, compute the BLAKE3 digest of the body buffer across chunks, and decide whether to pause the filter or stream downstream.
+
+### 2. WASM Streaming Digest Lifecycle Diagram
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant Worker as Envoy Worker Thread
+    participant WASM as DIKE WASM Context
+    participant Digester as In-Memory BLAKE3 State
+
+    Worker->>WASM: on_http_request_headers()
+    alt Has Idempotency-Key
+        WASM->>Digester: Initialize Digester with Method + Path
+        Worker->>WASM: on_http_request_body(chunk, end_of_stream)
+        WASM->>Digester: Update Digest with Chunk Bytes
+        alt end_of_stream == true
+            WASM->>Digester: Finalize 64-char Hash
+            WASM->>Worker: Action::Pause (Await Lease Decision)
+        end
+    else No Idempotency-Key
+        WASM->>Worker: Action::Continue (Passthrough)
+    end
+~~~
+
+### 3. Technical Specification
+- Intercept `Idempotency-Key` header in `on_http_request_headers`.
+- Buffer incoming request body chu
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-11-01` (chat `#8a17e144`, `Conversation-derived`):** [DIKE](file:///c:/Users/USER/Desktop/Extras/pending-projects/DIKE/README.md) addresses this via an **Asynchronous Connection Parking Multiplexer** using Redis Pub/Sub and in-memory event buses.
+- **`2026-11-01` (chat `#8a17e144`, `Conversation-derived`):** DIKE resolves this using an **Asynchronous Connection Parking Multiplexer**, holding duplicate incoming sockets in memory until the primary request resolves.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-29` (chat `#c8ab7b38`, `Conversation-derived`):** Merged Dependabot PR `#42` in `Inkesk-Dozing/Amicare` and cloning the remaining four repositories (`Awaaz`, `DIKE`, `MindSpace`, `Resume-and-Thread`) to patch `vite`.
+- **`2026-12-21` (chat `#4588574e`, `Conversation-derived`):** **Missing Discovery Metadata:** * **10 of 19** public non-fork repos have **0 topics** (`DIKE`, `D ommand.
+- **`2026-11-01` (chat `#8a17e144`, `Conversation-derived`):** for C:\Users\USER\Desktop\Extras\pending-projects\DIKE help me write two discussion question with some context and htier answer as well professiona and something that deonst seem forced do you get that ?
+- **`2026-11-01` (chat `#8a17e144`, `Conversation-derived`):** nex have all of phase 3 issues also on the repo on github with check from C:\Users\USER\Desktop\Extras\pending-projects\DIKE\docs\.issues , also check if any is alr pushed not to repeat it gotcha ?
+
+### Supporting Conversation Citations
+Connected **8** accessible conversation(s) (**2** direct user mention(s)) spanning `2026-11-01` → `2026-12-30`. Aliases matched: `dike`, `inkesk-dozing/dike`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-21` | `#4588574e` | Yes | `TypeScript`, `Go`, `React`, `Docker`, `PostgreSQL`, `Redis` |
+| `2026-11-01` | `#8a17e144` | Yes | `Rust`, `Redis`, `Vitest`, `RAG` |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-29` | `#c8ab7b38` | Referenced | `Go` |
+| `2026-12-28` | `#d8d96b5c` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+| `2026-12-23` | `#42ff08e0` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `Electron`, `Next.js` |
+| `2026-12-21` | `#0aa334d3` | Referenced | `Go`, `Rust`, `React`, `Docker`, `Redis`, `LLM` |
+| `2026-12-02` | `#5ca152d8` | Referenced | `Vitest` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-19` | `28cc2a1` | Merge pull request #99 from Inkesk-Dozing/chore/apache-2-license |
+| `2026-12-19` | `df54f26` | docs: update README license badge to Apache 2.0 |
+| `2026-12-19` | `c739104` | chore: update package.json license to Apache-2.0 |
+| `2026-12-19` | `b632d0e` | chore: adopt Apache 2.0 license |
+| `2026-12-19` | `ac1ac6c` | Merge pull request #98 from Inkesk-Dozing/docs/quickstart-and-readme-cleanup |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-19 (`28cc2a1`): Merge pull request #99 from Inkesk-Dozing/chore/apache-2-license
+- **Recommended next step:** No formal GitHub release published yet — define a milestone release target.
+- **Full handoff checklist:** **[DIKE — What's Left / Where We Left Off →](/projects/dike/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/DIKE</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# DIKE: Distributed Idempotency Key Engine
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Architecture](https://img.shields.io/badge/Architecture-3--Tier_Hybrid_Idempotency-green.svg)](docs/ARCHITECTURE.md)
+[![IETF Spec](https://img.shields.io/badge/Standard-IETF_Idempotency--Key_Draft-blueviolet.svg)](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933.svg?logo=nodedotjs&logoColor=white)](package.json)
+
+**DIKE** is a high-throughput Distributed Idempotency Key Engine and transparent reverse proxy built to stop duplicate transactions, double-charges, and inconsistent mutations across microservice fleets.
+
+---
+
+## ⚡ Quickstart
+
+Requires **Node.js >= 20.0.0** (plus Redis and PostgreSQL for full L2/L3 storage).
+
+~~~bash
+# 1. Clone and install dependencies
+git clone https://github.com/Inkesk-Dozing/DIKE.git
+cd DIKE
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env
+
+# 3. Run in development mode
+npm run dev
+
+# 4. Run tests and k6 concurrency benchmarks
+npm test
+npm run benchmark:k6
+~~~
+
+---
+
+## 📌 Executive Architecture & Highlights
+
+Most idempotency solutions force a trade-off: in-memory Redis loses state on failovers, while relational database constraints cause write amplification and connection pool exhaustion under load.
+
+DIKE solves this with a **Hybrid Three-Tier Storage Pipeline** and an **Asynchronous Connection Parking Engine** that eliminates thundering-herd retry storms:
+
+~~~mermaid
+flowchart TD
+    subgraph Clients["Client Mutation Layer"]
+        C1["Client Request A (Leader)"]
+        C2["Client Request B (Concurrent Duplicate)"]
+    end
+
+    subgraph DIKE["DIKE Engine Architecture"]
+        GW["API Gateway / Mesh Interceptor (Envoy WASM / Kong / Fastify)"]
+        Hash["Streaming BLAKE3 & Semantic JSON Hasher"]
+        Park["Async Connection Parking Multiplexer"]
+        
+        subgraph StorageTier["Hybrid 3-Tier Storage Hierarchy"]
+            L1["L1: In-Memory Ring Buffer (Sub-microsecond, < 0.1 µs)"]
+            L2["L2: Redis Distributed Lease & Fencing Tokens (0.5 - 1.5 ms)"]
+            L3["L3: PostgreSQL ACID Cold Vault & Audit Log (2.0 - 5.0 ms)"]
+        end
+        
+        Attest["Cryptographic HMAC / Ed25519 Attestation Signer (Vault / KMS)"]
+    end
+
+    subgraph Upstream["Upstream Business Services"]
+        API["Payment / Mutation API (Stripe, Billing, Orders)"]
+    end
+
+    C1 -->|HTTP POST with Idempotency-Key| GW
+    C2 -->|Simultaneous POST with Same Key| GW
+    
+    GW --> Hash
+    Hash --> L1
+    L1 --> L2
+    
+    L2 -->|Lease Granted: STARTED| API
+    L2 -->|Lease Active: Park Connection| Park
+    
+    API -->|Mutation Complete| L3
+    L3 --> Attest
+    Attest -->|Store Resolved Result| L1
+    
+    L3 -->|Broadcast Resolution Event| Park
+    Attest -->|Response with Attestation Signature| C1
+    Park -->|Direct Replay without Upstream Call| C2
+~~~
+
+### Key Capabilities
+- **Zero-Polling Connection Parking:** Holds concurrent duplicate requests on an async event bus and resolves them as soon as the in-flight leader finishes, avoiding `409 Conflict` retry loops.
+- **Streaming Incremental Hashing (BLAKE3 / SHA-256):** Computes payload fingerprints on the fly with $O(1)$ memory overhead on large payloads.
+- **Semantic Payload Hashing & Ignore Paths:** Strips benign nonces, timestamps, and client UUIDs so harmless fields don't trigger false `422 Payload Mismatch` errors.
+- **Three-Tier Storage Hierarchy:** Pairs lock-free in-memory lookups (L1) with Redis distributed leases and monotonic fencing tokens (L2) and PostgreSQL ACID durability (L3).
+- **Service Mesh & Gateway Filters:** Includes Envoy WebAssembly (Rust), Kong Gateway (Lua), and Cloudflare Edge Worker integrations.
+- **Cryptographic Attestation Receipts:** Signs replayed responses with HMAC-SHA256 / Ed25519 via Vault or AWS KMS for financial audit provenance.
+
+---
+
+## 📚 Platform Engineering Documentation
+
+1. **[Architectural Design & Technical Rationale](docs/ARCHITECTURE.md):** Tiered storage, connection parking, streaming hashing, WASM filters, and stack trade-offs.
+2. **[Domain Data Model & Storage Schema](docs/DATA_MODEL.md):** PostgreSQL DDL, GiST/B-tree indexing, Redis lease protocols, and L1 buffer topologies.
+3. **[STRIDE Threat Model & Security Posture](docs/THREAT_MODEL.md):** Payload poisoning defenses and lease hijacking mitigations.
+4. **[Engineering Roadmap & Milestones](docs/ROADMAP.md):** 74-issue trajectory across 7 phases.
+5. **[Phase Issue Specifications](docs/.issues/):**
+   - [Phase 1: Foundation & Core Engine (`#01` to `#11`)](docs/.issues/01-phase-1-foundation-and-core-engine.md)
+   - [Phase 2: Concurrency & Connection Parking (`#12` to `#23`)](docs/.issues/02-phase-2-concurrency-and-parking.md)
+   - [Phase 3: Proxy & Attestation Receipts (`#24` to `#34`)](docs/.issues/03-phase-3-proxy-and-attestation.md)
+   - [Phase 4: Gateway Ecosystem & Native Plugins (`#35` to `#43`)](docs/.issues/04-phase-4-gateway-ecosystem-and-plugins.md)
+   - [Phase 5: Developer Console & Audit UI (`#44` to `#55`)](docs/.issues/05-phase-5-developer-console-and-audit-ui.md)
+   - [Phase 6: Advanced Security & Multi-Region (`#56` to `#65`)](docs/.issues/06-phase-6-advanced-security-and-multi-region.md)
+   - [Phase 7: Polyglot SDKs & K8s Operator (`#66` to `#74`)](docs/.issues/07-phase-7-polyglot-sdks-and-k8s-operator.md)
+6. **[Issue Label Taxonomy & Governance](docs/.issues/labels.md)**
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Control Plane** | Node.js 24 LTS & TypeScript 5+ | Async I/O event loop, native streams, strict typing |
+| **HTTP Framework** | Fastify v5 | Low-overhead routing and TypeBox schema validation |
+| **Service Mesh / WASM** | Rust (`proxy-wasm`) | Compiles directly to Envoy WebAssembly bytecode |
+| **Durability Store** | PostgreSQL 16+ | ACID transactions, row-level locks, `jsonb` storage |
+|
+```
+
+</details>

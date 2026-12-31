@@ -1,0 +1,50 @@
+---
+title: Secure Terminal Sandbox Architecture
+description: Production backend architecture, isolation controls, RBAC policy, and disabled-state specification for embedded xterm.js terminal tabs.
+hubType: operation
+---
+
+> **Current Status: Backend Sandbox Disabled (Not Configured).**  
+> The embedded **xterm.js** terminal tab inside the Workspace runs strictly in a **safe, read-only client-side Hub CLI mode**. It does **not** connect to the host operating system shell, SSH, Docker socket, or server filesystem.
+
+## Why No Direct Host Shell Is Exposed
+
+Connecting a browser terminal directly to a host shell creates an immediate remote-code-execution and credential-leakage risk. Until an authenticated, container-isolated backend is provisioned, OS commands (e.g., `bash`, `sh`, `ssh`, `rm`, `cat`, `curl`) are explicitly refused with a clear status message.
+
+## Target Backend Session Architecture
+
+```text
+Browser (xterm.js + FitAddon)
+        │  WSS (TLS + short-lived OIDC JWT + CSRF origin check)
+        ▼
+Terminal Gateway Service (Node/Go, stateless)
+   ├── 1. Verify OIDC token & map exact userId (inkesk | harsh | kushagra | anveshna | vanshika)
+   ├── 2. Enforce project-scoped RBAC policy (Superadmin configures capabilities)
+   ├── 3. Spawn ephemeral isolated container (no host mounts, non-root UID)
+   ├── 4. Stream PTY bytes with ANSI output secret redaction
+   ├── 5. Enforce CPU/memory/PID/disk/timeout/network limits & session TTL
+   └── 6. Write credential-free audit log entry & destroy container on exit/expiry
+```
+
+## Mandatory Security & Isolation Controls
+
+| Control | Required Policy |
+| :--- | :--- |
+| **Authentication** | OIDC SSO (Authentik / Keycloak) mapped to `inkesk`, `harsh`, `kushagra`, `anveshna`, `vanshika`. |
+| **Authorization** | `inkesk` (Superadmin) configures enabled environments and resource caps. Team members access only explicitly permitted project sandboxes. |
+| **Runtime isolation** | Rootless Podman / Docker with **gVisor (`runsc`)** or **Kata Containers**; `--cap-drop=ALL`, `--security-opt=no-new-privileges`, `--read-only` rootfs. |
+| **CPU / Memory / PIDs / Disk** | e.g., `--cpus=0.5`, `--memory=512m`, `--pids-limit=64`, `--tmpfs /tmp:rw,noexec,nosuid,size=128m`. |
+| **Network** | `--network=none` by default; optional allowlisted egress proxy only when approved by Superadmin. |
+| **Command & Session Limits** | Per-command timeout (e.g., 60s), idle timeout (10m), max session TTL (30m), max 2 concurrent sessions/user. |
+| **Host Protection** | Zero host bind mounts, zero Docker socket inside container, zero host `.env`, SSH keys, or unrelated repos. |
+| **Secret Redaction** | Stream filter scrubs GitHub tokens (`ghp_`/`gho_`), API keys (`sk-`/`AIza`), `Bearer` tokens, and `password=`/`secret=` pairs before display, logging, or export. |
+| **Audit Logging** | Append-only JSONL (`timestamp`, `userId`, `projectId`, `sessionId`, `event`, `exitCode`, `durationMs`). Never logs passwords or secrets. |
+| **Cleanup** | Container forcibly removed (`--rm` + reaper cron) on disconnect, timeout, or idle expiry. |
+
+## Enabling the Backend (Checklist for Self-Hosted Deployment)
+
+- [ ] Provision Docker/Podman + gVisor on a dedicated Linux host (not installed in the current local dev environment).
+- [ ] Deploy Authentik or Keycloak OIDC provider mapping the 5 exact user IDs.
+- [ ] Deploy the WebSocket Terminal Gateway behind Caddy/Traefik TLS with strict `Origin` verification.
+- [ ] Configure `TERMINAL_WS_URL`, `TERMINAL_ALLOWED_PROJECTS`, CPU/memory/TTL limits via environment variables (never in Git).
+- [ ] Run red-team verification: confirm container cannot reach host FS, metadata endpoints, SSH keys, or other users' workspaces.

@@ -1,0 +1,477 @@
+---
+title: "Alisa"
+description: "ALISA OS (Artificial Lifeform & Integrated Super-Assistant)"
+hubType: project
+visibility: private
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="alisa" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/alisa/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+ALISA OS (Artificial Lifeform & Integrated Super-Assistant)
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | Independent Projects |
+| **Repository** | [`ZenOska/Alisa`](https://github.com/ZenOska/Alisa) |
+| **Primary Language** | [Python](/platforms/python/) |
+| **Default Branch / License** | `main` · `Not specified` |
+| **Documentation Depth** | README 7,479 B · **11** `/docs` & root docs |
+| **Conversation History** | **6** thread(s) (2026-11-29 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 0 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 19 root entries, README 7,479 B, 11 /docs & root docs, last commit 2026-12-29. | GitHub (ZenOska/Alisa) |
+| Recent active development | `Verified` | Last commit 2026-12-29 (1d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `backend/`, `packages/`, `scripts/` |
+| **Config / Manifests** | `.gitignore`, `package-lock.json`, `package.json` |
+| **Documentation** | `CONTRIBUTING.md`, `README.md`, `docs/`, `pr_body_tmp.md` |
+| **Tests & QA** | `tests/` |
+| **CI / Containers / Build** | `.github/` |
+| **Other** | `.npmrc`, `apps/`, `config/`, `hardware/`, `migrations/`, `run_alisa.py`, `skills/` |
+
+### README Functional Sections
+
+- **ALISA OS (Artificial Lifeform & Integrated Super-Assistant)**
+  - **Executive Summary**
+  - **Architecture Invariants**
+  - **Repository Structure**
+  - **Cross-Workstream Ownership**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `Python`
+- **Discussed in conversations:** `Go` (6), `React` (6), `Python` (4), `Rust` (4), `Docker` (4), `Vitest` (4), `LLM` (4), `RAG` (4), `Pytest` (3), `MCP` (3)
+- **CI Workflows:** `CI`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/ZenOska/Alisa/blob/main/CONTRIBUTING.md) | 3,633 B | Thank you for contributing to ALISA OS! To maintain architectural integrity, contract stability, and predictable parallel velocity across wo |
+| [`docs/adr/ADR-001-unified-modular-monolith.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-001-unified-modular-monolith.md) | 1,142 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-002-local-first-deployment.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-002-local-first-deployment.md) | 950 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-003-python-backend.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-003-python-backend.md) | 940 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-004-react-and-typescript-interfaces.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-004-react-and-typescript-interfaces.md) | 902 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-005-vrm-and-three.js-avatar.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-005-vrm-and-three.js-avatar.md) | 909 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-006-provider-neutral-model-interface.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-006-provider-neutral-model-interface.md) | 981 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-007-structured-store-plus-vector-retrieval.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-007-structured-store-plus-vector-retrieval.md) | 971 B | ADR-007 --- Structured store plus vector retrieval |
+| [`docs/adr/ADR-008-central-orchestrator-and-bounded-agents.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-008-central-orchestrator-and-bounded-agents.md) | 950 B | ADR-008 --- Central orchestrator and bounded agents |
+| [`docs/adr/ADR-009-capability-based-tool-execution.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-009-capability-based-tool-execution.md) | 956 B | Status:** Accepted **Date:** 2026-11-06 **Scope:** ALISA OS System Architecture |
+| [`docs/adr/ADR-010-approval-for-consequential-actions.md`](https://github.com/ZenOska/Alisa/blob/main/docs/adr/ADR-010-approval-for-consequential-actions.md) | 894 B | ADR-010 --- Approval for consequential actions |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to ALISA OS · 1. Core Principles · 2. Branching & Pull Request Workflow · 3. Definition of Ready (DoR) · 4. Definition of Done (DoD) · 5. Development Standards
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to ALISA OS
+
+Thank you for contributing to ALISA OS! To maintain architectural integrity, contract stability, and predictable parallel velocity across workstreams, all contributors must adhere to these guidelines.
+
+---
+
+## 1. Core Principles
+
+1. **Contract-First Development (ADR-018):** Never write implementation code that alters an API endpoint, WebSocket event, task status, or database column without first modifying and obtaining review for the corresponding schema in `packages/contracts` or `migrations/`.
+2. **Deny-by-Default Security (ADR-009, ADR-010):** Capabilities are strictly registered and permission-scoped. Never introduce raw shell string execution or bypass the policy engine.
+3. **Local-First Reliability (ADR-002):** Core features must run without active internet access. Do not introduce mandatory cloud service dependencies.
+4. **Verified Execution (ADR-008, ADR-017):** Assistant text is not proof of success. Actions require structured, verified outcomes and terminal states.
+
+---
+
+## 2. Branching & Pull Request Workflow
+
+- **Branch Protection:**
+  - `main`: Stable, production-ready releases.
+  - `develop`: Primary integration branch. All feature branches merge here.
+- **Branch Naming:**
+  - `feature/<issue-id>-<short-description>` (e.g. `feature/ALISA-011-fastapi-factory`)
+  - `fix/<issue-id>-<short-description>`
+  - `docs/<issue-id>-<short-description>`
+- **Pull Request Requirements:**
+  - Every PR must reference its target issue (e.g., `Closes #11` or `Resolves ALISA-011`).
+  - PR title must follow: `[ALISA-xxx] Brief imperative description`.
+  - All CI checks (backend ruff/mypy/pytest, frontend eslint/tsc/build) must pass.
+  - Code review required from the designated `CODEOWNERS` for the modified directory paths.
+  - No auto-merging permitted.
+
+---
+
+## 3. Definition of Ready (DoR)
+
+An issue is ready for implementation only when it contains:
+- A single, unambiguous objective.
+- Explicit Scope and Non-Goals.
+- Dependencies and blocking issues cataloged.
+- Affected modules and directory paths identified.
+- Detailed Acceptance Criteria including milestone exit criteria.
+- Verification and testing expectations defined.
+- Security and risk classification documented.
+
+---
+
+## 4. Definition of Done (DoD)
+
+A pull request is done only when:
+- [ ] Implementation satisfies the issue acceptance criteria and matches contracts.
+- [ ] Static type checks pass (`mypy` with strict settings on Python; `tsc` on TypeScript).
+- [ ] Code formatting and linting pass (`ruff` for Python; `eslint` and `prettier` for frontend).
+- [ ] Unit tests cover happy paths, edge cases, denied operations, and failure states.
+- [ ] No secrets, private credentials, or machine-specific absolute paths are committed.
+- [ ] Public documentation, ADRs, or API references are updated.
+- [ ] CI pipeline passes completely on the rebased branch.
+- [ ] Required CODEOWNERS approvals have been recorded.
+
+---
+
+## 5. Development Standards
+
+### Python Backend
+- Python 3.12+ with strict typing.
+- Use `Pydantic v2` models for all API requests, responses, and settings.
+- Asynchronous execution using `async`/`await` for all I/O bound operations.
+- Catch specific exceptions; never use bare `except:`.
+
+### TypeScript Frontend
+- React 18+ functional components with hooks.
+- Consume types directly from `packages/contracts`.
+- Avoid `any`; use strictly typed interfaces and union types.
+- Visual components must remain responsive and accessible.
+
+---
+
+## 6. Code of Conduct
+```
+
+</details>
+
+### `docs/adr/ADR-001-unified-modular-monolith.md`
+**Sections:** ADR-001 --- Unified modular monolith · Context · Decision · Consequences · Positive & Structural Impacts · Compliance & Verification
+
+<details>
+<summary>Inspect excerpt of <code>docs/adr/ADR-001-unified-modular-monolith.md</code></summary>
+
+```markdown
+# ADR-001 --- Unified modular monolith
+
+**Status:** Accepted  
+**Date:** 2026-11-06  
+**Scope:** ALISA OS System Architecture  
+
+---
+
+## Context
+Early microservices introduce substantial operational complexity, network latency, distributed state synchronization challenges, and multiplied contract maintenance burdens before scale is established.
+
+## Decision
+Start with a single deployable runtime organized as a unified modular monolith with strict internal module boundaries, explicit public interfaces, and zero circular dependencies.
+
+## Consequences
+### Positive & Structural Impacts
+- Simplified local deployment, debugging, in-memory event passing, and unified transactions.
+- Module boundaries must be strictly enforced via linting, type checks, and directory ownership.
+- Splitting individual services into separate processes is permitted only when driven by hardware constraints (e.g. secondary display node) or measured fault isolation.
+
+## Compliance & Verification
+- Adherence verified via architectural reviews, contract tests, and CI linters.
+- Any future divergence requires a superseding ADR; past records remain immutable.
+```
+
+</details>
+
+### `docs/adr/ADR-002-local-first-deployment.md`
+**Sections:** ADR-002 --- Local-first deployment · Context · Decision · Consequences · Positive & Structural Impacts · Compliance & Verification
+
+<details>
+<summary>Inspect excerpt of <code>docs/adr/ADR-002-local-first-deployment.md</code></summary>
+
+```markdown
+# ADR-002 --- Local-first deployment
+
+**Status:** Accepted  
+**Date:** 2026-11-06  
+**Scope:** ALISA OS System Architecture  
+
+---
+
+## Context
+ALISA must guarantee privacy, minimal external latency, resilience during network degradation, and operational sovereignty for personal user data.
+
+## Decision
+Core chat, memory persistence, avatar rendering, task orchestration, and local system tools must function completely offline on the primary user workstation without cloud dependencies.
+
+## Consequences
+### Positive & Structural Impacts
+- Hardware and model resource footprints (VRAM, RAM, compute) must be actively managed.
+- Cloud AI providers and remote connectors remain strictly optional pluggable adapters that gracefully degrade when disconnected.
+
+## Compliance & Verification
+- Adherence verified via architectural reviews, contract tests, and CI linters.
+- Any future divergence requires a superseding ADR; past records remain immutable.
+```
+
+</details>
+
+### `docs/adr/ADR-003-python-backend.md`
+**Sections:** ADR-003 --- Python backend · Context · Decision · Consequences · Positive & Structural Impacts · Compliance & Verification
+
+<details>
+<summary>Inspect excerpt of <code>docs/adr/ADR-003-python-backend.md</code></summary>
+
+```markdown
+# ADR-003 --- Python backend
+
+**Status:** Accepted  
+**Date:** 2026-11-06  
+**Scope:** ALISA OS System Architecture  
+
+---
+
+## Context
+The AI ecosystem (local LLMs, Whisper STT, TTS models, vector search, embeddings) is natively centered around Python. Rapid orchestration and asynchronous API delivery are required.
+
+## Decision
+Use Python 3.12+ with FastAPI, Pydantic v2, and asyncio as the foundation for the core runtime, orchestration engine, and intelligence adapters.
+
+## Consequences
+### Positive & Structural Impacts
+- Requires pinned virtual environments (uv), strict static type checking (mypy), and linting (ruff).
+- Heavy GPU/AI dependencies must be isolated behind provider interfaces so core logic remains lightweight and testable.
+
+## Compliance & Verification
+- Adherence verified via architectural reviews, contract tests, and CI linters.
+- Any future divergence requires a superseding ADR; past records remain immutable.
+```
+
+</details>
+
+### `docs/adr/ADR-004-react-and-typescript-interfaces.md`
+**Sections:** ADR-004 --- React and TypeScript interfaces · Context · Decision · Consequences · Positive & Structural Impacts · Compliance & Verification
+
+<details>
+<summary>Inspect excerpt of <code>docs/adr/ADR-004-react-and-typescript-interfaces.md</code></summary>
+
+```markdown
+# ADR-004 --- React and TypeScript interfaces
+
+**Status:** Accepted  
+**Date:** 2026-11-06  
+**Scope:** ALISA OS System Architecture  
+
+---
+
+## Context
+Desktop HUD, holographic renderer, and web dashboards require high-performance reactive component trees, typed contracts, and rapid UI development.
+
+## Decision
+Build all client interfaces (Desktop companion, Renderer, Dashboard, Mobile PWA) using React 18+, Vite, and TypeScript.
+
+## Consequences
+### Positive & Structural Impacts
+- Shared schemas and WebSocket contracts in packages/contracts must be consumed by TypeScript clients with strict type parity.
+- Consistent tooling, component sharing via packages/ui, and responsive layouts across platforms.
+
+## Compliance & Verification
+- Adherence verified via architectural reviews, contract tests, and CI linters.
+- Any future divergence requires a superseding ADR; past records remain immutable.
+```
+
+</details>
+
+### `docs/adr/ADR-005-vrm-and-three.js-avatar.md`
+**Sections:** ADR-005 --- VRM and Three.js avatar · Context · Decision · Consequences · Positive & Structural Impacts · Compliance & Verification
+
+<details>
+<summary>Inspect excerpt of <code>docs/adr/ADR-005-vrm-and-three.js-avatar.md</code></summary>
+
+```markdown
+# ADR-005 --- VRM and Three.js avatar
+
+**Status:** Accepted  
+**Date:** 2026-11-06  
+**Scope:** ALISA OS System Architecture  
+
+---
+
+## Context
+Rendering an animated 3D anime avatar with facial expressions, viseme lip-sync, and synchronized camera viewports requires a standardized 3D humanoid format and web-compatible engine.
+
+## Decision
+Adopt VRM (based on glTF 2.0) as the standard humanoid avatar specification and Three.js (@pixiv/three-vrm) for real-time WebGL rendering.
+
+## Consequences
+### Positive & Structural Impacts
+- VRM provides standard blend-shapes for emotion expressions and phoneme lip-syncing.
+- Performance must sustain 60 FPS across four synchronized rendering viewports on target hardware.
+
+## Compliance & Verification
+- Adherence verified via architectural reviews, contract tests, and CI linters.
+- Any future divergence requires a superseding ADR; past records remain immutable.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-16` (chat `#b52caaba`, `Conversation-derived`):** The current batch in `ZenOska/Alisa` is through **#751** with zero conflicts so far—I'll update you as soon as the remaining PRs finish.
+- **`2026-12-16` (chat `#b52caaba`, `Conversation-derived`):** - **Remaining open PRs in `ZenOska/Alisa`:** `0` (`[]`).
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** Still approving the remaining PRs (currently processing `ZenOska/Alisa`).
+
+### Supporting Conversation Citations
+Connected **6** accessible conversation(s) (**6** direct user mention(s)) spanning `2026-11-29` → `2026-12-30`. Aliases matched: `alisa`, `zenoska/alisa`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-30` | `#c88b023f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-30` | `#357b872f` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Playwright` |
+| `2026-12-16` | `#b52caaba` | Yes | `Go`, `React`, `Astro`, `Tailwind`, `Drizzle`, `Vitest` |
+| `2026-12-11` | `#39647649` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Vitest` |
+| `2026-12-02` | `#41a5fe00` | Yes | `TypeScript`, `Go`, `Rust`, `Electron`, `React`, `Tailwind` |
+| `2026-11-29` | `#aca1901e` | Yes | `Python`, `Go`, `React`, `SQLite`, `Redis`, `FastAPI` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-29` | `be0171e` | Merge pull request #1071 from ZenOska/feat/gap-18-interactive-canvas-xyflow |
+| `2026-12-29` | `1b6c5a6` | Merge branch 'main' into feat/gap-18-interactive-canvas-xyflow |
+| `2026-12-29` | `7825cc3` | Merge pull request #1063 from ZenOska/feat/gap-10-webrtc-media-transport |
+| `2026-12-29` | `c4fe7e5` | Merge branch 'main' into feat/gap-10-webrtc-media-transport |
+| `2026-12-29` | `74b20b3` | Merge pull request #1061 from ZenOska/feat/gap-08-duckdb-polars-analytics |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-29 (`be0171e`): Merge pull request #1071 from ZenOska/feat/gap-18-interactive-canvas-xyflow
+- **Recommended next step:** Clarify and commit an explicit software license.
+- **Full handoff checklist:** **[Alisa — What's Left / Where We Left Off →](/projects/alisa/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>ZenOska/Alisa</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# ALISA OS (Artificial Lifeform & Integrated Super-Assistant)
+
+> **Version:** 1.0  
+> **Status:** Architecture baseline approved (Milestone M0)  
+> **Architecture:** Unified Modular Monolith  
+> **Strategy:** Contract-first parallel development  
+> **Deployment:** Local-first (offline-capable, optional cloud extensions)  
+
+---
+
+## Executive Summary
+
+**ALISA OS** is a persistent, multimodal personal AI companion and local ecosystem controller. It integrates a continuous conversational identity, episodic and semantic memory, multimodal perception, supervised agent orchestration, permission-governed tools, system integrations, an expressive 3D avatar, and a physical four-sided Pepper's Ghost holographic enclosure.
+
+ALISA is not merely a model, an avatar, or a hardware display: it is a unified software platform. The exact same identity, conversational memory, task state, and security permissions are maintained synchronously across the Desktop HUD, voice interface, mobile companion, web dashboard, CLI, and holographic display node.
+
+---
+
+## Architecture Invariants
+
+- **Unified Modular Monolith (ADR-001):** Single deployable backend with strict module boundaries. Zero circular imports.
+- **Local-First & Offline Resilience (ADR-002):** Core text conversation, avatar rendering, local memory, and system diagnostics require no internet connection.
+- **Python 3.12+ Backend (ADR-003):** FastAPI, Pydantic v2, and asyncio for robust, typed asynchronous execution.
+- **React 18+ & TypeScript Frontend (ADR-004):** Monorepo workspace powering Desktop HUD, holographic renderer, and web dashboards.
+- **VRM Humanoid Avatar & Three.js (ADR-005):** Standard humanoid avatar with 60 FPS multi-viewport WebGL rendering.
+- **Provider-Neutral Intelligence (ADR-006):** Pluggable model adapters. Initial local runtime powered by Ollama; Whisper for STT and Piper for TTS.
+- **Dual Persistence Architecture (ADR-007, ADR-016):** SQLite with WAL mode for local single-user relational truth; ChromaDB for vector retrieval.
+- **Supervised Capability Plane (ADR-009, ADR-010, ADR-017):** Deny-by-default capability registry. No arbitrary shell strings. Consequential actions require explicit, scoped user approvals.
+- **Untrusted Presentation Boundary (ADR-012):** Renderer client receives only visual state and audio chunks; cryptographically barred from host capability execution.
+- **Four-View Synchronized Hologram (ADR-013):** Synchronized 0°, 90°, 180°, and 270° perspective views for four-sided Pepper's Ghost physical enclosure.
+
+---
+
+## Repository Structure
+
+~~~text
+Alisa/
+├── apps/
+│   ├── desktop/             # Desktop HUD companion (React, Vite, TS)
+│   ├── renderer/            # 3D VRM 4-view holographic renderer (Three.js)
+│   ├── dashboard/           # System, memory & skill management web dashboard
+│   ├── mobile/              # Mobile companion responsive PWA
+│   └── cli/                 # Safe administrative & diagnostics CLI
+├── backend/
+│   └── alisa/
+│       ├── api/             # FastAPI REST endpoints, WebSocket manager & schemas
+│       ├── core/            # Identity, session context, lifecycle, event bus
+│       ├── intelligence/    # Provider-neutral model adapters (Ollama, STT, TTS)
+│       ├── memory/          # Relational memory repository, ChromaDB, hybrid retrieval
+│       ├── agents/          # Orchestrator, specialist agents, task graph planner
+│       ├── skills/          # Typed capability registry and allowlisted system tools
+│       ├── security/        # Policy evaluation, approval tokens, audit log
+│       ├── integrations/    # Opt-in connectors (OS, Git, Browser, MQTT IoT)
+│       └── infrastructure/  # Storage, configuration, and logging infrastructure
+├── packages/
+│   ├── contracts/           # OpenAPI specs, WebSocket event schemas, task/skill contracts
+│   ├── typescript-client/   # Generated / typed TypeScript client SDK
+│   └── ui/                  # Shared React component library & styling tokens
+├── hardware/
+│   ├── hologram/            # Pepper's Ghost optical drawings & reflector CAD/specs
+│   ├── esp32/               # Physical enclosure sensor & ambient lighting firmware
+│   └── calibration/         # Alignment grids and display calibration tools
+├── config/                  # Environment presets and configuration schemas
+├── migrations/              # Relational database migration scripts (SQLite/PostgreSQL)
+├── scripts/                 # Development, verification, and packaging scripts
+├── tests/                   # Unit, contract, integration, security, and e2e test suites
+├── docs/
+│   ├── architecture/        # System architecture blueprints & flowcharts
+│   ├── adr/                 # Architecture Decision Records (ADR-001 through ADR-018)
+│   ├── api/                 # API documentation & WebSocket protocol catalogs
+│   ├── security/            # Threat model, risk policies, and audit specs
+│   ├── hardware/            # Holographic display assembly & calibration guide
+│   └── operations/          # Backup, restore, and offline operation guides
+└── .github/
+    ├── workflows/           # CI/CD pipelines (ruff, mypy, pytest, eslint, tsc)
+    ├── ISSUE_TEMPLATE/      # Standardized issue templates
+    ├── issues/              # All 96 planning issues in Markdown
+    ├── CODEOWNERS           # Workstream ownership rules
+    └── PULL_REQUEST_TEMPLATE.md
+~~~
+
+---
+
+## Cross-Workstream Ownership
+
+| Workstream | Area | Accountable Owner | Primary Deliverables |
+|---|---|---|---|
+| **A** | Core & Intelligence | Backend / Core Owner | Gateway, model adapters, context builder, memory |
+| **B** | Avatar & Hologram | Renderer Owner | VRM loader, 4-view renderer, optical calibration |
+| **C** | Autonomous Agents | Agent Owner | Planner, capability registry, task graph, verifier |
+| **D** | Interfaces & Voice | UI / Voice Owner | Desktop HUD, voice pipeline UX, approval inbox |
+| **E** | System & Ecosystem | Integration Owner | OS, browser, files, connectors, MQTT IoT |
+| **F** | Security &
+```
+
+</details>

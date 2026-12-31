@@ -1,0 +1,625 @@
+---
+title: "entab-D"
+description: "Entab-D: Intelligent, lightweight Chrome extension (Manifest V3) to declutter your workspace by automatically sorting, grouping, deduplicating, and organizing browser tabs. Part of the eOzka."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="entab-d" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/entab-d/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+[](LICENSE) [](manifest.json) [](https://www.google.com/chrome/) [](https://github.com/Inkesk-Dozing/entab-D) [](CONTRIBUTING.md)
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **Active Prototype** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/entab-D`](https://github.com/Inkesk-Dozing/entab-D) |
+| **Primary Language** | [JavaScript](/platforms/javascript/) |
+| **Default Branch / License** | `main` · `apache-2.0` |
+| **Documentation Depth** | README 9,244 B · **12** `/docs` & root docs |
+| **Conversation History** | **12** thread(s) (2026-11-25 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 8 issue(s) · 0 PR(s) |
+
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 13 root entries, README 9,244 B, 12 /docs & root docs, last commit 2026-12-19. | GitHub (Inkesk-Dozing/entab-D) |
+| Recent active development | `Verified` | Last commit 2026-12-19 (11d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `scripts/`, `src/` |
+| **Config / Manifests** | `.env.example`, `.gitignore` |
+| **Documentation** | `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/`, `future.md` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | None at root |
+| **Other** | `icons/`, `manifest.json`, `python/` |
+
+### README Functional Sections
+
+- **Entab-D 🚀**
+  - **Architecture Overview**
+  - **Core Capabilities**
+  - **Quick Start**
+    - **Installation (Unpacked Developer Mode)**
+    - **(Optional) Local Python Sync Daemon**
+  - **Documentation Architecture**
+  - **Production Issue Specifications (`docs/issues/`)**
+    - **Part I: MVP 1: Hardened Deterministic Foundation**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `JavaScript`, `javascript`, `browser-automation`, `browser-management`, `eozka`, `productivity-tools`, `tab-manager`
+- **Discussed in conversations:** `Go` (11), `React` (10), `LLM` (8), `Docker` (6), `Redis` (6), `Rust` (5), `RAG` (5), `MCP` (5), `TypeScript` (5), `Tailwind` (5)
+- **CI Workflows:** None detected
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/CONTRIBUTING.md) | 2,167 B | Thank you for your interest in contributing to Entab-D! Entab-D is a lightweight, privacy-conscious Chrome extension designed to automate ta |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/SECURITY.md) | 1,642 B | The Entab-D project actively maintains security updates on the following branches: |
+| [`docs/api/backend-sync-spec.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/api/backend-sync-spec.md) | 1,166 B | The Entab-D synchronization daemon (`python/app.py`) provides a local HTTP JSON API for programmatic rule backup, restoration, and external |
+| [`docs/api/extension-messaging-api.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/api/extension-messaging-api.md) | 2,445 B | All communication between the user interface (`src/popup/`, `src/options/`) and the background service worker (`src/background/service_worke |
+| [`docs/architecture/service-worker-lifecycle.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/architecture/service-worker-lifecycle.md) | 1,745 B | Under Chrome Manifest V3, background pages are replaced by transient service workers. Service workers terminate after approximately 30 secon |
+| [`docs/architecture/system-architecture.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/architecture/system-architecture.md) | 2,959 B | Entab-D operates as a modular, privacy-preserving Chrome Extension built on the Manifest V3 architecture. The system orchestrates tab state |
+| [`docs/architecture/tab-grouping-engine.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/architecture/tab-grouping-engine.md) | 2,147 B | The grouping engine evaluates open browser tabs against user-defined rule matrices to assign them into titled, color-coded Chrome tab groups |
+| [`docs/components/background-service-worker.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/components/background-service-worker.md) | 1,138 B | Purpose Coordinates extension lifecycle events, handles runtime messages from UI contexts, listens to browser tab lifecycle events, and rout |
+| [`docs/components/duplicate-detector.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/components/duplicate-detector.md) | 1,370 B | Purpose Identifies redundant open browser tabs by normalizing URLs (stripping query tracking tokens like UTM, GCLID, and fragments), groupin |
+| [`docs/components/options-rule-manager.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/components/options-rule-manager.md) | 1,230 B | Purpose Renders a full-page administrative dashboard where users configure custom grouping definitions, choose color badges, assign comma-se |
+| [`docs/components/popup-ui.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/components/popup-ui.md) | 1,200 B | Purpose Provides the primary lightweight graphical interface rendered when the user activates the extension icon. Offers instantaneous manua |
+| [`docs/components/predictive-engine.md`](https://github.com/Inkesk-Dozing/entab-D/blob/main/docs/components/predictive-engine.md) | 1,210 B | Component: Predictive Engine (Markov Transition Modeler) |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to Entab-D · Code of Conduct · Development Workflow · Prerequisites · Setting Up Local Environment · Commit Message Conventions
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to Entab-D
+
+Thank you for your interest in contributing to Entab-D! Entab-D is a lightweight, privacy-conscious Chrome extension designed to automate tab organization, deduplication, and predictive workflows.
+
+## Code of Conduct
+
+Please treat all contributors, reviewers, and users with professional respect. Constructive collaboration is required across all pull requests and issue threads.
+
+## Development Workflow
+
+### Prerequisites
+
+- Google Chrome (version 100+ supporting Manifest V3 and Tab Groups API).
+- Python 3.9+ (if working on the optional local synchronization daemon).
+- Git.
+
+### Setting Up Local Environment
+
+1. Fork and clone the repository:
+   ~~~bash
+   git clone https://github.com/Inkesk-Dozing/entab-D.git
+   cd entab-D
+   ~~~
+2. Open Chrome and navigate to `chrome://extensions`.
+3. Toggle **Developer mode** to `ON` in the upper right.
+4. Click **Load unpacked** and select the repository directory.
+
+## Commit Message Conventions
+
+Entab-D enforces the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+- `feat:` Adds a new user-facing capability or API feature.
+- `fix:` Patches a bug or addresses runtime race conditions.
+- `docs:` Modifies documentation or inline specifications.
+- `refactor:` Code reorganization without behavioral alteration.
+- `perf:` Execution speed or memory footprint improvements.
+- `test:` Unit, mock, or integration test additions.
+- `chore:` Build scripts, manifest updates, or administrative tasks.
+
+*Example*: `feat: implement cross-window tab group consolidation`
+
+## Pull Request Guidelines
+
+1. **Link Issues**: Every PR must reference an existing issue from `/docs/issues/` (e.g., `Resolves #003`).
+2. **Branch Naming**: Format branch names as `type/issue-number-short-description` (e.g., `fix/002-service-worker-persistence`).
+3. **No Unrelated Changes**: Keep PR diffs focused on the targeted feature or bug fix.
+4. **Code Quality**:
+   - Ensure all JavaScript passes strict syntax validation without undeclared variables.
+   - Guard against service worker suspension and asynchronous race conditions.
+   - Do not request unneeded permissions in `manifest.json`.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Reporting Protocol · Response Timelines · Security Guidelines for Extensions
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+
+The Entab-D project actively maintains security updates on the following branches:
+
+| Version | Supported          |
+| ------- | ------------------ |
+| 1.x.x   | :white_check_mark: |
+| < 1.0.0 | :x:                |
+
+## Reporting a Vulnerability
+
+The Entab-D development team takes privacy and browser extension security seriously. Because browser extensions interact directly with browser session tabs, storage, and active URLs, security flaws must be isolated promptly.
+
+### Reporting Protocol
+
+1. **Do not disclose publicly**: Do not create public GitHub issues or forum posts detailing unpatched security vulnerabilities.
+2. **Contact Email**: Submit vulnerability disclosures to `inkeskdozing@gmail.com` or via GitHub Private Vulnerability Reporting on the repository.
+3. **Information Required**:
+   - Extension version and Chrome browser build.
+   - Proof of Concept (PoC) code or step-by-step reproduction instructions.
+   - Attack vector description (e.g., URL leakage, arbitrary script execution, unauthenticated localhost daemon access).
+   - Expected vs observed impact.
+
+### Response Timelines
+
+- **Initial Triage**: Within 48 hours of submission.
+- **Status Update & Validation**: Within 5 business days.
+- **Patch Release & Advisory**: Disclosed responsibly once a verified fix has been merged into `main`.
+
+## Security Guidelines for Extensions
+
+- Entab-D strictly adheres to the principle of least privilege in `manifest.json`.
+- Tab URLs are parsed locally within the extension boundary; browsing history and active URLs are never transmitted to unauthorized third-party endpoints.
+```
+
+</details>
+
+### `docs/api/backend-sync-spec.md`
+**Sections:** Local Sync Daemon API Specification · Endpoints · 1. Health Probe · 2. Retrieve Rules Backup · 3. Persist Rules Backup · 4. Backup Statistics
+
+<details>
+<summary>Inspect excerpt of <code>docs/api/backend-sync-spec.md</code></summary>
+
+```markdown
+# Local Sync Daemon API Specification
+
+The Entab-D synchronization daemon (`python/app.py`) provides a local HTTP JSON API for programmatic rule backup, restoration, and external workflow integration.
+
+- **Base URL**: `http://127.0.0.1:5055`
+- **Protocol**: HTTP/1.1
+- **Content-Type**: `application/json`
+
+## Endpoints
+
+### 1. Health Probe
+- **Path**: `GET /health`
+- **Response**: `200 OK`
+~~~json
+{
+  "ok": true,
+  "message": "Tab Tamer Python Backend is running"
+}
+~~~
+
+### 2. Retrieve Rules Backup
+- **Path**: `GET /rules`
+- **Response**: `200 OK`
+~~~json
+{
+  "rules": [
+    {
+      "name": "Study",
+      "color": "blue",
+      "keywords": ["leetcode", "geeksforgeeks"]
+    }
+  ]
+}
+~~~
+
+### 3. Persist Rules Backup
+- **Path**: `POST /rules`
+- **Request Body**:
+~~~json
+{
+  "rules": [
+    {
+      "name": "Research",
+      "color": "red",
+      "keywords": ["arxiv.org", "ieee.org"]
+    }
+  ]
+}
+~~~
+- **Response**: `200 OK`
+~~~json
+{
+  "ok": true,
+  "count": 1,
+  "message": "Rules saved successfully"
+}
+~~~
+
+### 4. Backup Statistics
+- **Path**: `GET /stats`
+- **Response**: `200 OK`
+~~~json
+{
+  "total_rules": 4,
+  "total_keywords": 28,
+  "rules": [...]
+}
+~~~
+```
+
+</details>
+
+### `docs/api/extension-messaging-api.md`
+**Sections:** Extension Internal Messaging Contract · Message Routing Table · Data Models · Rule · DuplicateEntry · PredictedTab
+
+<details>
+<summary>Inspect excerpt of <code>docs/api/extension-messaging-api.md</code></summary>
+
+```markdown
+# Extension Internal Messaging Contract
+
+All communication between the user interface (`src/popup/`, `src/options/`) and the background service worker (`src/background/service_worker.js`) is managed through structured payloads via `chrome.runtime.sendMessage`.
+
+## Message Routing Table
+
+| Message Type | Direction | Payload Schema | Response Schema | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `GROUP_TABS` | UI ➔ SW | `{ type: "GROUP_TABS", collapse?: boolean }` | `{ ok: boolean, error?: string }` | Evaluates all open tabs against rules, groups them, and optionally collapses groups. |
+| `FIND_DUPLICATES` | UI ➔ SW | `{ type: "FIND_DUPLICATES" }` | `{ ok: boolean, duplicates: DuplicateEntry[] }` | Scans all windows for normalized URL collisions. |
+| `CLOSE_DUPLICATES`| UI ➔ SW | `{ type: "CLOSE_DUPLICATES", keep: "oldest" \| "newest" }` | `{ ok: boolean, closed: number, error?: string }` | Terminates duplicate tab instances, keeping specified reference tab. |
+| `GET_RULES` | UI ➔ SW | `{ type: "GET_RULES" }` | `{ ok: boolean, rules: Rule[] }` | Retrieves active user rules from `chrome.storage.sync`. |
+| `SAVE_RULES` | UI ➔ SW | `{ type: "SAVE_RULES", rules: Rule[] }` | `{ ok: boolean, error?: string }` | Persists modified rules and triggers tab re-evaluation. |
+| `SET_AUTO_GROUP` | UI ➔ SW | `{ type: "SET_AUTO_GROUP", enabled: boolean }` | `{ ok: boolean }` | Toggles automatic grouping on tab creation/navigation. |
+| `GET_PREDICTIONS`| UI ➔ SW | `{ type: "GET_PREDICTIONS" }` | `{ ok: boolean, predictions: PredictedTab[] }` | Returns ranked tab candidates based on transition history. |
+
+## Data Models
+
+### Rule
+~~~typescript
+interface Rule {
+  name: string;      // e.g. "Study", "Research"
+  color: "blue" | "cyan" | "green" | "yellow" | "red" | "pink" | "purple" | "orange" | "grey";
+  keywords: string[]; // e.g. ["leetcode", "geeksforgeeks", "github.com"]
+}
+~~~
+
+### DuplicateEntry
+~~~typescript
+interface DuplicateEntry {
+  originalId: number;   // Tab ID of the retained reference
+  duplicateId: number;  // Tab ID of the duplicate instance
+  url: string;          // Normalized URL
+  title: string;        // Page title
+}
+~~~
+
+### PredictedTab
+~~~typescript
+interface PredictedTab {
+  id: number;           // Tab ID
+  windowId: number;     // Window ID
+  url: string;          // Full URL
+  title: string;        // Tab title
+  score?: number;       // Transition probability weight
+}
+~~~
+```
+
+</details>
+
+### `docs/architecture/service-worker-lifecycle.md`
+**Sections:** Service Worker Lifecycle & State Resiliency · Critical Lifecycle Constraints
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/service-worker-lifecycle.md</code></summary>
+
+```markdown
+# Service Worker Lifecycle & State Resiliency
+
+Under Chrome Manifest V3, background pages are replaced by transient service workers. Service workers terminate after approximately 30 seconds of inactivity and re-instantiate on native browser events or runtime messages. In-memory variables are destroyed on suspension, necessitating strict persistence contracts.
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant Chrome as Chrome Browser Core
+    participant SW as Service Worker (MV3)
+    participant Storage as chrome.storage.sync / local
+
+    Note over SW: Service Worker Terminated (Idle)
+    Chrome->>SW: Event Trigger (tab created / message received)
+    activate SW
+    SW->>Storage: Hydrate active state (rules, autoGroupEnabled)
+    Storage-->>SW: Return state payload
+    SW->>SW: Execute operational logic (group / dedupe / predict)
+    SW-->>Chrome: Acknowledge execution complete
+    Note over SW: Idle timer ticks (30s)
+    deactivate SW
+    Note over SW: Service Worker Suspended
+~~~
+
+## Critical Lifecycle Constraints
+
+1. **State Destruction**: Global variables (such as `let autoGroupEnabled = false;`) cannot be relied upon across event triggers. State must always be read from `chrome.storage` during initialization or cached with immediate fallback hydration.
+2. **Asynchronous Listeners**: Event listeners (e.g., `chrome.tabs.onCreated`, `chrome.runtime.onMessage`) must be registered synchronously at top-level script evaluation, never inside asynchronous callbacks.
+3. **Module Resolution**: When ES module syntax (`import`/`export`) is employed, `manifest.json` must declare `"type": "module"` under the `"background"` stanza; otherwise, script evaluation throws fatal execution exceptions before listeners bind.
+```
+
+</details>
+
+### `docs/architecture/system-architecture.md`
+**Sections:** System Architecture · Architectural Layers · 1. Presentation Layer · 2. Service Worker Core · 3. Native Chrome APIs · 4. Optional Local Daemon
+
+<details>
+<summary>Inspect excerpt of <code>docs/architecture/system-architecture.md</code></summary>
+
+```markdown
+# System Architecture
+
+Entab-D operates as a modular, privacy-preserving Chrome Extension built on the Manifest V3 architecture. The system orchestrates tab state directly through the Chrome Extensions APIs, maintaining high responsiveness and zero third-party telemetry.
+
+~~~mermaid
+graph TD
+    subgraph Browser Context
+        UserAction[User Browser Interaction] --> ChromeTabs[chrome.tabs API]
+        UserAction --> ChromeGroups[chrome.tabGroups API]
+    end
+
+    subgraph Presentation Layer
+        PopupUI[Popup Interface\nsrc/popup/]
+        OptionsUI[Options Page\nsrc/options/]
+    end
+
+    subgraph Service Worker Core [Manifest V3 Background Execution]
+        MsgRouter[Runtime Message Router]
+        Grouper[Tab Grouping Engine]
+        Deduplicator[URL Normalizer & Deduplicator]
+        Predictor[Markov Transition Predictor]
+        StorageManager[chrome.storage Sync/Local Manager]
+    end
+
+    subgraph Optional Synchronization Daemon
+        PythonDaemon[Local Flask Server\n127.0.0.1:5055]
+        FileStorage[(rules_backup.json)]
+    end
+
+    PopupUI -->|chrome.runtime.sendMessage| MsgRouter
+    OptionsUI -->|chrome.runtime.sendMessage| MsgRouter
+    MsgRouter --> Grouper
+    MsgRouter --> Deduplicator
+    MsgRouter --> Predictor
+    MsgRouter --> StorageManager
+
+    Grouper --> ChromeTabs
+    Grouper --> ChromeGroups
+    Deduplicator --> ChromeTabs
+
+    OptionsUI -.->|HTTP JSON Sync| PythonDaemon
+    PythonDaemon --> FileStorage
+~~~
+
+## Architectural Layers
+
+### 1. Presentation Layer
+- **Popup (`src/popup/`)**: Compact HUD launched from the extension action badge. Enables one-click tab grouping, duplicate scanning, duplicate destruction, auto-group toggle, and immediate switching to predictively recommended tabs.
+- **Options (`src/options/`)**: Dedicated full-page management dashboard. Allows configuring custom rules (group names, colors, keyword matching lists), adjusting predictive settings, and exporting/importing rule configurations.
+
+### 2. Service Worker Core
+- Operates under the transient Manifest V3 lifecycle. Handles inbound runtime messaging from UI surfaces, listens for native Chrome tab events (`onCreated`, `onUpdated`, `onActivated`, `onRemoved`), and executes stateful grouping transformations.
+- Communicates asynchronously with `chrome.storage.sync` (user settings and rules) and `chrome.storage.local` (predictive Markov transition tables).
+
+### 3. Native Chrome APIs
+- **`chrome.tabs`**: Queries tab metadata, normalizes URLs, moves tabs within/across window indexes, and terminates duplicate instances.
+- **`chrome.tabGroups`**: Dynamically creates, titles, colors, and collapses tab groupings.
+- **`chrome.storage`**: Ensures cross-device configuration synchronization without requiring external database logins.
+
+### 4. Optional Local Daemon
+- Standalone Python service running on `127.0.0.1:5055` providing desktop-level backup and programmatic rule configuration for developer automation.
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- No explicit decision statements were automatically extracted from accessible prose.
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-21` (chat `#4588574e`, `Conversation-derived`):** Waiting for the remaining merge timers (`Resume-and-Thread`, `N.A.V.R.A.A.H`, `entab-D`, and `LeetLogger`) to complete.
+- **`2026-12-21` (chat `#4588574e`, `Conversation-derived`):** Waiting on the remaining timers for `N.A.V.R.A.A.H`, `entab-D`, and `LeetLogger`.
+
+### Supporting Conversation Citations
+Connected **12** accessible conversation(s) (**3** direct user mention(s)) spanning `2026-11-25` → `2026-12-30`. Aliases matched: `entab-d`, `inkesk-dozing/entab-d`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-27` | `#25515faa` | Yes | `TypeScript`, `JavaScript`, `Go`, `React`, `Tailwind`, `Redis` |
+| `2026-12-21` | `#4588574e` | Yes | `TypeScript`, `Go`, `React`, `Docker`, `PostgreSQL`, `Redis` |
+| `2026-12-02` | `#31ab5934` | Yes | `Go`, `React`, `Tailwind` |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-28` | `#d8d96b5c` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `React`, `Docker` |
+| `2026-12-23` | `#42ff08e0` | Referenced | `TypeScript`, `Python`, `Go`, `Rust`, `Electron`, `Next.js` |
+| `2026-12-21` | `#0aa334d3` | Referenced | `Go`, `Rust`, `React`, `Docker`, `Redis`, `LLM` |
+| `2026-12-19` | `#c02e6634` | Referenced | `Go`, `Redis`, `LLM` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-19` | `f9c31b1` | Merge pull request #14 from Inkesk-Dozing/docs/readme-stars-footer |
+| `2026-12-19` | `dc5d36e` | docs: add star badge, tidy headings, and add footer |
+| `2026-10-21` | `0947d33` | Merge pull request #13 from Inkesk-Dozing/3-fix-service-worker-state-invalidation-and-asynchronous-event-re-hydration |
+| `2026-10-21` | `0aeff5b` | fix(background): persist auto-group state and debounce navigation events |
+| `2026-10-21` | `3ede94e` | Merge pull request #12 from Inkesk-Dozing/1-feature-implementation-automation |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-19 (`f9c31b1`): Merge pull request #14 from Inkesk-Dozing/docs/readme-stars-footer
+- **Recommended next step:** Add CI workflow (lint, typecheck, test, build) under `.github/workflows/`.
+- **Full handoff checklist:** **[entab-D — What's Left / Where We Left Off →](/projects/entab-d/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/entab-D</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# Entab-D 🚀
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Manifest](https://img.shields.io/badge/Manifest-V3-success.svg)](manifest.json)
+[![Chrome](https://img.shields.io/badge/Platform-Google_Chrome-orange.svg)](https://www.google.com/chrome/)
+[![GitHub Stars](https://img.shields.io/github/stars/Inkesk-Dozing/entab-D?style=social)](https://github.com/Inkesk-Dozing/entab-D)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**Entab-D** is an intelligent, privacy-first Chrome extension (Manifest V3) designed to declutter browser sessions through automated rule grouping, smart deduplication, on-device Chrome Built-in AI classification, and spatial workspace knowledge mapping. Built with zero third-party telemetry.
+
+---
+
+## Architecture Overview
+
+~~~mermaid
+graph LR
+    subgraph UI Surfaces
+        Popup[Popup HUD]
+        Options[Options Dashboard]
+        GraphCanvas[Spatial Tab Graph Canvas]
+    end
+
+    subgraph Service Worker [Manifest V3 Background]
+        Router[Message Router]
+        Grouper[Grouping Engine]
+        Dedupe[Deduplication Cleaner]
+        Predictor[Markov Transition Predictor]
+        IntentTracker[Behavioral Intent Model]
+    end
+
+    subgraph AI Acceleration Layer [On-Device]
+        GeminiNano[Chrome Built-in AI / Prompt API]
+        WebGPU[WebGPU Transformers.js Offscreen Document]
+    end
+
+    subgraph Chrome Native APIs
+        Tabs[chrome.tabs API]
+        TabGroups[chrome.tabGroups API]
+        Storage[chrome.storage API]
+    end
+
+    Popup --> Router
+    Options --> Router
+    GraphCanvas --> Router
+    Router --> Grouper
+    Router --> Dedupe
+    Router --> Predictor
+    Router --> IntentTracker
+
+    Grouper -.->|Zero-shot categorization| GeminiNano
+    Grouper -.->|Semantic embeddings| WebGPU
+    Grouper --> TabGroups
+    Grouper --> Tabs
+    Dedupe --> Tabs
+~~~
+
+---
+
+## Core Capabilities
+
+- **Deterministic & AI Hybrid Tab Grouping**: Groups tabs via user keyword rules or autonomously via Chrome Built-in AI (Gemini Nano) and WebGPU dense vector embeddings.
+- **Smart & Semantic Deduplication**: Eliminates identical URLs (stripping tracking parameters) and identifies cross-URL semantic duplicates.
+- **User Intent & Workflow Recognition**: Detects cognitive browsing modes (*Debugging*, *Deep Research*, *Reading*) and tunes tab switching recommendations.
+- **Spatial Tab Knowledge Graph**: Interactive 2D visual canvas showing how tabs spawn, link, and relate semantically.
+- **Multi-Tab Research Synthesizer**: Map-reduce summarizer transforming 10+ research tabs into an actionable Markdown briefing.
+- **Tab Discarding & Memory Saver**: Automatically hibernates inactive or collapsed tab groups to reclaim workstation RAM.
+
+---
+
+## Quick Start
+
+### Installation (Unpacked Developer Mode)
+
+1. Clone this repository:
+   ~~~bash
+   git clone https://github.com/Inkesk-Dozing/entab-D.git
+   cd entab-D
+   ~~~
+2. Open Google Chrome and navigate to `chrome://extensions`.
+3. Enable **Developer mode** using the toggle switch in the top-right corner.
+4. Click **Load unpacked** and select the repository directory.
+5. Pin **Entab-D** to your toolbar for immediate access.
+
+### (Optional) Local Python Sync Daemon
+
+If you wish to run the local backup server:
+~~~bash
+cd python
+pip install -r requirements.txt
+python app.py
+~~~
+
+---
+
+## Documentation Architecture
+
+Technical specifications and architectural plans are maintained in [`/docs`](docs/):
+
+- **Architecture (`docs/architecture/`)**:
+  - [System Architecture](docs/architecture/system-architecture.md)
+  - [Service Worker Lifecycle](docs/architecture/service-worker-lifecycle.md)
+  - [Tab Grouping Engine](docs/architecture/tab-grouping-engine.md)
+- **API References (`docs/api/`)**:
+  - [Extension Internal Messaging API](docs/api/extension-messaging-api.md)
+  - [Local Sync Daemon API Spec](docs/api/backend-sync-spec.md)
+- **Component Specifications (`docs/components/`)**:
+  - [Background Service Worker](docs/components/background-service-worker.md)
+  - [Tab Grouper Engine](docs/components/tab-grouper.md)
+  - [Duplicate Detector](docs/components/duplicate-detector.md)
+  - [Predictive Engine](docs/components/predictive-engine.md)
+  - [Popup Interface (HUD)](docs/components/popup-ui.md)
+  - [Options Rule Manager](docs/components/options-rule-manager.md)
+- **Security (`docs/security/`)**:
+  - [Threat Modeling & Mitigation](docs/security/threat-model.md)
+  - [Permissions & CSP Policy](docs/security/permissions-and-csp.md)
+- **Strategic Roadmap**:
+  - [Complete Development Roadmap (MVP 1 & MVP 2)](docs/roadmap.md)
+
+---
+
+## Production Issue Specifications (`docs/issues/`)
+
+### Part I: MVP 1: Hardened Deterministic Foundation
+- [Issue 001: Manifest Module Resolution & Missing Assets](docs/issues/001-fix-manifest-module-resolution-and-missing-assets.md)
+- [Issue 002: Service Worker Lifecycle & State Persistence](docs/issues/002-fix-service-worker-lifecycle-and-state-persistence.md)
+- [Issue 003: Dynamic Tab Re-evaluation on Rule Updates](docs/issues/003-fix-dynamic-tab-reevaluation-on-rule-updates.md)
+- [Issue 004: Race Condition in Duplicate Tab Removal](docs/issues/004-fix-race-condition-in-duplicate-detection-and-removal.md)
+- [Issue 005: Cross-Window Tab Group Consolidation](docs/issues/005-feat-cross-window-tab-group-consolidation.md)
+- [Issue 006: Rule Conflict Detection & Priority Ordering](docs/issues/006-feat-rule-conflict-detection-and-priority-resolution.md)
+- [Issue 007: Bounded Markov Predictive Tab Switching](docs/issues/007-feat-markov-chain-predictive-tab-switching.md)
+- [Issue 008: Local Sync Daemon Security & CORS Mitigation](docs/issues/008-sec-secure-local-sync-daemon-and-cors-mitigation.md)
+- [Issue 009: Batch Tab Operations & API Throttling](docs/issues/009-perf-batch-tab-query-and-tabgroups-api-throttling.md)
+- [Issue 010: Dark Mode & Accessible Tab Interface](docs/issues/010-ui-dark-mode-and-accessible-tab-management-interface.md)
+- [Is
+```
+
+</details>

@@ -1,0 +1,29 @@
+{
+  "scannedAt": "2026-12-31T13:06:22.383Z",
+  "uniqueConversationIds": 515,
+  "summariesDbRows": 495,
+  "ftsDistinctConvs": 368,
+  "transcriptFullScanned": 366,
+  "transcriptCompactScanned": 57,
+  "ftsFallbackScanned": 90,
+  "noTextAccessible": 2,
+  "readErrors": 0,
+  "totalBytesRead": 310777844,
+  "totalLinesParsed": 149470,
+  "userMessagesParsed": 5320,
+  "assistantMessagesParsed": 13319,
+  "mdArtifactsScanned": 1037,
+  "mdArtifactsBytes": 5228872,
+  "recoveredMdScanned": true,
+  "recoveredMdBytes": 91756,
+  "earliestDate": "2026-05-20",
+  "latestDate": "2026-12-31",
+  "excludedArchiveDirs": {
+    "currentConversation": "e4af5481-ca0b-4dca-94e1-202650a0ed1e"
+  },
+  "sourceBreakdown": {
+    "antigravity": 231,
+    "fts-only": 90,
+    "antigravity-ide": 192
+  }
+}

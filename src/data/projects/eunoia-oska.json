@@ -1,0 +1,40 @@
+{
+  "id": "eunoia-oska",
+  "name": "Eunoia-Oska",
+  "summary": "Search Engine",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "ZenOska/Eunoia-Oska",
+  "repoUrl": "https://github.com/ZenOska/Eunoia-Oska",
+  "visibility": "private",
+  "found": true,
+  "status": "research",
+  "health": "at-risk",
+  "stage": "Early Concept / Scaffold",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-09-11 (`c3ebddd`): Initial commit",
+  "currentFocus": "Early Concept / Scaffold",
+  "whereWorkStopped": "Last commit on `main` was `c3ebddd` (2026-09-11): \"Initial commit\". Open issues: 0, Open PRs: 0.",
+  "recommendedNextStep": "Add automated unit/integration tests and document test commands.",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "search-engine"
+  ],
+  "defaultBranch": "main",
+  "license": "apache-2.0",
+  "pushedAt": "2026-09-11T20:36:35Z",
+  "updatedAt": "2026-09-11T21:00:51Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Eunoia-Oska",
+    "sourceUrl": "https://github.com/ZenOska/Eunoia-Oska",
+    "sourceFile": "README + 3 /docs + 0 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.710Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

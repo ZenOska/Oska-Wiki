@@ -1,0 +1,26 @@
+---
+title: About This Hub
+description: Purpose, principles, category structure, and source-of-truth rules for the Project Knowledge Hub.
+hubType: about
+---
+
+The **Project Knowledge Hub** is a calm, durable, self-hosted documentation wiki, project directory, engineering handoff system, demonstration archive, and knowledge graph for the team.
+
+## Principles
+
+1. **Honesty over completeness:** Missing information is explicitly marked `Not yet documented`, `Unknown`, or `Needs verification` rather than guessed.
+2. **Git as source of truth:** All schemas, relationships, ADRs, and docs are plain, diffable, portable files in Git.
+3. **Handoff-first:** Every project page makes it clear what exists, what state it is in, where work stopped, and what should happen next.
+4. **Accessible by default:** Every graph has a complete table/list alternative; every status badge uses icon + text; keyboard navigation and light/dark themes work out of the box.
+5. **Privacy by construction:** Public and private boundaries are enforced at build time (`BUILD_VISIBILITY`) and backed by authentication in self-hosted deployments.
+
+## Category Structure
+
+- **★ OSKA Projects (Pinned):** Every mapped project whose name contains `Oska` or `OSKA` (10 projects).
+- **eOzkahq Projects:** eOzkahq initiatives including `CodeAtlas` (originating in `Inkesk-Dozing`) and `eOzkahq/DevBuildz` (8 projects). The separate `devbuildz` source is excluded due to naming collisions.
+- **Independent Projects:** Remaining explicitly listed standalone projects (9 projects).
+
+## Imported Metadata vs. Human Documentation
+
+- **Imported metadata** (`src/data/generated/github-inventory.json`): Read-only facts fetched from GitHub with retrieval timestamps and provenance.
+- **Human-maintained documentation** (`src/content/docs/` & `manualOverrides` in `src/data/projects/`): Purpose, handoff state, architecture, runbooks, decisions, and verified demos. Human context always wins over generated data.

@@ -1,0 +1,35 @@
+---
+title: Decisions and ADRs
+description: Architecture Decision Records for the Project Knowledge Hub.
+hubType: decision
+---
+
+Key decisions are recorded as durable, numbered ADRs so any team member understands *why* a choice was made, what alternatives were considered, and what trade-offs remain.
+
+## ADR-0001: Astro + Starlight Documentation Stack
+
+- **Status:** Accepted (`2026-12-31`)
+- **Context:** Needed a fast, accessible, Git-friendly, self-hostable documentation and project hub without running a database or CMS by default.
+- **Decision:** Use **Astro 5 + Starlight**, TypeScript, Zod-validated content collections (`src/content.config.ts`), Markdown/MDX, **Pagefind** static search, and **Cytoscape.js** only on `/graph/`.
+- **Alternatives considered:** Docusaurus (heavier React runtime per page), Nextra/Next.js (extra runtime complexity), traditional wiki / headless CMS (poor Git portability, database ops overhead).
+- **Consequences:** Zero-JS static output on content pages, built-in WCAG baseline and search, trivial Docker/Caddy self-hosting.
+
+## ADR-0002: Git as Primary Source of Truth & Manual Override Precedence
+
+- **Status:** Accepted (`2026-12-31`)
+- **Decision:** Keep generated GitHub snapshots isolated in `src/data/generated/github-inventory.json`. Curated project records in `src/data/projects/*.json` support `manualOverrides`, which always take precedence over imported values. Failed imports never delete valid data.
+
+## ADR-0003: Visibility Boundary (`public` vs `team` vs `private`)
+
+- **Status:** Accepted (`2026-12-31`)
+- **Decision:** Every project carries a `visibility` classification. `BUILD_VISIBILITY=public` filters out `team` and `private` records at build time (pages, cards, graph, and `robots` meta). `robots.txt` is never treated as an access-control mechanism.
+
+## ADR-0004: Explicit Category Mapping
+
+- **Status:** Accepted (`2026-12-31`)
+- **Decision:** Pin **OSKA Projects** (every repo containing `Oska`/`OSKA`, case-insensitively). Group **eOzkahq Projects** including `CodeAtlas` (originating in `Inkesk-Dozing`) and `eOzkahq/DevBuildz`. Exclude the separate `devbuildz` source due to naming collisions. Group the remaining 9 listed repos under **Independent Projects**.
+
+## ADR-0005: RBAC Model (5 Administrative Principals)
+
+- **Status:** Accepted (`2026-12-31`)
+- **Decision:** Support five exact user IDs: `inkesk` (Superadmin) and four equal-level Team members (`harsh`, `kushagra`, `anveshna`, `vanshika`). Never hard-code passwords; generate cryptographically secure temporary passwords once during bootstrap, store only salted `scrypt` hashes in gitignored runtime storage, and require password reset on first login. Prefer OIDC (Authentik/Keycloak) in self-hosted production.

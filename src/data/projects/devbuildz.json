@@ -1,0 +1,40 @@
+{
+  "id": "devbuildz",
+  "name": "DevBuildz",
+  "summary": "https://devbuildz.netlify.app/",
+  "category": "eozkahq",
+  "sourceOrg": "eOzkahq",
+  "repoFullName": "eOzkahq/DevBuildz",
+  "repoUrl": "https://github.com/eOzkahq/DevBuildz",
+  "visibility": "private",
+  "found": true,
+  "status": "active",
+  "health": "healthy",
+  "stage": "Active Prototype",
+  "ownerRole": "Project maintainer (unassigned)",
+  "lastCompletedWork": "2026-12-08 (`da067a1`): fix(sync): preserve curated projects and stop overwriting names from README",
+  "currentFocus": "Active Prototype",
+  "whereWorkStopped": "Last commit on `main` was `da067a1` (2026-12-08): \"fix(sync): preserve curated projects and stop overwriting names from README\". Open issues: 10, Open PRs: 10.",
+  "recommendedNextStep": "Create structured `docs/` documentation (architecture, setup, API/CLI reference).",
+  "blockers": [],
+  "dependencies": [],
+  "relatedProjects": [],
+  "technologies": [
+    "TypeScript"
+  ],
+  "defaultBranch": "main",
+  "license": "Not specified",
+  "pushedAt": "2026-12-08T17:45:55Z",
+  "updatedAt": "2026-12-21T15:30:00Z",
+  "lastVerified": "2026-12-31",
+  "confidence": "verified",
+  "provenance": {
+    "sourceOrg": "eOzkahq",
+    "sourceRepo": "eOzkahq/DevBuildz",
+    "sourceUrl": "https://github.com/eOzkahq/DevBuildz",
+    "sourceFile": "README + 0 /docs + 7 Antigravity chats",
+    "retrievedAt": "2026-12-31T12:08:10.767Z",
+    "confidence": "verified"
+  },
+  "manualOverrides": []
+}

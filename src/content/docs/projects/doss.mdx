@@ -1,0 +1,629 @@
+---
+title: "DOSS"
+description: "Distributed Object Storage System with SHA-256 chunking, 3-node gRPC replication, JWT/RBAC, Socket.IO telemetry, and a React console."
+hubType: project
+visibility: public
+lastVerified: "2026-12-31"
+ownerRole: "Project maintainer (unassigned)"
+---
+
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+
+<ProjectDetail projectId="doss" />
+
+> **Quick navigation:** Open **[What's Left / Where We Left Off →](/projects/doss/whats-left/)** · Full evidence rules: **[Glossary](/reference/glossary/)**
+
+## 1. Abstract & Classification
+
+DOSS** is a fault-tolerant, multi-tenant distributed object storage platform built with **Node.js (ESM)**, **Express (MVC)**, **MongoDB + Mongoose**, **Socket.IO**, **gRPC (`@grpc/grpc-js`)**, **React 18**, and **Docker**.
+
+| Attribute | Value |
+| :--- | :--- |
+| **Maturity / Stage** | **CI-Backed Active Build** |
+| **Category** | Independent Projects |
+| **Repository** | [`Inkesk-Dozing/DOSS`](https://github.com/Inkesk-Dozing/DOSS) |
+| **Primary Language** | [JavaScript](/platforms/javascript/) |
+| **Default Branch / License** | `main` · `mit` |
+| **Documentation Depth** | README 14,016 B · **12** `/docs` & root docs |
+| **Conversation History** | **12** thread(s) (2026-12-02 → 2026-12-30) |
+| **Latest Release** | None published |
+| **Open Issues / PRs** | 0 issue(s) · 1 PR(s) |
+| **Homepage / Demo** | [https://doss-woad.vercel.app/](https://doss-woad.vercel.app/) |
+
+## 2. Evidence Cross-Check (Conversations vs. GitHub)
+
+Every major claim is labeled using the hub's verification taxonomy (`Verified`, `Conversation-derived`, `Conflicting`, `Stale`, `Needs verification`).
+
+| Claim / Aspect | Status | Evidence & Notes | Citation |
+| :--- | :---: | :--- | :--- |
+| Repository structure, README & commit history | `Verified` | 16 root entries, README 14,016 B, 12 /docs & root docs, last commit 2026-12-04. | GitHub (Inkesk-Dozing/DOSS) |
+| Recent active development | `Verified` | Last commit 2026-12-04 (19d ago); latest chat reference 2026-12-30. | GitHub + Antigravity |
+| Architectural/process decisions discussed (1) | `Conversation-derived` | Extracted from accessible Antigravity threads (2026-12-02–2026-12-30); confirm alignment with current codebase. | 2026-12-30 #094011f6 |
+| Human owner, live production demo & local verification status | `Needs verification` | Not confirmed automatically from repo metadata; requires maintainer sign-off. | Hub verification rule |
+
+## 3. Repository Anatomy & Functional Outline
+
+| Layer | Detected Root Entries |
+| :--- | :--- |
+| **Source / Modules** | `backend/`, `frontend/` |
+| **Config / Manifests** | `.env.example`, `.gitignore` |
+| **Documentation** | `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SECURITY.md`, `docs/` |
+| **Tests & QA** | None at root |
+| **CI / Containers / Build** | `.github/`, `docker-compose.yml` |
+| **Other** | `.gitattributes`, `DOSS-Presentation-Demo.mp4`, `proto/`, `vercel.json` |
+
+### README Functional Sections
+
+- **DOSS — Distributed Object Storage System**
+  - **A. Problem Statement**
+  - **B. Solution & Architecture**
+    - **1. High-Level System Architecture**
+    - **2. File Chunking, Hashing & Replication Pipeline**
+    - **3. Upload, Verification & Failover Sequence**
+    - **4. Authentication & RBAC Flow**
+  - **C. Technology Stack**
+
+## 4. Technology Profile (GitHub vs. Discussions)
+
+- **Declared on GitHub:** `JavaScript`, `distributed-storage`, `docker`, `express`, `grpc`, `mongodb`, `mongoose`
+- **Discussed in conversations:** `Go` (10), `React` (10), `Docker` (9), `Rust` (7), `LLM` (7), `Python` (6), `Redis` (6), `RAG` (6), `TypeScript` (5), `Pytest` (5)
+- **CI Workflows:** `DOSS CI`, `Dependabot Updates`
+
+## 5. Repository Documentation Deep-Dive (`/docs` & Key Root Docs)
+
+| Document | Size | Summary |
+| :--- | :---: | :--- |
+| [`CONTRIBUTING.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/CONTRIBUTING.md) | 566 B | Thank you for contributing to **DOSS (Distributed Object Storage System)**. |
+| [`SECURITY.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/SECURITY.md) | 677 B | Supported Versions \| Version \| Supported \| \|---\|---\| \| `1.x` (`main`) \| Yes \| |
+| [`docs/issues/01-phase-1-foundation-express-grpc.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/01-phase-1-foundation-express-grpc.md) | 13,661 B | Phase 1: Core Foundation — Express MVC, MongoDB/Mongoose, Socket.IO & gRPC Nodes |
+| [`docs/issues/02-phase-2-core-storage-replication.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/02-phase-2-core-storage-replication.md) | 12,415 B | Phase 2: Core Storage Engine, Chunking, Replication & Integrity |
+| [`docs/issues/03-phase-3-frontend-console-observability.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/03-phase-3-frontend-console-observability.md) | 11,944 B | Phase 3: React Cloud Console, Usage Dashboard & Node Health UI |
+| [`docs/issues/04-phase-4-docker-testing-delivery.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/04-phase-4-docker-testing-delivery.md) | 12,511 B | Phase 4: Dockerization, Automated Testing & Release Engineering |
+| [`docs/issues/05-phase-5-advanced-object-semantics.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/05-phase-5-advanced-object-semantics.md) | 11,792 B | Phase 5: Advanced Object Semantics & S3-Compatible Features |
+| [`docs/issues/05b-phase-5-refinement.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/05b-phase-5-refinement.md) | 1,409 B | Phase 5b — Refinement Phase (UI/UX, Frontend Modularization & Documentation) |
+| [`docs/issues/06-phase-6-rust-migration-data-plane.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/06-phase-6-rust-migration-data-plane.md) | 11,162 B | Phase 6: Migration Phase A — Rust gRPC Data Plane (Tokio + Tonic) |
+| [`docs/issues/07-phase-7-rust-migration-control-plane.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/07-phase-7-rust-migration-control-plane.md) | 11,121 B | Phase 7: Migration Phase B — Rust Control Plane (Axum + SQLx) |
+| [`docs/issues/08-phase-8-erasure-coding-self-healing.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/08-phase-8-erasure-coding-self-healing.md) | 11,917 B | Phase 8: Ideal State — Consistent Hashing, Reed-Solomon Erasure Coding & Self-Healing |
+| [`docs/issues/09-phase-9-oss-observability-security.md`](https://github.com/Inkesk-Dozing/DOSS/blob/main/docs/issues/09-phase-9-oss-observability-security.md) | 11,342 B | Phase 9: Free OSS Observability, Deduplication & Zero-Trust Security |
+
+### `CONTRIBUTING.md`
+**Sections:** Contributing to DOSS · Development Workflow
+
+<details>
+<summary>Inspect excerpt of <code>CONTRIBUTING.md</code></summary>
+
+```markdown
+# Contributing to DOSS
+
+Thank you for contributing to **DOSS (Distributed Object Storage System)**.
+
+## Development Workflow
+1. Create a feature branch from `main` (`feat/issue-NNN-short-description`).
+2. Keep backend and frontend code in pure JavaScript (Node.js ESM `.js` and React `.jsx`).
+3. Run tests and builds before opening a Pull Request:
+   - Backend: `cd backend && npm test`
+   - Frontend: `cd frontend && npm run build`
+4. Reference the corresponding issue (`Closes #N`) in your PR description.
+5. All Pull Requests are merged via **Squash and Merge**.
+```
+
+</details>
+
+### `SECURITY.md`
+**Sections:** Security Policy · Supported Versions · Reporting a Vulnerability · Security Controls in DOSS
+
+<details>
+<summary>Inspect excerpt of <code>SECURITY.md</code></summary>
+
+```markdown
+# Security Policy
+
+## Supported Versions
+| Version | Supported |
+|---|---|
+| `1.x` (`main`) | Yes |
+
+## Reporting a Vulnerability
+Please do not open public GitHub issues for security vulnerabilities. Report suspected vulnerabilities privately to the repository maintainer with reproduction steps, affected endpoints, and impact assessment.
+
+## Security Controls in DOSS
+- Passwords hashed with `bcryptjs` (salt rounds: 10).
+- Short-lived JWT Access Tokens (`1h`) paired with revocable Refresh Tokens (`7d`).
+- Strict `^[a-zA-Z0-9_-]+$` sanitization on `chunk_id` to prevent path traversal.
+- Role-based access control (`user` vs `admin`) enforced on all administrative routes.
+```
+
+</details>
+
+### `docs/issues/01-phase-1-foundation-express-grpc.md`
+**Sections:** Phase 1: Core Foundation — Express MVC, MongoDB/Mongoose, Socket.IO & gRPC Nodes · Visual Architecture & Technical Blueprint · Issue 1: Initialize Monorepo Layout & `.env.example` Configuration · Issue 2: Configure TypeScript Backend (`NodeNext` ESM) & Scripts · Issue 3: Author `proto/storage.proto` gRPC Service Contract · Issue 4: Design Mongoose ODM Schemas, Validation & Indexes (`mongoos
+
+<details>
+<summary>Inspect excerpt of <code>docs/issues/01-phase-1-foundation-express-grpc.md</code></summary>
+
+```markdown
+# Phase 1: Core Foundation — Express MVC, MongoDB/Mongoose, Socket.IO & gRPC Nodes
+
+**Milestone:** M1: Core Foundation | **Issues:** `#001 – #020` | **Cost:** `$0` (100% Free OSS) | **Status:** Implemented
+
+---
+
+## Visual Architecture & Technical Blueprint
+
+~~~mermaid
+flowchart TD
+    Client["Client / React UI"] -->|HTTP/REST + Socket.IO| Express["Express MVC (routes/ -> controllers/)"]
+    Express -->|Mongoose ODM| MG["MongoDB 7 (MongoMetadataStore)"]
+    Express -->|Fallback Dev Mode| MEM["InMemoryMetadataStore"]
+    Express -->|EventEmitter| IO["Socket.IO Real-Time Broadcast"]
+    Express -->|gRPC / Protobuf| Pool["NodePool (@grpc/grpc-js)"]
+    Pool -->|PutChunk / Heartbeat| N1["gRPC Storage Node 1 (:50051)"]
+    Pool -->|PutChunk / Heartbeat| N2["gRPC Storage Node 2 (:50052)"]
+    Pool -->|PutChunk / Heartbeat| N3["gRPC Storage Node 3 (:50053)"]
+~~~
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant U as User / Client
+    participant API as Express Control Plane
+    participant Auth as Auth Middleware
+    participant DB as PostgreSQL / Store
+    U->>API: POST /api/auth/register (email, full_name, password)
+    API->>Auth: hashPassword(password) via bcryptjs (cost=10)
+    API->>DB: INSERT INTO users + default 'personal' bucket
+    DB-->>API: User Record Created
+    API->>Auth: createJwt(sub, email, role, 24h)
+    API-->>U: 201 Created { token, user }
+~~~
+
+---
+
+### Issue 1: Initialize Monorepo Layout & `.env.example` Configuration
+- **Labels:** `phase:1-foundation`, `area:infra`, `priority:P0` | **Milestone:** M1 | **Cost:** `$0`
+- **Context & Problem:** A distributed storage platform requires clean separation between Protobuf contracts, Control Plane, Storage Nodes, and Web UI.
+- **Technical Specs:** Create `proto/`, `backend/`, `frontend/`, `docs/issues/`, and `.env.example` documenting `STORE_MODE`, `DATABASE_URL`, `JWT_SECRET`, `CHUNK_SIZE_BYTES`, `REPLICATION_FACTOR`, and `STORAGE_NODES`.
+- **Acceptance Criteria:**
+  - [x] `.env.example` covers all Control Plane, Storage Node, and Frontend variables.
+  - [x] Zero secrets committed to source control.
+
+### Issue 2: Configure TypeScript Backend (`NodeNext` ESM) & Scripts
+- **Labels:** `phase:1-foundation`, `area:backend`, `priority:P0` | **Milestone:** M1 | **Cost:** `$0`
+- **Context & Problem:** Strict TypeScript catches payload shape mismatches between Express handlers, gRPC stubs, and SQL rows before runtime.
+- **Technical Specs:** Configure `backend/tsconfig.json` (`target: ES2022`, `module: NodeNext`, `strict: true`) and `package.json` scripts (`dev:control`, `dev:node`, `build`, `start:control`, `start:node`, `test`).
+- **Acceptance Criteria:**
+  - [x] `npm run build` compiles `src/` to `dist/` with 0 errors.
+
+### Issue 3: Author `proto/storage.proto` gRPC Service Contract
+- **Labels:** `phase:1-foundation`, `area:grpc`, `priority:P0` | **Milestone:** M1 | **Cost:** `$0`
+- **Context & Problem:** Control Plane and Storage Nodes need a strongly typed, language-agnostic binary RPC contract so nodes can later be upgraded to Rust without changing the Control Plane protocol.
+- **Technical Specs:** Define `DOSS.storage.v1.StorageNode` with `PutChunk`, `GetChunk`, `DeleteChunk`, `VerifyChunk`, and `Heartbeat` RPCs and request/response messages in `proto/storage.proto`.
+- **Acceptance Criteria:**
+  - [x] Dynamic loader (`src/services/protoLoader.ts`) resolves `storage.proto` from both `src/` and `dist/`.
+
+### Issue 4: Design Mongoose ODM Schemas, Validation & Indexes (`mongoos
+```
+
+</details>
+
+### `docs/issues/02-phase-2-core-storage-replication.md`
+**Sections:** Phase 2: Core Storage Engine, Chunking, Replication & Integrity · Visual Architecture & Technical Blueprint · Issue 21: Implement `POST /api/buckets` with Naming & Visibility Validation · Issue 22: Implement `GET /api/buckets` Tenant-Isolated Listing · Issue 23: Implement `DELETE /api/buckets/:bucketId` with Cascading Node Purge · Issue 24: Implement Deterministic File Chunking (`splitIntoChunks`)
+
+<details>
+<summary>Inspect excerpt of <code>docs/issues/02-phase-2-core-storage-replication.md</code></summary>
+
+```markdown
+# Phase 2: Core Storage Engine, Chunking, Replication & Integrity
+
+**Milestone:** M2: Storage & Replication | **Issues:** `#021 – #040` | **Cost:** `$0` (100% Free OSS) | **Status:** Implemented
+
+---
+
+## Visual Architecture & Technical Blueprint
+
+~~~mermaid
+flowchart LR
+    Upload["Multipart Upload"] --> Quota{"Quota Check"}
+    Quota -->|Exceeded| E413["413 Payload Too Large"]
+    Quota -->|OK| Chunk["Split into CHUNK_SIZE_BYTES"]
+    Chunk --> Hash["Compute SHA-256 (Chunk + File)"]
+    Hash --> Select["selectNodesForChunk (Rotated Placement)"]
+    Select --> N1["gRPC PutChunk -> Node A"]
+    Select --> N2["gRPC PutChunk -> Node B"]
+    N1 --> Meta["Persist Object + Chunk Locations"]
+    N2 --> Meta
+~~~
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant CP as Express Control Plane
+    participant DB as MetadataStore
+    participant N1 as Storage Node 1 (Offline)
+    participant N2 as Storage Node 2 (Healthy)
+    C->>CP: GET /api/objects/:id/download
+    CP->>DB: Fetch ObjectMeta + Ordered Chunks
+    CP->>N1: gRPC GetChunk(chunk_0)
+    N1--xCP: Connection Refused / Timeout
+    CP->>N2: Failover gRPC GetChunk(chunk_0)
+    N2-->>CP: Chunk Bytes + SHA-256
+    CP->>CP: Verify Chunk & Whole-File SHA-256
+    CP-->>C: 200 OK + File Stream + X-DOSS-SHA256
+~~~
+
+---
+
+### Issue 21: Implement `POST /api/buckets` with Naming & Visibility Validation
+- **Labels:** `phase:2-storage`, `area:api`, `priority:P0` | **Milestone:** M2 | **Cost:** `$0`
+- **Context & Problem:** Buckets act as isolated namespaces for objects and need DNS-safe names.
+- **Technical Specs:** Enforce lowercase `^[a-z0-9-]+$` (`>= 3` chars), uniqueness per owner (`409 Conflict`), and `private` / `public` visibility.
+- **Acceptance Criteria:**
+  - [x] Logs `BUCKET_CREATE` audit event on creation.
+
+### Issue 22: Implement `GET /api/buckets` Tenant-Isolated Listing
+- **Labels:** `phase:2-storage`, `area:api`, `priority:P0` | **Milestone:** M2 | **Cost:** `$0`
+- **Context & Problem:** Users must only see their own buckets in the drive explorer.
+- **Technical Specs:** Filter `listBucketsForUser(req.user.id)` sorted by `created_at DESC`.
+- **Acceptance Criteria:**
+  - [x] Tenant A cannot enumerate Tenant B's buckets.
+
+### Issue 23: Implement `DELETE /api/buckets/:bucketId` with Cascading Node Purge
+- **Labels:** `phase:2-storage`, `area:storage`, `priority:P1` | **Milestone:** M2 | **Cost:** `$0`
+- **Context & Problem:** Deleting a bucket from SQL alone would leave orphaned `.chunk` files consuming disk on storage nodes.
+- **Technical Specs:** Verify owner/admin permission, iterate all objects and chunks in the bucket, issue `nodePool.deleteChunk` to every replica node, then delete bucket metadata.
+- **Acceptance Criteria:**
+  - [x] Reclaims disk space on all storage nodes upon bucket deletion.
+
+### Issue 24: Implement Deterministic File Chunking (`splitIntoChunks`)
+- **Labels:** `phase:2-storage`, `area:chunker`, `priority:P0` | **Milestone:** M2 | **Cost:** `$0`
+- **Context & Problem:** Large files must be split into uniform blocks so storage load distributes evenly across cluster nodes.
+- **Technical Specs:** Split `Buffer` into `CHUNK_SIZE_BYTES` (default `262144` bytes / 256 KiB, minimum `1024`), handling 0-byte files as 1 empty chunk.
+- **Acceptance Criteria:**
+  - [x] Reassembling all chunks reproduces byte-identical payload.
+
+### Issue 25: Implement Whole-File & Per-Chunk SHA-256 Digest Computation
+- **Labels:** `phase:2-storage`, `area:integrit
+```
+
+</details>
+
+### `docs/issues/03-phase-3-frontend-console-observability.md`
+**Sections:** Phase 3: React Cloud Console, Usage Dashboard & Node Health UI · Visual Architecture & Technical Blueprint · Issue 41: Scaffold Vite + React 18 + TypeScript + Tailwind CSS v4 · Issue 42: Design Dark Slate Cloud Console Theme (`index.html` & `index.css`) · Issue 43: Implement Typed REST API Client (`src/api.ts`) · Issue 44: Implement IEC Byte Formatter Utility (`formatBytes`)
+
+<details>
+<summary>Inspect excerpt of <code>docs/issues/03-phase-3-frontend-console-observability.md</code></summary>
+
+```markdown
+# Phase 3: React Cloud Console, Usage Dashboard & Node Health UI
+
+**Milestone:** M3: Web Console | **Issues:** `#041 – #060` | **Cost:** `$0` (100% Free OSS) | **Status:** Implemented
+
+---
+
+## Visual Architecture & Technical Blueprint
+
+~~~mermaid
+flowchart TD
+    Auth["Login / Register View"] -->|JWT in localStorage| Shell["DOSS Console Shell"]
+    Shell -->|Tab 1| Drive["Object Drive & Buckets"]
+    Shell -->|Tab 2| Usage["Storage Usage & Quota Dashboard"]
+    Shell -->|Tab 3| Cluster["Live Node Health Monitor"]
+    Shell -->|Tab 4 (role=admin)| Admin["Admin Console (Nodes, Quotas, Audit)"]
+    Drive -->|ShieldCheck| VerifyModal["Chunk & Replica SHA-256 Modal"]
+~~~
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant User as Browser User
+    participant UI as React App (App.tsx)
+    participant API as Express Control Plane
+    User->>UI: Select File & Click Upload
+    UI->>API: POST /api/buckets/:id/objects (FormData + Bearer JWT)
+    API-->>UI: 201 Created { id, chunk_count, replication_factor, sha256 }
+    UI->>API: GET /api/buckets/:id/objects & GET /api/dashboard/usage
+    API-->>UI: Updated Object List & Quota Metrics
+    UI-->>User: Render Toast "Uploaded & replicated"
+~~~
+
+---
+
+### Issue 41: Scaffold Vite + React 18 + TypeScript + Tailwind CSS v4
+- **Labels:** `phase:3-frontend`, `area:ui`, `priority:P0` | **Milestone:** M3 | **Cost:** `$0`
+- **Context & Problem:** Modern cloud consoles require fast HMR builds, strict type safety, and utility-first dark mode styling.
+- **Technical Specs:** Configure `frontend/package.json`, `vite.config.ts` with `@tailwindcss/vite`, `tsconfig.json`, and `src/vite-env.d.ts`.
+- **Acceptance Criteria:**
+  - [x] `tsc -b && vite build` succeeds cleanly.
+
+### Issue 42: Design Dark Slate Cloud Console Theme (`index.html` & `index.css`)
+- **Labels:** `phase:3-frontend`, `area:ui`, `priority:P2` | **Milestone:** M3 | **Cost:** `$0`
+- **Context & Problem:** Infrastructure dashboards should be high-contrast and scannable during demos and operations.
+- **Technical Specs:** Style root `<body>` with `bg-slate-950 text-slate-100 antialiased` and Tailwind v4 `@import "tailwindcss";`.
+- **Acceptance Criteria:**
+  - [x] Consistent slate/indigo/emerald/rose semantic palette across all views.
+
+### Issue 43: Implement Typed REST API Client (`src/api.ts`)
+- **Labels:** `phase:3-frontend`, `area:ui`, `priority:P0` | **Milestone:** M3 | **Cost:** `$0`
+- **Context & Problem:** Untyped `fetch` calls lead to brittle UI components and silent contract drift.
+- **Technical Specs:** Define interfaces (`UserProfile`, `Bucket`, `ObjectMeta`, `StorageNodeInfo`, `UsageDashboard`, `ChunkVerificationResult`, `AuditLog`) and centralized `request<T>()` helper.
+- **Acceptance Criteria:**
+  - [x] Automatically injects `Authorization: Bearer <token>` and handles `FormData` without overriding multipart boundaries.
+
+### Issue 44: Implement IEC Byte Formatter Utility (`formatBytes`)
+- **Labels:** `phase:3-frontend`, `area:ui`, `priority:P2` | **Milestone:** M3 | **Cost:** `$0`
+- **Context & Problem:** Raw byte integers (`1073741824`) are unreadable in dashboards.
+- **Technical Specs:** Convert bytes into `B`, `KiB`, `MiB`, `GiB`, `TiB` with 2-decimal precision for values `>= 1 KiB`.
+- **Acceptance Criteria:**
+  - [x] `0` renders as `0 B` and `1073741824` renders as `1.00 GiB`.
+
+### Issue 45: Build Sign In & Registration Screen with Mode Switcher
+- **Labels:** `phase:3-frontend`, `area:auth`, `priority:P0` | **Milestone:** M3 | **Cost
+```
+
+</details>
+
+### `docs/issues/04-phase-4-docker-testing-delivery.md`
+**Sections:** Phase 4: Dockerization, Automated Testing & Release Engineering · Visual Architecture & Technical Blueprint · Issue 61: Create Multi-Stage `backend/Dockerfile` (`control-plane` & `storage-node`) · Issue 62: Create Multi-Stage `frontend/Dockerfile` & Nginx SPA Config · Issue 63: Author `docker-compose.yml` for Full 6-Container Stack · Issue 64: Configure Vitest + Supertest Test Harness (`DOSS.test.ts`)
+
+<details>
+<summary>Inspect excerpt of <code>docs/issues/04-phase-4-docker-testing-delivery.md</code></summary>
+
+```markdown
+# Phase 4: Dockerization, Automated Testing & Release Engineering
+
+**Milestone:** M4: Containerization & Delivery | **Issues:** `#061 – #080` | **Cost:** `$0` (100% Free OSS) | **Status:** Implemented
+
+---
+
+## Visual Architecture & Technical Blueprint
+
+~~~mermaid
+flowchart TB
+    subgraph DockerCompose["Docker Compose Network (DOSS-net)"]
+        Web["web (Nginx :3000 -> :80)"] -->|REST API| CP["control-plane (Express :8080)"]
+        CP -->|Mongoose| PG["mongo:7 (:27017)"]
+        CP -->|gRPC| SN1["storage-node-1 (:50051)"]
+        CP -->|gRPC| SN2["storage-node-2 (:50052->:50051)"]
+        CP -->|gRPC| SN3["storage-node-3 (:50053->:50051)"]
+    end
+    PGVol[("pgdata volume")] --- PG
+    N1Vol[("node1_data")] --- SN1
+    N2Vol[("node2_data")] --- SN2
+    N3Vol[("node3_data")] --- SN3
+~~~
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant VT as Vitest Runner
+    participant S1 as gRPC Node 1 (:ephemeral)
+    participant S2 as gRPC Node 2 (:ephemeral)
+    participant ST as Supertest + Express App
+    VT->>S1: Bind Insecure gRPC Server
+    VT->>S2: Bind Insecure gRPC Server
+    VT->>ST: POST /api/auth/register -> 201 + JWT
+    VT->>ST: GET /api/admin/users (User JWT) -> 403 Forbidden
+    VT->>ST: POST /api/buckets -> 201 + bucketId
+    VT->>ST: POST /api/buckets/:id/objects (5000B) -> 201 (3 chunks, RF=2)
+    VT->>ST: POST /api/objects/:id/verify -> 200 (2/2 healthy replicas)
+    VT->>ST: GET /api/objects/:id/download -> 200 (byte-identical Buffer)
+~~~
+
+---
+
+### Issue 61: Create Multi-Stage `backend/Dockerfile` (`control-plane` & `storage-node`)
+- **Labels:** `phase:4-delivery`, `area:docker`, `priority:P0` | **Milestone:** M4 | **Cost:** `$0`
+- **Context & Problem:** Sharing one multi-stage Dockerfile for both Control Plane and Storage Node avoids build duplication and keeps production images lean.
+- **Technical Specs:** Build `tsc` in `builder` stage on `node:22-alpine`, then emit `control-plane` and `storage-node` runtime targets with `npm ci --omit=dev`.
+- **Acceptance Criteria:**
+  - [x] Both targets include `proto/storage.proto` and compiled `dist/`.
+
+### Issue 62: Create Multi-Stage `frontend/Dockerfile` & Nginx SPA Config
+- **Labels:** `phase:4-delivery`, `area:docker`, `priority:P0` | **Milestone:** M4 | **Cost:** `$0`
+- **Context & Problem:** Vite dev server should not be used in production containers; static assets should be served by Nginx.
+- **Technical Specs:** Compile `npm run build` with `VITE_API_BASE_URL` build arg, copy `dist/` to `nginx:1.27-alpine`, and configure `try_files $uri $uri/ /index.html;` in `frontend/nginx.conf`.
+- **Acceptance Criteria:**
+  - [x] Client-side reloads never return Nginx 404.
+
+### Issue 63: Author `docker-compose.yml` for Full 6-Container Stack
+- **Labels:** `phase:4-delivery`, `area:docker`, `priority:P0` | **Milestone:** M4 | **Cost:** `$0`
+- **Context & Problem:** Evaluators and developers need a single command to spin up PostgreSQL, 3 gRPC storage nodes, Control Plane, and Web UI.
+- **Technical Specs:** Wire `mongodb` (`mongosh` ping healthcheck), `storage-node-1..3` with named volumes, `control-plane` with `depends_on: service_healthy`, and `web`.
+- **Acceptance Criteria:**
+  - [x] Persistent Docker volumes preserve DB rows and `.chunk` files across restarts.
+
+### Issue 64: Configure Vitest + Supertest Test Harness (`DOSS.test.ts`)
+- **Labels:** `phase:4-delivery`, `area:testing`, `priority:P0` | **Milestone:** M4 | **Cost:** `$0`
+- **Context & Problem:** Automated regression te
+```
+
+</details>
+
+## 6. Structured Conversation Intelligence (No Raw Dumps)
+
+### Extracted Decisions
+- **`2026-12-30` (chat `#094011f6`, `Conversation-derived`):** Those stay until new normal events push them out of the recent events window—**unless** `DOSS` is made private (since private repo events are excluded from the public events feed).
+
+### Extracted Unfinished Work & Follow-Ups
+- **`2026-12-11` (chat `#39647649`, `Conversation-derived`):** Here is a **~46-second voiceover script** timed to [DOSS-Presentation-Demo.mp4](file:///C:/Users/USER/Desktop/Extras/pending-projects/DOSS/DOSS-Presentation-Demo.mp4).
+- **`2026-12-11` (chat `#39647649`, `Conversation-derived`):** Your synced presentation video is ready: **[DOSS-Presentation-Demo.mp4](file:///C:/Users/USER/Desktop/Extras/pending-projects/DOSS/DOSS-Presentation-Demo.mp4)** (`1:19`, `1280×720` H.264 + AAC).
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** in C:\Users\USER\Desktop\Extras\pending-projects\DOSS 2.
+- **`2026-12-02` (chat `#41a5fe00`, `Conversation-derived`):** do it
+its still not working / running mate waht are you even doin
+do 30 more PRS and issue combo
+its not mapped corretly undo
+in DOSS, are PR and issues in codeatlas also pending ?
+- **`2026-12-02` (chat `#5ca152d8`, `Conversation-derived`):** | ### Verification - **Backend (`vitest run`):** All **9 tests** in [doss.test.js](file:///c:/Users/USER/Desktop/Extras/pending-projects/DOSS/backend/src/doss.test.js) passed (`2` unit + `7` E2E).
+
+### Supporting Conversation Citations
+Connected **12** accessible conversation(s) (**4** direct user mention(s)) spanning `2026-12-02` → `2026-12-30`. Aliases matched: `inkesk-dozing/doss`, `doss`.
+
+| Date | Chat Ref | Direct User Mention | Discussed Tech Stack |
+| :--- | :--- | :---: | :--- |
+| `2026-12-21` | `#4588574e` | Yes | `TypeScript`, `Go`, `React`, `Docker`, `PostgreSQL`, `Redis` |
+| `2026-12-11` | `#39647649` | Yes | `Python`, `Go`, `Rust`, `React`, `Docker`, `Vitest` |
+| `2026-12-02` | `#41a5fe00` | Yes | `TypeScript`, `Go`, `Rust`, `Electron`, `React`, `Tailwind` |
+| `2026-12-02` | `#5ca152d8` | Yes | `Vitest` |
+| `2026-12-30` | `#094011f6` | Referenced | `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `React` |
+| `2026-12-30` | `#c88b023f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Redis` |
+| `2026-12-30` | `#357b872f` | Referenced | `Python`, `Go`, `Rust`, `React`, `Docker`, `Playwright` |
+| `2026-12-29` | `#60cbcbc7` | Referenced | `Python`, `Go`, `Electron`, `React`, `Docker`, `Pytest` |
+
+## 7. Recent Commit Timeline
+
+| Date | SHA | Commit Message |
+| :--- | :--- | :--- |
+| `2026-12-04` | `e9f2656` | feat: add selective watch/view link separate from public download (#265) |
+| `2026-12-04` | `3879778` | docs: embed presentation demo video and console screenshots in README (#263) |
+| `2026-12-04` | `a2574e2` | feat(ui): add responsive mobile drawer sidebar and header toggle (#261) |
+| `2026-12-03` | `7230d78` | feat(ui): editorial landing page, custom SVG favicon, and Log in / Sign up CTAs (#260) |
+| `2026-12-03` | `0482ff1` | fix(frontend): restore className prop on ObjectDrive dropzone (#258) |
+
+## 8. Where We Left Off & What's Left
+
+- **Last completed work:** 2026-12-04 (`e9f2656`): feat: add selective watch/view link separate from public download (#265)
+- **Recommended next step:** Add automated unit/integration tests and document test commands.
+- **Full handoff checklist:** **[DOSS — What's Left / Where We Left Off →](/projects/doss/whats-left/)**
+
+## 9. Source README Reference
+
+<details>
+<summary>Expand README snapshot from <code>Inkesk-Dozing/DOSS</code> (truncated at 6,000 chars)</summary>
+
+```markdown
+# DOSS — Distributed Object Storage System
+
+**DOSS** is a fault-tolerant, multi-tenant distributed object storage platform built with **Node.js (ESM)**, **Express (MVC)**, **MongoDB + Mongoose**, **Socket.IO**, **gRPC (`@grpc/grpc-js`)**, **React 18**, and **Docker**.
+
+---
+
+## A. Problem Statement
+
+Traditional single-server file storage introduces four critical reliability and governance bottlenecks:
+
+1. **Single Point of Failure (SPOF):** Storing complete files on a single local disk means hardware or process failure immediately causes data unavailability or loss.
+2. **Silent Data Corruption (Bit-Rot):** Without content-addressed cryptographic hashing, silent disk corruption goes undetected until a file is read and fails.
+3. **Lack of Multi-Tenant Isolation & Quotas:** Unmanaged uploads allow one tenant to exhaust cluster capacity and lack fine-grained Role-Based Access Control (RBAC) or object-level ACLs.
+4. **Opaque Storage Operations:** Administrators have no real-time visibility into node heartbeats, replication health, or cluster audit events.
+
+---
+
+## B. Solution & Architecture
+
+**DOSS** solves these challenges by decoupling the **Control Plane** (metadata, auth, chunking, orchestration) from the **Data Plane** (independent gRPC storage nodes):
+
+- **Content-Addressed Chunking & Replication:** Uploaded files are split into deterministic chunks, hashed with **SHA-256**, and replicated across independent gRPC storage nodes (`node-1`, `node-2`, `node-3`).
+- **End-to-End Integrity Verification:** Any object can be verified on demand (`POST /api/objects/:objectId/verify`) by re-checking SHA-256 checksums across every replica.
+- **Multi-Tenant Security & Quotas:** Enforces `bcryptjs` password hashing, short-lived JWT access tokens + revocable refresh tokens, `user`/`admin` RBAC, public/private object ACLs, and per-tenant storage quotas.
+- **Real-Time Telemetry:** Node heartbeats and cluster audit events flow through a native Node.js `EventEmitter` bus and broadcast live to the React Web Console via **Socket.IO**.
+- **Object Semantics & S3 Compatibility:** Supports resumable chunked uploads, HTTP Range (`206 Partial Content`) streaming, presigned download URLs, prefix/cursor listing, and an S3-compatible REST adapter.
+
+### 1. High-Level System Architecture
+
+~~~mermaid
+flowchart TB
+    Client["React 18 Web Console\n(Object Drive, Pipeline Visualizer, Node Monitor)"]
+    CLI["CLI / S3 Client\n(curl, Postman, S3 Adapter)"]
+
+    subgraph ControlPlane["Control Plane — Express MVC + Socket.IO"]
+        Auth["JWT & RBAC Middleware\n(Access + Refresh Tokens)"]
+        Ctrl["Storage & Admin Controllers\n(Quotas, ACLs, Presigned URLs)"]
+        Chunker["SHA-256 Chunker &\nReplication Engine"]
+        Events["EventEmitter Bus -> Socket.IO\n(Live Health & Audit Stream)"]
+    end
+
+    Mongo[("MongoDB 7\nUsers, Buckets, Objects,\nChunk Metadata, Audit Logs")]
+
+    subgraph DataPlane["Data Plane — gRPC Storage Nodes (@grpc/grpc-js)"]
+        N1["gRPC Node 1\n:50051"]
+        N2["gRPC Node 2\n:50052"]
+        N3["gRPC Node 3\n:50053"]
+    end
+
+    Client <-->|"HTTP/REST + WebSockets"| Auth
+    CLI -->|"HTTP/REST"| Auth
+    Auth --> Ctrl
+    Ctrl --> Chunker
+    Ctrl <-->|"Mongoose ODM\n(Aggregations & Indexes)"| Mongo
+    Ctrl --> Events
+    Events -.->|"node:health / audit:new"| Client
+    Chunker -->|"PutChunk / GetChunk /\nVerifyChunk / Heartbeat"| N1
+    Chunker -->|"PutChunk / GetChunk /\nVerifyChunk / Heartbeat"| N2
+    Chunker -->|"PutChunk / GetChunk /\nVerifyChunk / Heartbeat"| N3
+~~~
+
+### 2. File Chunking, Hashing & Replication Pipeline
+
+~~~mermaid
+flowchart LR
+    File["Uploaded File\n(Multipart / Resumable)"] --> Split["Split into Fixed\nBinary Chunks"]
+    Split --> Hash["Compute SHA-256\nDigest per Chunk"]
+    Hash --> Meta["Persist Object & Chunk\nManifest in MongoDB"]
+    Hash --> R1["gRPC PutChunk\n-> node-1"]
+    Hash --> R2["gRPC PutChunk\n-> node-2"]
+    Hash --> R3["gRPC PutChunk\n-> node-3"]
+~~~
+
+### 3. Upload, Verification & Failover Sequence
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    actor Tenant
+    participant API as Express Control Plane
+    participant DB as MongoDB 7
+    participant N1 as gRPC Node 1
+    participant N2 as gRPC Node 2
+    participant WS as Socket.IO Bus
+
+    Tenant->>API: POST /api/buckets/:id/objects (JWT + File)
+    API->>DB: Verify JWT, Bucket Ownership & Quota
+    API->>API: Chunk payload & compute SHA-256 per chunk
+    par Replicate Chunks
+        API->>N1: gRPC PutChunk(chunk_id, bytes, sha256)
+        N1-->>API: ACK (stored)
+    and
+        API->>N2: gRPC PutChunk(chunk_id, bytes, sha256)
+        N2-->>API: ACK (stored)
+    end
+    API->>DB: Save Object + Chunk Replica Map
+    API->>WS: Emit audit:new -> broadcast to Console
+    API-->>Tenant: 201 Created (Object Manifest + SHA-256)
+
+    Note over Tenant,N2: Integrity Verification & Failover Read
+    Tenant->>API: POST /api/objects/:id/verify
+    API->>N1: gRPC VerifyChunk(chunk_id)
+    API->>N2: gRPC VerifyChunk(chunk_id)
+    API-->>Tenant: Healthy replica report per chunk
+~~~
+
+### 4. Authentication & RBAC Flow
+
+~~~mermaid
+flowchart TD
+    Req["Incoming API Request"] --> HasToken{"Bearer JWT\nPresent?"}
+    HasToken -- No --> PublicCheck{"Public Object\nor /health?"}
+    PublicCheck -- Yes --> AllowPublic["Serve Public Resource"]
+    PublicCheck -- No --> Reject401["401 Unauthorized"]
+    HasToken -- Yes --> VerifyJWT{"Valid HS256\nSignature?"}
+    VerifyJWT -- No --> Reject401
+    VerifyJWT -- Yes --> RoleCheck{"Route Requires\nAdmin Role?"}
+    RoleCheck -- Yes --> IsAdmin{"user.role === 'admin'?"}
+    IsAdmin -- No --> Reject403["403 Forbidden"]
+    IsAdmin -- Yes --> Allow["Execute Controller"]
+    RoleCheck -- No --> OwnerCheck{"Verify Resource\nOwnership / ACL"}
+    OwnerCheck -- Pass --> Allow
+    OwnerCheck -- Fail --> Reject403
+~~~
+
+---
+
+## C. Technology Stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| **Runtime & CLI** | Node.js 22 (ESM), `node:crypto`, `node:events` | Async run
+```
+
+</details>
