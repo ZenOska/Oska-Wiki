@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "lists": [
+    {
+      "id": "my-tasks",
+      "name": "My Tasks",
+      "color": "blue",
+      "visibility": "team"
+    },
+    {
+      "id": "oska-sprint",
+      "name": "OSKA Sprint",
+      "color": "purple",
+      "visibility": "team"
+    },
+    {
+      "id": "research-ops",
+      "name": "Research & Infra",
+      "color": "green",
+      "visibility": "team"
+    }
+  ],
+  "items": [
+    {
+      "id": "task-vibhu-workers",
+      "listId": "oska-sprint",
+      "title": "Finalize Worker B–D eval harness & reduce 61.25% loop rate on Worker A",
+      "notes": "Compare baseline 17.1M Worker A (~142 tok/s, 37.14% QA) against DPO/RAG fine-tune checkpoints before next milestone.",
+      "completed": false,
+      "completedAt": "",
+      "starred": true,
+      "dueDate": "2027-01-05",
+      "priority": "high",
+      "assignee": "inkesk",
+      "projectId": "vibhu-oska",
+      "subtasks": [
+        { "id": "sub-vibhu-1", "title": "Export clean repetition-penalty eval suite", "completed": true },
+        { "id": "sub-vibhu-2", "title": "Benchmark tool-calling & safety refusal prompts", "completed": false },
+        { "id": "sub-vibhu-3", "title": "Attach eval metrics to Vibhu-Oska Research Paper", "completed": false }
+      ],
+      "order": 0,
+      "createdAt": "2026-12-31T16:00:00Z",
+      "updatedAt": "2026-12-31T16:00:00Z"
+    },
+    {
+      "id": "task-decidenso-spec",
+      "listId": "oska-sprint",
+      "title": "Draft Decidenso architecture spec & problem statement in Decidenso/wiki",
+      "notes": "Repositories Decidenso/Deciden (private) and Decidenso/wiki currently hold scaffold READMEs only.",
+      "completed": false,
+      "completedAt": "",
+      "starred": true,
+      "dueDate": "2027-01-04",
+      "priority": "high",
+      "assignee": "inkesk",
+      "projectId": "decidenso",
+      "subtasks": [
+        { "id": "sub-dec-1", "title": "Document core decision-weight data model", "completed": false },
+        { "id": "sub-dec-2", "title": "Add CI workflow and license to Decidenso/Deciden", "completed": false }
+      ],
+      "order": 1,
+      "createdAt": "2026-12-31T16:05:00Z",
+      "updatedAt": "2026-12-31T16:05:00Z"
+    },
+    {
+      "id": "task-edge-tests",
+      "listId": "research-ops",
+      "title": "Add automated Go integration tests & verify Kaggle Prometheus scrape pipeline",
+      "notes": "Follow-up after PR #213 merge on eOzkahq/Edge.",
+      "completed": false,
+      "completedAt": "",
+      "starred": false,
+      "dueDate": "2027-01-07",
+      "priority": "medium",
+      "assignee": "harsh",
+      "projectId": "edge",
+      "subtasks": [
+        { "id": "sub-edge-1", "title": "Verify Tailscale + Prometheus scrape targets", "completed": false },
+        { "id": "sub-edge-2", "title": "Document test run commands in README", "completed": false }
+      ],
+      "order": 2,
+      "createdAt": "2026-12-31T16:10:00Z",
+      "updatedAt": "2026-12-31T16:10:00Z"
+    },
+    {
+      "id": "task-nous-quantum-pr",
+      "listId": "oska-sprint",
+      "title": "Review open Rust & Quantum QASM PRs on ZenOska/Nous-Oska (#871–#875)",
+      "notes": "Verify lexer/qsim-core tests and update changelog snapshot.",
+      "completed": false,
+      "completedAt": "",
+      "starred": true,
+      "dueDate": "2027-01-02",
+      "priority": "high",
+      "assignee": "kushagra",
+      "projectId": "nous-oska",
+      "subtasks": [],
+      "order": 3,
+      "createdAt": "2026-12-31T16:12:00Z",
+      "updatedAt": "2026-12-31T16:12:00Z"
+    },
+    {
+      "id": "task-wiki-rbac-bootstrap",
+      "listId": "my-tasks",
+      "title": "Run rbac:bootstrap & verify public vs team visibility gate before pushing OSKA Wiki",
+      "notes": "Keep all work strictly local until final review; confirm zero private project leaks on pnpm build:public.",
+      "completed": false,
+      "completedAt": "",
+      "starred": false,
+      "dueDate": "2027-01-03",
+      "priority": "medium",
+      "assignee": "inkesk",
+      "projectId": "",
+      "subtasks": [
+        { "id": "sub-wiki-1", "title": "Verify pnpm build:public strips private dossiers", "completed": false },
+        { "id": "sub-wiki-2", "title": "Open OSS Triage Issue & PR on ZenOska/info-website", "completed": false }
+      ],
+      "order": 4,
+      "createdAt": "2026-12-31T16:15:00Z",
+      "updatedAt": "2026-12-31T16:15:00Z"
+    }
+  ]
+}
