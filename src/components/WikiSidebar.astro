@@ -1,0 +1,123 @@
+---
+import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
+import sidebarMeta from '../data/generated/sidebar-meta.json';
+
+const currentPath = Astro.url.pathname;
+const recentProjects = sidebarMeta.recentProjects || [];
+---
+
+<div class="tw-sidebar-shell">
+  <div class="tw-tabs" role="tablist" aria-label="Knowledge hub navigation views">
+    <button
+      type="button"
+      class="tw-tab"
+      role="tab"
+      aria-selected="true"
+      aria-controls="tw-panel-contents"
+      id="tw-tab-contents"
+      data-tw-tab="contents"
+    >
+      Contents
+    </button>
+    <button
+      type="button"
+      class="tw-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="tw-panel-recent"
+      id="tw-tab-recent"
+      data-tw-tab="recent"
+    >
+      Recent
+    </button>
+    <button
+      type="button"
+      class="tw-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="tw-panel-tools"
+      id="tw-tab-tools"
+      data-tw-tab="tools"
+    >
+      Tools
+    </button>
+  </div>
+
+  <div id="tw-panel-contents" role="tabpanel" aria-labelledby="tw-tab-contents" class="tw-panel">
+    <DefaultSidebar />
+  </div>
+
+  <div id="tw-panel-recent" role="tabpanel" aria-labelledby="tw-tab-recent" class="tw-panel" hidden>
+    <p class="tw-panel-heading">Recently pushed projects</p>
+    <ul class="tw-list">
+      {recentProjects.map((p) => (
+        <li>
+          <a
+            href={`/projects/${p.id}/`}
+            aria-current={currentPath === `/projects/${p.id}/` ? 'page' : undefined}
+          >
+            <span class="tw-item-name">{p.name}</span>
+            <span class="tw-item-meta">{p.pushed}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="tw-panel-heading" style="margin-top:1rem;">Quick views</p>
+    <ul class="tw-list">
+      <li><a href="/whats-left/">Where We Left Off / What's Left</a></li>
+      <li><a href="/research/conversation-report/">Conversation Research Report</a></li>
+      <li><a href="/research/candidates/">Candidate Projects for Approval</a></li>
+    </ul>
+  </div>
+
+  <div id="tw-panel-tools" role="tabpanel" aria-labelledby="tw-tab-tools" class="tw-panel" hidden>
+    <p class="tw-panel-heading">Hub Tools & Reference</p>
+    <ul class="tw-list">
+      <li><a href="/reference/">Project Index (A–Z)</a></li>
+      <li><a href="/reference/glossary/">Evidence Labels Glossary</a></li>
+      <li><a href="/platforms/">Platforms &amp; Languages</a></li>
+      <li><a href="/graph/">Knowledge Graph</a></li>
+      <li><a href="/operations/">Runbooks, RBAC &amp; Self-Hosting</a></li>
+      <li><a href="/conventions/">Authoring &amp; PR Conventions</a></li>
+      <li><a href="/decisions/">Decisions &amp; ADRs</a></li>
+    </ul>
+    <p class="tw-panel-heading" style="margin-top:1rem;">Shortcuts</p>
+    <ul class="tw-shortcuts">
+      <li>Search: <kbd>Ctrl</kbd> + <kbd>K</kbd></li>
+      <li>Print page: <kbd>Ctrl</kbd> + <kbd>P</kbd></li>
+      <li>RBAC bootstrap: <code>pnpm rbac:bootstrap</code></li>
+      <li>Dry-run sync: <code>pnpm import:dry-run</code></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tw-tab]'));
+  const panels: Record<string, HTMLElement | null> = {
+    contents: document.getElementById('tw-panel-contents'),
+    recent: document.getElementById('tw-panel-recent'),
+    tools: document.getElementById('tw-panel-tools'),
+  };
+
+  function activate(name: string) {
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.twTab === name;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => {
+      if (el) el.hidden = k !== name;
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(tab.dataset.twTab || 'contents'));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activate(tabs[nextIdx].dataset.twTab || 'contents');
+      }
+    });
+  });
+</script>

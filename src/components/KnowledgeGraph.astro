@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import { isVisibleInBuild } from '../lib/visibility';
+
+const relEntries = await getCollection('relationships');
+const relationships = relEntries
+  .map((e) => e.data)
+  .filter((r) => isVisibleInBuild(r.visibility));
+
+const serialized = JSON.stringify(relationships);
+---
+
+<div class="hub-filters" role="search" aria-label="Filter knowledge graph relationships">
+  <label>
+    <span class="sr-only">Search relationships</span>
+    <input
+      id="graph-search"
+      type="search"
+      placeholder="Filter by project, relation, or rationale…"
+    />
+  </label>
+  <label>
+    <span class="sr-only">Filter by relationship type</span>
+    <select id="graph-relation">
+      <option value="">All relation types</option>
+      <option value="depends-on">depends-on</option>
+      <option value="related-to">related-to</option>
+      <option value="implements">implements</option>
+      <option value="uses">uses</option>
+      <option value="replaces">replaces</option>
+      <option value="blocked-by">blocked-by</option>
+      <option value="demonstrates">demonstrates</option>
+      <option value="documented-by">documented-by</option>
+      <option value="shares-component-with">shares-component-with</option>
+    </select>
+  </label>
+  <span id="graph-count" aria-live="polite" style="font-size:0.85rem;color:var(--hub-muted);">
+    {relationships.length} relationships shown
+  </span>
+</div>
+
+<figure aria-labelledby="graph-caption">
+  <figcaption id="graph-caption" style="font-size:0.85rem;color:var(--hub-muted);margin-bottom:0.4rem;">
+    Interactive Knowledge Graph (powered by Cytoscape.js). The complete accessible table below contains the exact same data.
+  </figcaption>
+  <div id="cy-graph" class="hub-graph-canvas" role="img" aria-label="Interactive node-link diagram of project relationships"></div>
+</figure>
+
+<h2>Accessible Relationship Directory</h2>
+<div class="hub-table-wrap">
+  <table class="hub-table" id="graph-table">
+    <thead>
+      <tr>
+        <th scope="col">Source</th>
+        <th scope="col">Relation</th>
+        <th scope="col">Target</th>
+        <th scope="col">Rationale</th>
+        <th scope="col">Confidence</th>
+        <th scope="col">Last Verified</th>
+      </tr>
+    </thead>
+    <tbody>
+      {relationships.map((r) => (
+        <tr data-relation={r.relation} data-text={`${r.source} ${r.relation} ${r.target} ${r.rationale}`.toLowerCase()}>
+          <td><strong>{r.source}</strong> <small>({r.sourceType})</small></td>
+          <td><code>{r.relation}</code></td>
+          <td><strong>{r.target}</strong> <small>({r.targetType})</small></td>
+          <td>{r.rationale}</td>
+          <td>{r.confidence}</td>
+          <td>{r.lastVerified}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<script is:inline define:vars={{ serialized }}>
+  window.__HUB_RELATIONSHIPS__ = JSON.parse(serialized);
+</script>
+
+<script>
+  import cytoscape from 'cytoscape';
+
+  const rels = (window as unknown as { __HUB_RELATIONSHIPS__: Array<{
+    id: string; source: string; sourceType: string; relation: string;
+    target: string; targetType: string; rationale: string;
+  }> }).__HUB_RELATIONSHIPS__ || [];
+
+  const container = document.getElementById('cy-graph');
+  const searchInput = document.getElementById('graph-search') as HTMLInputElement | null;
+  const relSelect = document.getElementById('graph-relation') as HTMLSelectElement | null;
+  const countEl = document.getElementById('graph-count');
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#graph-table tbody tr'));
+
+  function buildElements(filtered: typeof rels) {
+    const nodeMap = new Map<string, { id: string; label: string; type: string }>();
+    const edges = filtered.map((r) => {
+      if (!nodeMap.has(r.source)) nodeMap.set(r.source, { id: r.source, label: r.source, type: r.sourceType });
+      if (!nodeMap.has(r.target)) nodeMap.set(r.target, { id: r.target, label: r.target, type: r.targetType });
+      return { data: { id: r.id, source: r.source, target: r.target, label: r.relation } };
+    });
+    const nodes = Array.from(nodeMap.values()).map((n) => ({ data: n }));
+    return [...nodes, ...edges];
+  }
+
+  let cy: cytoscape.Core | null = null;
+  if (container) {
+    cy = cytoscape({
+      container,
+      elements: buildElements(rels),
+      layout: { name: 'cose', animate: false, padding: 55, nodeRepulsion: () => 8000 },
+      style: [
+        {
+          selector: 'node',
+          style: {
+            label: 'data(label)',
+            'background-color': '#2563eb',
+            color: '#e2e8f0',
+            'text-background-color': '#0f172a',
+            'text-background-opacity': 0.85,
+            'text-background-padding': '2px',
+            'font-size': 11,
+            width: 28,
+            height: 28,
+          },
+        },
+        {
+          selector: 'edge',
+          style: {
+            label: 'data(label)',
+            'font-size': 9,
+            color: '#94a3b8',
+            'curve-style': 'bezier',
+            'target-arrow-shape': 'triangle',
+            'line-color': '#64748b',
+            'target-arrow-color': '#64748b',
+            width: 1.5,
+          },
+        },
+      ],
+    });
+  }
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const rel = relSelect?.value || '';
+
+    const filtered = rels.filter((r) => {
+      const matchRel = !rel || r.relation === rel;
+      const hay = `${r.source} ${r.relation} ${r.target} ${r.rationale}`.toLowerCase();
+      const matchQ = !q || hay.includes(q);
+      return matchRel && matchQ;
+    });
+
+    rows.forEach((row) => {
+      const rowRel = row.dataset.relation || '';
+      const rowText = row.dataset.text || '';
+      const visible = (!rel || rowRel === rel) && (!q || rowText.includes(q));
+      row.hidden = !visible;
+    });
+
+    if (countEl) {
+      countEl.textContent = `${filtered.length} relationship${filtered.length === 1 ? '' : 's'} shown`;
+    }
+
+    if (cy) {
+      cy.elements().remove();
+      cy.add(buildElements(filtered));
+      const layout = cy.layout({ name: 'cose', animate: false, padding: 55, nodeRepulsion: () => 8000 });
+      layout.run();
+      cy.fit(undefined, 55);
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilter);
+  relSelect?.addEventListener('change', applyFilter);
+</script>

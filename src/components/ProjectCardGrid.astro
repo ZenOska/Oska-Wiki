@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDate, isStale, isVisibleInBuild } from '../lib/visibility';
+
+interface Props {
+  category?: 'oska' | 'eozkahq' | 'independent';
+  limit?: number;
+  sortBy?: 'name' | 'pushedAt';
+}
+
+const { category, limit, sortBy = 'name' } = Astro.props;
+const all = await getCollection('projects');
+let items = all
+  .map((entry) => entry.data)
+  .filter((p) => isVisibleInBuild(p.visibility));
+
+if (category) {
+  items = items.filter((p) => p.category === category);
+}
+
+items.sort((a, b) => {
+  if (sortBy === 'pushedAt') {
+    return (b.pushedAt || '').localeCompare(a.pushedAt || '');
+  }
+  return a.name.localeCompare(b.name);
+});
+
+if (limit) {
+  items = items.slice(0, limit);
+}
+
+const catLabel = {
+  oska: '★ OSKA',
+  eozkahq: 'eOzkahq',
+  independent: 'Independent',
+};
+---
+
+{items.length === 0 ? (
+  <p>No projects available in this view.</p>
+) : (
+  <div class="hub-grid">
+    {items.map((p) => {
+      const stale = isStale(p.pushedAt, 60);
+      return (
+        <a class="hub-card" href={`/projects/${p.id}/`}>
+          <div class="hub-card__title">{p.name}</div>
+          <p class="hub-card__desc">{p.summary}</p>
+          <div class="hub-badges">
+            <span class={`hub-badge ${p.category === 'oska' ? 'hub-badge--oska' : ''}`}>
+              {catLabel[p.category]}
+            </span>
+            <span class={`hub-badge ${p.visibility === 'private' ? 'hub-badge--private' : ''}`}>
+              {p.visibility === 'public' ? '🌐 Public' : '🔒 Private'}
+            </span>
+            {p.technologies[0] && <span class="hub-badge">{p.technologies[0]}</span>}
+            {stale && <span class="hub-badge hub-badge--stale">⚠ Stale &gt;60d</span>}
+          </div>
+          <span style="font-size:0.75rem;color:var(--hub-muted);">
+            {p.sourceOrg} · pushed {formatDate(p.pushedAt)}
+          </span>
+        </a>
+      );
+    })}
+  </div>
+)}

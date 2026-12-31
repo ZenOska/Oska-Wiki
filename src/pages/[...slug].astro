@@ -1,0 +1,56 @@
+---
+import IdeLayout from '../layouts/IdeLayout.astro';
+import bundle from '../data/generated/ide-bundle.json';
+
+export function getStaticPaths() {
+  const taxonomyGroupPages = (bundle.defaultTaxonomy?.groups || []).flatMap((g) => [
+    { slug: `projects/${g.id}`, title: g.brand ? `${g.brand} · ${g.label}` : g.label, description: g.description || `${g.label} project directory.` },
+    { slug: `groups/${g.id}`, title: g.brand ? `${g.brand} · ${g.label}` : g.label, description: g.description || `${g.label} project directory.` },
+  ]);
+
+  const staticPages = [
+    { slug: undefined, title: 'Activity Feed', description: 'OSKA Wiki — live GitHub activity feed, stacked repo updates, research papers, skills library, and knowledge graph.' },
+    { slug: 'feed', title: 'Activity Feed', description: 'Live GitHub pushes, merged PRs, issues, releases, and stacked repo velocity graphs.' },
+    { slug: 'home', title: 'Command Center', description: 'OSKA Wiki portfolio overview, pinned projects, completeness, and handoff summary.' },
+    { slug: 'projects/oska', title: 'Core', description: 'Pinned Core OSKA projects directory.' },
+    ...taxonomyGroupPages,
+    { slug: 'whats-left', title: 'Handoff Rollup', description: 'Cross-portfolio stopping points and completeness signals.' },
+    { slug: 'graph', title: 'Knowledge Graph', description: 'Typed relationships with Cytoscape.js visualization and accessible table.' },
+    { slug: 'research', title: 'Research Report', description: 'Structured synthesis of accessible Antigravity conversation history.' },
+    { slug: 'research/conversation-report', title: 'Conversation Research Report', description: 'Full-archive analysis across 515 unique conversations cross-checked against 27 repositories.' },
+    { slug: 'research/candidates', title: 'Candidate Projects', description: 'Staged discoveries pending explicit approval.' },
+    { slug: 'connectors', title: 'Connectors & GitHub Auth', description: 'Manage repository connectors, workspace export/import, and session GitHub auth.' },
+    { slug: 'resources', title: 'Resources', description: 'Store and organize specs, papers, designs, datasets, and links.' },
+    { slug: 'tasks', title: 'Tasks', description: 'Google Tasks-style lists, subtasks, due dates, starred focus, and OSKA project task boards.' },
+    { slug: 'pages', title: 'Pages / Notes', description: 'Notion & Syna-style slash-command Markdown notes organized by groups, topics, and cross-connections.' },
+    { slug: 'demos', title: 'Demonstrations', description: 'Reproducible verification steps for OSKA Wiki.' },
+    { slug: 'decisions', title: 'Decisions & ADRs', description: 'Architectural decision records for OSKA Wiki.' },
+    { slug: 'operations', title: 'Operations & RBAC', description: 'RBAC matrix, bootstrap flow, GitHub sync, and self-hosting guide.' },
+    { slug: 'conventions', title: 'Team Conventions', description: 'Metadata field rules, Triage Skill, and AgentScan guardrails.' },
+    { slug: 'reference', title: 'Index (A–Z)', description: 'Alphabetical reference across all mapped projects.' },
+    { slug: 'reference/glossary', title: 'Glossary', description: 'Definitions of evidence labels and verification taxonomy.' },
+    { slug: 'about', title: 'About', description: 'Purpose and principles of OSKA Wiki.' },
+  ];
+
+  const projectPages = bundle.projects.flatMap((p) => [
+    { slug: `projects/${p.id}`, title: p.name, description: p.summary },
+    { slug: `projects/${p.id}/tasks`, title: `${p.name} — Tasks`, description: `Active tasks, subtasks, and checklists linked to ${p.repoFullName}.` },
+    { slug: `projects/${p.id}/paper`, title: `${p.name} — Research Paper`, description: `Technical research paper for ${p.repoFullName}.` },
+    { slug: `projects/${p.id}/paper/pdf`, title: `${p.name} — Research Paper PDF`, description: `Uploaded research paper PDF viewer for ${p.repoFullName}.` },
+    { slug: `projects/${p.id}/whats-left`, title: `${p.name} — Handoff`, description: `Where work stopped and what remains for ${p.repoFullName}.` },
+  ]);
+
+  return [...staticPages, ...projectPages].map((item) => ({
+    params: { slug: item.slug },
+    props: {
+      title: item.title,
+      description: item.description,
+      canonicalPath: item.slug ? `/${item.slug}/` : '/',
+    },
+  }));
+}
+
+const { title, description, canonicalPath } = Astro.props;
+---
+
+<IdeLayout title={title} description={description} canonicalPath={canonicalPath} />

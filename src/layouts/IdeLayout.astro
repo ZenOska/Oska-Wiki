@@ -1,0 +1,639 @@
+---
+import '../styles/ide.css';
+import bundle from '../data/generated/ide-bundle.json';
+import { ICONS } from '../lib/ide-icons';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+}
+
+const { title, description, canonicalPath } = Astro.props;
+const isPublicBuild = (process.env.BUILD_VISIBILITY || 'team').toLowerCase() === 'public';
+const siteUrl = (process.env.SITE_URL || 'https://info.zenoska.example').replace(/\/+$/, '');
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — OSKA Wiki</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/oska-wiki-logo.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={isPublicBuild ? 'index, follow' : 'noindex, nofollow'} />
+    <meta property="og:title" content={`${title} — OSKA Wiki`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip-link" href="#ide-main">Skip to active content</a>
+
+    <div id="ide-shell" class="ide-shell">
+      <!-- 1. Clean Top Bar -->
+      <header class="ide-topbar" role="banner">
+        <div class="ide-topbar__left">
+          <button type="button" id="ide-sidebar-toggle" class="ide-btn ide-btn--icon" aria-label="Toggle navigation sidebar" title="Toggle navigation sidebar" set:html={ICONS.sidebarLeft} />
+          <button type="button" id="ide-brand-btn" class="ide-brand" title="OSKA Wiki — Activity Feed">
+            <Fragment set:html={ICONS.logo} />
+            <span>OSKA Wiki</span>
+          </button>
+        </div>
+
+        <div class="ide-topbar__center">
+          <button type="button" id="ide-search-btn" class="ide-search-trigger" aria-label="Search projects and commands (Ctrl+K)">
+            <span style="display:inline-flex;align-items:center;gap:7px;overflow:hidden;text-overflow:ellipsis;">
+              <Fragment set:html={ICONS.search} />
+              <span>Search projects, docs, commands…</span>
+            </span>
+            <span class="ide-kbd hide-mobile">Ctrl K</span>
+          </button>
+        </div>
+
+        <div class="ide-topbar__right">
+          <button type="button" id="ide-quick-tasks-btn" class="ide-btn ide-btn--bordered ide-qt-trigger" aria-label="Toggle Quick Tasks drawer" title="Quick Tasks (Google Tasks drawer)">
+            <Fragment set:html={ICONS.checkSquare} />
+            <span class="hide-mobile">Tasks</span>
+            <span id="ide-qt-badge" class="ide-qt-badge mono">0</span>
+          </button>
+          <button type="button" id="ide-auth-btn" class="ide-btn ide-btn--bordered" aria-label="Account sign in or profile" title="Sign in / Account">Sign in</button>
+          <a
+            href="https://github.com/ZenOska/info-website"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ide-btn ide-btn--icon"
+            aria-label="Open ZenOska/info-website on GitHub"
+            title="GitHub Repository (ZenOska/info-website)"
+            set:html={ICONS.github}
+          />
+          <button type="button" id="ide-theme-btn" class="ide-btn ide-btn--icon" aria-label="Toggle light or dark theme" title="Toggle theme" set:html={ICONS.sun} />
+          <button type="button" id="ide-inspector-toggle" class="ide-btn ide-btn--icon" aria-label="Toggle right sections and metadata panel" title="Toggle Sections & Metadata panel" set:html={ICONS.sidebarRight} />
+        </div>
+      </header>
+
+      <!-- 2. Chrome-Style Horizontal Tab Bar with Collapsible Groups -->
+      <div class="ide-tabbar" role="navigation" aria-label="Open workspace tabs">
+        <div id="ide-tabs-scroll" class="ide-tabs-scroll" role="tablist"></div>
+        <div class="ide-tabbar__actions">
+          <button type="button" id="ide-reopen-tab-btn" class="ide-btn ide-btn--icon" aria-label="Reopen closed tab (Ctrl+Shift+T)" title="Reopen closed tab (Ctrl+Shift+T)" set:html={ICONS.plus} />
+          <button type="button" id="ide-refresh-tab-btn" class="ide-btn ide-btn--icon" aria-label="Refresh active tab" title="Refresh active tab" set:html={ICONS.refresh} />
+        </div>
+      </div>
+
+      <!-- 3–5. Left Sidebar | Spacious Main Reading Column | Right Sections-Top + Metadata-Below -->
+      <div id="ide-body" class="ide-body">
+        <aside class="ide-sidebar" aria-label="Global project navigation">
+          <div class="ide-sidebar__filter">
+            <input id="ide-sidebar-filter" type="search" class="ide-input" placeholder="Filter projects…" aria-label="Filter sidebar projects" />
+            <button type="button" id="ide-new-group-btn" class="ide-btn ide-btn--icon ide-btn--bordered" aria-label="Create new sidebar group" title="New group / header" set:html={ICONS.folderPlus} />
+            <button type="button" id="ide-manage-groups-btn" class="ide-btn ide-btn--icon ide-btn--bordered" aria-label="Manage sidebar groups and hidden projects" title="Manage groups, headers & hidden projects" set:html={ICONS.sliders} />
+          </div>
+          <nav id="ide-sidebar-nav" class="ide-sidebar__scroll"></nav>
+        </aside>
+
+        <main id="ide-main" class="ide-main" tabindex="-1">
+          <noscript>
+            <div class="doc-container">
+              <h1>{title} — OSKA Wiki</h1>
+              <p>{description}</p>
+            </div>
+          </noscript>
+          <slot />
+        </main>
+
+        <aside id="ide-inspector" class="ide-inspector" aria-label="Sections and metadata"></aside>
+      </div>
+    </div>
+
+    <!-- Gmail/Calendar-Style Floating Quick Tasks Drawer -->
+    <aside id="quick-tasks-drawer" class="qt-drawer" aria-label="Quick Tasks" hidden></aside>
+
+    <!-- Floating Toast Notifications -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Chrome-style & Sidebar Right-Click Context Menu -->
+    <div id="ctx-menu" class="ctx-menu" role="menu" hidden></div>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div id="palette-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Search and command palette" hidden>
+      <div class="palette-modal palette-modal--cmd">
+        <div class="palette-input-wrap">
+          <span class="palette-input-icon"><Fragment set:html={ICONS.search} /></span>
+          <input id="palette-input" type="search" class="palette-input" placeholder="Search projects, groups, docs, or actions…" autocomplete="off" />
+          <span class="ide-kbd">Esc</span>
+        </div>
+        <div id="palette-results" class="palette-results"></div>
+        <div class="palette-footer">
+          <span><kbd class="ide-kbd">↑↓</kbd> navigate · <kbd class="ide-kbd">↵</kbd> open</span>
+          <span><kbd class="ide-kbd">Ctrl K</kbd> palette</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Edit & GitHub PR Modal -->
+    <div id="edit-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Edit project metadata" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(580px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Edit Project Metadata</h2>
+            <p class="modal-subtitle">Update display name, sidebar group, status, and summary. Changes sync immediately.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="edit-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="edit-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="projectId" />
+            <div class="form-grid">
+              <div class="form-field"><label>Display Name</label><input class="ide-input" name="displayName" maxlength="80" /></div>
+              <div class="form-field"><label>Sidebar Group</label><select class="ide-select" name="groupId" id="edit-project-group-select"></select></div>
+            </div>
+            <div class="form-field"><label>Summary</label><textarea class="ide-textarea" name="summary" rows="3"></textarea></div>
+            <div class="form-grid">
+              <div class="form-field"><label>Owner</label><input class="ide-input" name="owner" /></div>
+              <div class="form-field"><label>Priority</label><input class="ide-input" name="priority" /></div>
+              <div class="form-field"><label>Status</label><select class="ide-select" name="status"><option value="idea">Idea</option><option value="research">Research</option><option value="planned">Planned</option><option value="active">Active</option><option value="paused">Paused</option><option value="blocked">Blocked</option><option value="maintenance">Maintenance</option><option value="complete">Complete</option><option value="archived">Archived</option></select></div>
+              <div class="form-field"><label>Stage</label><input class="ide-input" name="stage" /></div>
+            </div>
+            <div id="edit-status" class="modal-feedback"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="edit-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="submit" class="ide-btn ide-btn--bordered">Save Locally</button>
+              <button type="button" id="edit-server-btn" class="ide-btn ide-btn--bordered">Save to Server</button>
+              <button type="button" id="edit-pr-btn" class="ide-btn ide-btn--primary">Commit &amp; Open PR</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sign-In / Forced Password Reset Modal -->
+    <div id="auth-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Account authentication" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(440px,calc(100vw - 24px));">
+        <div id="auth-modal-content" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- OSS Triage Skill: Create Issue Modal -->
+    <div id="issue-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Create GitHub issue" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(680px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">New GitHub Issue</h2>
+            <p class="modal-subtitle">Pre-formatted with OSS Triage Skill sections and labels.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="issue-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="issue-form" class="modal-form">
+          <div class="modal-body">
+            <div class="form-field"><label>Title (imperative / conventional)</label><input class="ide-input" name="title" required maxlength="200" placeholder="docs(project): clarify architecture or missing verification" /></div>
+            <div class="form-grid">
+              <div class="form-field"><label>Type Label</label><select class="ide-select" name="typeLabel"><option value="type:documentation">type:documentation</option><option value="type:feature">type:feature</option><option value="type:bug">type:bug</option><option value="type:task">type:task</option><option value="type:security">type:security</option></select></div>
+              <div class="form-field"><label>Priority Label</label><select class="ide-select" name="priorityLabel"><option value="priority:P2-medium">priority:P2-medium</option><option value="priority:P1-high">priority:P1-high</option><option value="priority:P3-low">priority:P3-low</option><option value="priority:P0-critical">priority:P0-critical</option></select></div>
+            </div>
+            <div class="form-field"><label>Body</label><textarea class="ide-textarea mono" name="body" rows="10" required style="font-size:11.5px;"></textarea></div>
+            <div id="issue-status" class="modal-feedback"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="issue-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="button" id="issue-copy-btn" class="ide-btn ide-btn--bordered">Copy Markdown</button>
+              <button type="submit" id="issue-submit-btn" class="ide-btn ide-btn--primary">Submit Issue to GitHub</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Upload Research Paper Modal -->
+    <div id="paper-upload-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Upload research paper" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(640px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Upload Research Paper</h2>
+            <p class="modal-subtitle">Accepts <code>.pdf</code> (≤ 25 MB) or <code>.md</code>/<code>.txt</code> (≤ 5 MB). Saved under <code>papers/&lt;project-id&gt;/</code>.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="paper-upload-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="paper-upload-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="projectId" />
+            <div class="form-field">
+              <label for="paper-file-input">Paper File (.pdf, .md, .markdown, .txt)</label>
+              <input id="paper-file-input" class="ide-input" type="file" name="file" accept=".pdf,.md,.markdown,.txt,application/pdf,text/markdown,text/plain" required style="padding-top:4px;height:36px;" />
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label>Paper Title (optional — auto-detected)</label><input class="ide-input" name="title" placeholder="Leave blank to extract from file" maxlength="220" /></div>
+              <div class="form-field"><label>Authors / Affiliation (optional)</label><input class="ide-input" name="authors" placeholder="e.g. OSKA Research Group" maxlength="220" /></div>
+            </div>
+            <div class="form-field"><label>Keywords (optional, comma-separated)</label><input class="ide-input" name="keywords" placeholder="e.g. Systems Architecture, Distributed Agents, RAG" /></div>
+            <div class="form-field"><label>Abstract Override (optional)</label><textarea class="ide-textarea" name="abstract" rows="3" placeholder="Optional summary or abstract override…"></textarea></div>
+            <details class="provenance-footer" style="margin-top:0;">
+              <summary>Optional: Paste formatted Markdown body (useful for scanned PDFs)</summary>
+              <div class="provenance-footer__body">
+                <textarea class="ide-textarea mono" name="companionMarkdown" rows="5" style="width:100%;font-size:11.5px;" placeholder="## 1. Introduction&#10;Paste formatted Markdown sections if the PDF is image-only…"></textarea>
+              </div>
+            </details>
+            <div id="paper-upload-status" class="modal-feedback"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="paper-upload-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="submit" id="paper-upload-submit-btn" class="ide-btn ide-btn--primary">Upload &amp; Format Paper</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create / Edit Sidebar Group Modal -->
+    <div id="group-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Create or edit sidebar group" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(520px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 id="group-editor-title" class="modal-title">Create Sidebar Group</h2>
+            <p class="modal-subtitle">Organize projects under custom headers, icons, and pinned sections.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="group-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="group-editor-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="editingGroupId" />
+            <div class="form-field"><label>Header Name</label><input class="ide-input" name="label" required maxlength="60" placeholder="e.g. Core, Anex, Research Labs" /></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Icon</label>
+                <select class="ide-select" name="icon">
+                  <option value="folder">Folder</option>
+                  <option value="star">Star (Core)</option>
+                  <option value="layers">Layers (Anex)</option>
+                  <option value="play">Play (Media)</option>
+                  <option value="box">Box (Module)</option>
+                  <option value="flask">Flask (Research)</option>
+                  <option value="shield">Shield (Ops)</option>
+                  <option value="bookmark">Bookmark</option>
+                </select>
+              </div>
+              <div class="form-field" style="justify-content:center;gap:8px;padding-top:16px;">
+                <label class="ide-check"><input type="checkbox" name="pinned" /><span>Pin near top</span></label>
+                <label class="ide-check"><input type="checkbox" name="collapsedByDefault" /><span>Collapsed by default</span></label>
+              </div>
+            </div>
+            <div class="form-field"><label>Description (optional)</label><textarea class="ide-textarea" name="description" rows="2" maxlength="280" placeholder="Short description shown on the group tab…"></textarea></div>
+            <div id="group-editor-status" class="modal-feedback modal-feedback--err"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="group-editor-delete-btn" class="ide-btn ide-btn--bordered ide-btn--danger" hidden>Delete Group…</button>
+            <div class="modal-footer__right">
+              <button type="button" id="group-editor-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+              <button type="submit" id="group-editor-save-btn" class="ide-btn ide-btn--primary">Save Group</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Manage Sidebar Groups, Headers & Hidden Projects Modal -->
+    <div id="taxonomy-manager-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Manage sidebar groups and hidden projects" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(700px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Manage Groups, Pinned &amp; Hidden Projects</h2>
+            <p class="modal-subtitle">Create, rename, reorder, or delete groups, manage pinned items, and restore hidden projects.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" id="tax-mgr-new-btn" class="ide-btn ide-btn--primary">+ New Group</button>
+            <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="taxonomy-manager-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+          </div>
+        </div>
+        <div id="taxonomy-manager-content" class="modal-body modal-body--scroll"></div>
+        <div class="modal-footer">
+          <button type="button" id="tax-mgr-reset-btn" class="ide-btn ide-btn--ghost">Reset to Default Layout</button>
+          <div class="modal-footer__right">
+            <button type="button" id="tax-mgr-close-btn" class="ide-btn ide-btn--primary">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Resource, Skill, or Research Paper Ref Modal -->
+    <div id="resource-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Add or edit resource" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(660px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 id="res-editor-title" class="modal-title">Add Resource</h2>
+            <p class="modal-subtitle">File under any category (Skills, Research Papers &amp; Refs, Tools, Specs, or custom) and connect across projects, notes, and references.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="resource-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="resource-editor-form" class="modal-form">
+          <div class="modal-body modal-body--scroll">
+            <input type="hidden" name="editingItemId" />
+            <div class="form-grid">
+              <div class="form-field"><label>Title / Paper / Skill Name</label><input class="ide-input" name="title" required maxlength="160" placeholder="e.g. Attention Is All You Need, emilkowalski/skills" /></div>
+              <div class="form-field"><label>URL (arXiv, GitHub, Docs, DOI)</label><input class="ide-input" name="url" type="url" required placeholder="https://arxiv.org/abs/… or https://github.com/…" /></div>
+            </div>
+            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+              <div class="form-field">
+                <label>Category</label>
+                <select class="ide-select" name="categoryId" id="res-editor-category-select"></select>
+              </div>
+              <div class="form-field">
+                <label>Group / Collection</label>
+                <select class="ide-select" name="groupId" id="res-editor-group-select"></select>
+              </div>
+              <div class="form-field">
+                <label>Item Type</label>
+                <select class="ide-select" name="kind">
+                  <option value="skill">Agent Skill</option>
+                  <option value="paper">Research Paper Ref</option>
+                  <option value="repo">Repository / Tool</option>
+                  <option value="spec">Spec / Docs</option>
+                  <option value="design">Design</option>
+                  <option value="dataset">Dataset</option>
+                  <option value="demo">Demo</option>
+                  <option value="link">Link</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid" style="grid-template-columns:2fr 1fr 1.5fr;">
+              <div class="form-field"><label>Authors (for Paper Refs, optional)</label><input class="ide-input" name="authors" maxlength="180" placeholder="e.g. Vaswani et al." /></div>
+              <div class="form-field"><label>Year</label><input class="ide-input mono" name="year" maxlength="16" placeholder="e.g. 2024" /></div>
+              <div class="form-field"><label>Venue / arXiv / DOI</label><input class="ide-input" name="venue" maxlength="140" placeholder="e.g. NeurIPS · arXiv:2305.18290" /></div>
+            </div>
+            <div class="form-field"><label>Short Description / Takeaway</label><textarea class="ide-textarea" name="description" rows="2" maxlength="420" placeholder="Why this resource or paper matters for OSKA…"></textarea></div>
+            <div class="form-grid">
+              <div class="form-field"><label>Usage Command / Citation (copyable)</label><input class="ide-input mono" name="usageNote" maxlength="260" placeholder="npx skills@latest add … or Author (Year) citation" /></div>
+              <div class="form-field"><label>Topics / Tags (comma-separated)</label><input class="ide-input" name="tags" placeholder="e.g. rag, alignment, anti-slop, mcp" /></div>
+            </div>
+            <div class="form-field">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <label>Connect to OSKA Wiki Projects</label>
+                <input id="res-proj-picker-filter" type="search" class="ide-input" style="height:26px;width:180px;font-size:12px;" placeholder="Filter projects…" />
+              </div>
+              <div id="res-proj-picker-list" class="res-proj-picker"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Connect to Pages / Notes</label>
+                <div id="res-pages-picker-list" class="res-proj-picker" style="max-height:110px;grid-template-columns:1fr;"></div>
+              </div>
+              <div class="form-field">
+                <label>Connect to Other Resources / Papers</label>
+                <div id="res-related-picker-list" class="res-proj-picker" style="max-height:110px;grid-template-columns:1fr;"></div>
+              </div>
+            </div>
+            <label class="ide-check"><input type="checkbox" name="starred" /><span>Mark as Starred / Favorite</span></label>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="res-editor-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="submit" class="ide-btn ide-btn--primary">Save Resource</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create / Edit Resource Category Modal -->
+    <div id="res-cat-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Create or edit resource category" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(460px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 id="res-cat-editor-title" class="modal-title">New Resource Category</h2>
+            <p class="modal-subtitle">Top-level category tab in Resources (e.g. Skills, Research Papers &amp; Refs, Tools, Benchmarks).</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="res-cat-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="res-cat-editor-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="editingCategoryId" />
+            <div class="form-field"><label>Category Name</label><input class="ide-input" name="name" required maxlength="60" placeholder="e.g. Research Papers & Refs, Prompts, Benchmarks" /></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Accent Color</label>
+                <select class="ide-select" name="color">
+                  <option value="purple">Purple</option>
+                  <option value="amber">Amber</option>
+                  <option value="blue">Blue</option>
+                  <option value="green">Green</option>
+                  <option value="red">Red</option>
+                  <option value="gray">Neutral</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Icon</label>
+                <select class="ide-select" name="icon">
+                  <option value="bookmark">Bookmark</option>
+                  <option value="star">Star</option>
+                  <option value="flask">Flask</option>
+                  <option value="box">Box</option>
+                  <option value="layers">Layers</option>
+                  <option value="shield">Shield</option>
+                  <option value="folder">Folder</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field"><label>Description (optional)</label><textarea class="ide-textarea" name="description" rows="2" maxlength="220"></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="res-cat-delete-btn" class="ide-btn ide-btn--bordered ide-btn--danger" hidden>Delete Category</button>
+            <div class="modal-footer__right">
+              <button type="button" id="res-cat-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+              <button type="submit" class="ide-btn ide-btn--primary">Save Category</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create / Edit Resource Group Modal -->
+    <div id="res-group-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Create or edit resource group" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(480px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 id="res-grp-editor-title" class="modal-title">New Resource Group</h2>
+            <p class="modal-subtitle">Sub-collection inside a resource category.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="res-group-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="res-group-editor-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="editingGroupId" />
+            <div class="form-grid">
+              <div class="form-field"><label>Group Name</label><input class="ide-input" name="name" required maxlength="60" placeholder="e.g. Foundational Papers, Design Skills" /></div>
+              <div class="form-field"><label>Parent Category</label><select class="ide-select" name="categoryId" id="res-grp-cat-select"></select></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Accent Color</label>
+                <select class="ide-select" name="color">
+                  <option value="blue">Blue</option>
+                  <option value="purple">Purple</option>
+                  <option value="green">Green</option>
+                  <option value="amber">Amber</option>
+                  <option value="red">Red</option>
+                  <option value="gray">Neutral</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Icon</label>
+                <select class="ide-select" name="icon">
+                  <option value="bookmark">Bookmark</option>
+                  <option value="star">Star</option>
+                  <option value="flask">Flask</option>
+                  <option value="shield">Shield</option>
+                  <option value="layers">Layers</option>
+                  <option value="folder">Folder</option>
+                  <option value="box">Box</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field"><label>Description (optional)</label><textarea class="ide-textarea" name="description" rows="2" maxlength="220"></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="res-grp-delete-btn" class="ide-btn ide-btn--bordered ide-btn--danger" hidden>Delete Group</button>
+            <div class="modal-footer__right">
+              <button type="button" id="res-grp-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+              <button type="submit" class="ide-btn ide-btn--primary">Save Group</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Import from GitHub Stars Modal -->
+    <div id="gh-stars-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Import from GitHub Stars" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(720px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Import from GitHub Stars</h2>
+            <p class="modal-subtitle">Browse your starred repositories and file skills or tools straight into a Resource Group with optional OSKA Project links.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="gh-stars-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <div class="modal-body modal-body--scroll">
+          <div class="form-grid" style="margin-bottom:4px;">
+            <div class="form-field"><label>Target Group</label><select class="ide-select" id="gh-stars-target-group"></select></div>
+            <div class="form-field"><label>Auto-Link Project (optional)</label><select class="ide-select" id="gh-stars-target-project"></select></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="search" id="gh-stars-search" class="ide-input" style="flex:1;min-width:200px;" placeholder="Filter starred repos (e.g. skill, design, security, mcp)…" />
+            <label class="ide-check"><input type="checkbox" id="gh-stars-skills-only" /><span>Skills only</span></label>
+          </div>
+          <div id="gh-stars-list" class="tax-list" style="margin-top:6px;"></div>
+        </div>
+        <div class="modal-footer">
+          <span id="gh-stars-count" style="font-size:12px;color:var(--text-muted);"></span>
+          <div class="modal-footer__right">
+            <button type="button" id="gh-stars-close-btn" class="ide-btn ide-btn--primary">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Task Details Modal -->
+    <div id="task-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Edit task" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(540px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Edit Task</h2>
+            <p class="modal-subtitle">Update details, due date, list, assignee, or linked OSKA Wiki project.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="task-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="task-editor-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="taskId" />
+            <div class="form-field"><label>Task Title</label><input class="ide-input" name="title" required maxlength="220" /></div>
+            <div class="form-field"><label>Notes</label><textarea class="ide-textarea" name="notes" rows="3" maxlength="2000" placeholder="Details, context, links…"></textarea></div>
+            <div class="form-grid">
+              <div class="form-field"><label>List</label><select class="ide-select" name="listId" id="task-edit-list-select"></select></div>
+              <div class="form-field"><label>Linked OSKA Project</label><select class="ide-select" name="projectId" id="task-edit-project-select"></select></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label>Due Date</label><input class="ide-input" type="date" name="dueDate" /></div>
+              <div class="form-field">
+                <label>Priority</label>
+                <select class="ide-select" name="priority">
+                  <option value="none">None</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="form-field"><label>Assignee</label><select class="ide-select" name="assignee" id="task-edit-assignee-select"></select></div>
+            </div>
+            <label class="ide-check"><input type="checkbox" name="starred" /><span>Starred (high focus)</span></label>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="task-editor-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="submit" class="ide-btn ide-btn--primary">Save Task</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create / Edit Task List Modal -->
+    <div id="task-list-editor-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Create or edit task list" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(440px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 id="task-list-editor-title" class="modal-title">New Task List</h2>
+            <p class="modal-subtitle">Organize tasks by sprint, discipline, or personal focus.</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="task-list-editor-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="task-list-editor-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" name="editingListId" />
+            <div class="form-field"><label>List Name</label><input class="ide-input" name="name" required maxlength="60" placeholder="e.g. Sprint 14, Research Queue" /></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Color</label>
+                <select class="ide-select" name="color">
+                  <option value="blue">Blue</option>
+                  <option value="purple">Purple</option>
+                  <option value="green">Green</option>
+                  <option value="amber">Amber</option>
+                  <option value="red">Red</option>
+                  <option value="gray">Neutral</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Visibility</label>
+                <select class="ide-select" name="visibility">
+                  <option value="team">Team shared</option>
+                  <option value="personal">Personal</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="task-list-delete-btn" class="ide-btn ide-btn--bordered ide-btn--danger" hidden>Delete List</button>
+            <div class="modal-footer__right">
+              <button type="button" id="task-list-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+              <button type="submit" class="ide-btn ide-btn--primary">Save List</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ bundleJson: JSON.stringify(bundle) }}>
+      window.__IDE_BUNDLE__ = JSON.parse(bundleJson);
+    </script>
+
+    <script>
+      import { bootIdeApp } from '../lib/ide-app';
+      import type { IdeBundle } from '../lib/ide-types';
+      bootIdeApp((window as unknown as { __IDE_BUNDLE__: IdeBundle }).__IDE_BUNDLE__);
+    </script>
+  </body>
+</html>
