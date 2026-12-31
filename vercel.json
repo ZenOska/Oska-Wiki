@@ -4,6 +4,12 @@
   "installCommand": "pnpm install",
   "buildCommand": "BUILD_VISIBILITY=\"${BUILD_VISIBILITY:-public}\" pnpm build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.mjs": {
+      "includeFiles": "{src/data/**,server/feed.mjs}",
+      "maxDuration": 30
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

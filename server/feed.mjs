@@ -450,10 +450,10 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
     return out;
   }
 
-  function buildTrackerPayload({ publicOnly = false, viewerId = null, viewerRole = 'guest' } = {}) {
+  function buildTrackerPayload({ publicOnly = false, viewerId = null, viewerRole = 'guest', trackerOverride = null } = {}) {
     const { bundle, repoMap } = loadRepoMap();
     const { team, byHandle } = loadPrincipals();
-    const cache = safeJson(resolvedTrackerPath, { retrievedAt: null, source: 'none', reposScanned: 0, repos: [] });
+    const cache = trackerOverride || safeJson(resolvedTrackerPath, { retrievedAt: null, source: 'none', reposScanned: 0, repos: [] });
     const nowMs = Date.now();
 
     const mapRbacId = (login) => {
@@ -980,9 +980,9 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
     return events;
   }
 
-  function buildFeedPayload({ publicOnly = false, viewerId = null, viewerRole = 'guest' } = {}) {
+  function buildFeedPayload({ publicOnly = false, viewerId = null, viewerRole = 'guest', eventsOverride = null, trackerOverride = null } = {}) {
     const { bundle, repoMap } = loadRepoMap();
-    const cache = safeJson(cachePath, { retrievedAt: null, events: [] });
+    const cache = eventsOverride || safeJson(cachePath, { retrievedAt: null, events: [] });
     const liveEvents = (cache.events || []).map((ev) => {
       const mapped = repoMap.get(String(ev.repo || '').toLowerCase());
       return mapped
@@ -1071,7 +1071,7 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
       .slice(0, 10);
 
     const latestHighlight = combined.find((e) => ['pr_merged', 'push', 'release', 'pr_opened'].includes(e.kind)) || combined[0] || null;
-    const tracker = buildTrackerPayload({ publicOnly, viewerId, viewerRole });
+    const tracker = buildTrackerPayload({ publicOnly, viewerId, viewerRole, trackerOverride });
 
     return {
       generatedAt: new Date().toISOString(),
@@ -1096,7 +1096,7 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
     };
   }
 
-  async function refreshTrackerData({ token = '' } = {}) {
+  async function refreshTrackerData({ token = '', persist = true } = {}) {
     const { bundle } = loadRepoMap();
     const repoNames = getTrackedRepoNames(bundle);
     const BATCH_SIZE = 8;
@@ -1154,23 +1154,28 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
       }
     }
 
-    if (collected.length > 0) {
-      writeAtomic(resolvedTrackerPath, {
-        retrievedAt: new Date().toISOString(),
-        source: token ? 'github-graphql-token' : 'gh-cli-graphql',
-        reposScanned: repoNames.length,
-        repos: collected,
-      });
+    const trackerCache = collected.length > 0
+      ? {
+          retrievedAt: new Date().toISOString(),
+          source: token ? 'github-graphql-token' : 'gh-cli-graphql',
+          reposScanned: repoNames.length,
+          repos: collected,
+        }
+      : null;
+
+    if (persist && trackerCache) {
+      writeAtomic(resolvedTrackerPath, trackerCache);
     }
     return {
       reposScanned: repoNames.length,
       reposCollected: collected.length,
       succeededBatches,
       retrievedAt: new Date().toISOString(),
+      trackerCache,
     };
   }
 
-  async function refreshLiveEvents({ token = '' } = {}) {
+  async function refreshLiveEvents({ token = '', persist = true } = {}) {
     const { repoMap } = loadRepoMap();
     const rawLists = await Promise.all(LIVE_ENDPOINTS.map((ep) => fetchEndpointEvents(ep, token)));
     const seen = new Set();
@@ -1184,22 +1189,27 @@ export function createFeedService({ rootDir, bundlePath, cachePath, trackerCache
       }
     }
     normalized.sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
-    if (normalized.length > 0) {
-      writeAtomic(cachePath, {
-        retrievedAt: new Date().toISOString(),
-        source: token ? 'github-rest-token' : 'gh-cli',
-        events: normalized,
-      });
+    const eventsCache = normalized.length > 0
+      ? {
+          retrievedAt: new Date().toISOString(),
+          source: token ? 'github-rest-token' : 'gh-cli',
+          events: normalized,
+        }
+      : null;
+    if (persist && eventsCache) {
+      writeAtomic(cachePath, eventsCache);
     }
-    let trackerMeta = { reposCollected: 0, reposScanned: 0 };
+    let trackerMeta = { reposCollected: 0, reposScanned: 0, trackerCache: null };
     try {
-      trackerMeta = await refreshTrackerData({ token });
+      trackerMeta = await refreshTrackerData({ token, persist });
     } catch {}
     return {
       fetched: normalized.length,
       trackerRepos: trackerMeta.reposCollected,
       trackerScanned: trackerMeta.reposScanned,
       retrievedAt: new Date().toISOString(),
+      eventsCache,
+      trackerCache: trackerMeta.trackerCache,
     };
   }
 
