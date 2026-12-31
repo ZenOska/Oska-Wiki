@@ -1,5 +1,5 @@
 ---
-title: 'Sign in — OSKA Wiki'
+import { ICONS } from '../lib/ide-icons';
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -133,16 +133,15 @@ title: 'Sign in — OSKA Wiki'
       .brand-lockup {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         margin-bottom: 24px;
+        color: var(--hero-text);
       }
-      .brand-logo {
-        width: 34px;
-        height: 34px;
+      .brand-lockup svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
       }
-      .brand-logo--light { display: none; }
-      html[data-theme="light"] .brand-logo--dark { display: none; }
-      html[data-theme="light"] .brand-logo--light { display: block; }
       .brand-name {
         font-size: 17px;
         font-weight: 650;
@@ -316,8 +315,7 @@ title: 'Sign in — OSKA Wiki'
     <main class="login-stage">
       <section class="hero-copy" aria-label="OSKA Wiki introduction">
         <div class="brand-lockup">
-          <img src="/oska-wiki-logo.svg" alt="" class="brand-logo brand-logo--dark" />
-          <img src="/oska-wiki-logo-light.svg" alt="" class="brand-logo brand-logo--light" />
+          <Fragment set:html={ICONS.logo} />
           <span class="brand-name">OSKA Wiki</span>
         </div>
         <h1 class="hero-title">Where our engineering memory lives.</h1>
