@@ -1,3 +1,4 @@
+import { handleAdminAudit, handleAdminUsers } from './_handlers/admin/lists.mjs';
 import teamOverview from './_handlers/admin/team-overview.mjs';
 import adminUsersReset from './_handlers/admin/users/reset.mjs';
 import adminUsersStatus from './_handlers/admin/users/status.mjs';
@@ -8,14 +9,18 @@ import authResetPassword from './_handlers/auth/reset-password.mjs';
 import feed from './_handlers/feed.mjs';
 import feedRefresh from './_handlers/feed/refresh.mjs';
 import feedTracker from './_handlers/feed/tracker.mjs';
+import githubEditPr from './_handlers/github/edit-pr.mjs';
+import githubIssue from './_handlers/github/issue.mjs';
 import githubPat from './_handlers/github/pat.mjs';
 import health from './_handlers/health.mjs';
 import pages from './_handlers/pages.mjs';
 import pageById from './_handlers/pages/[id].mjs';
 import customProjects from './_handlers/projects/custom.mjs';
+import { handleProjectEditsGet, handleProjectUpdatePut } from './_handlers/projects/edits.mjs';
 import resources from './_handlers/resources.mjs';
 import tasks from './_handlers/tasks.mjs';
 import taxonomy from './_handlers/taxonomy.mjs';
+import workspace from './_handlers/workspace.mjs';
 import { sendJson } from './_shared.mjs';
 
 const EXACT_ROUTES = {
@@ -28,7 +33,12 @@ const EXACT_ROUTES = {
   '/api/feed/tracker': feedTracker,
   '/api/feed/refresh': feedRefresh,
   '/api/github/pat': githubPat,
+  '/api/github/pat/verify': githubPat,
+  '/api/github/edit-pr': githubEditPr,
+  '/api/github/issue': githubIssue,
   '/api/admin/team-overview': teamOverview,
+  '/api/admin/users': handleAdminUsers,
+  '/api/admin/audit': handleAdminAudit,
   '/api/admin/users/reset': adminUsersReset,
   '/api/admin/users/status': adminUsersStatus,
   '/api/tasks': tasks,
@@ -36,6 +46,8 @@ const EXACT_ROUTES = {
   '/api/taxonomy': taxonomy,
   '/api/pages': pages,
   '/api/projects/custom': customProjects,
+  '/api/projects/edits': handleProjectEditsGet,
+  '/api/workspace': workspace,
 };
 
 export default async function handler(req, res) {
@@ -54,6 +66,11 @@ export default async function handler(req, res) {
   if (pageMatch) {
     req.query = { ...(req.query || {}), id: pageMatch[1] };
     return pageById(req, res);
+  }
+
+  const projMatch = /^\/api\/projects\/([^/]+)$/.exec(apiPath);
+  if (projMatch) {
+    return handleProjectUpdatePut(req, res, projMatch[1]);
   }
 
   return sendJson(res, 404, { error: `Unknown API route: ${apiPath}` });
