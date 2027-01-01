@@ -88,6 +88,7 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`;
         <aside class="ide-sidebar" aria-label="Global project navigation">
           <div class="ide-sidebar__filter">
             <input id="ide-sidebar-filter" type="search" class="ide-input" placeholder="Filter projects…" aria-label="Filter sidebar projects" />
+            <button type="button" id="ide-new-project-btn" class="ide-btn ide-btn--icon ide-btn--bordered" aria-label="Add new project" title="New project" set:html={ICONS.plus} />
             <button type="button" id="ide-new-group-btn" class="ide-btn ide-btn--icon ide-btn--bordered" aria-label="Create new sidebar group" title="New group / header" set:html={ICONS.folderPlus} />
             <button type="button" id="ide-manage-groups-btn" class="ide-btn ide-btn--icon ide-btn--bordered" aria-label="Manage sidebar groups and hidden projects" title="Manage groups, headers & hidden projects" set:html={ICONS.sliders} />
           </div>
@@ -533,6 +534,58 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`;
             <button type="button" id="gh-stars-close-btn" class="ide-btn ide-btn--primary">Done</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Create New Project Modal -->
+    <div id="new-project-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Add new project" hidden>
+      <div class="palette-modal modal-dialog" style="width:min(520px,calc(100vw - 24px));">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">New Project</h2>
+            <p class="modal-subtitle">Add a project live to OSKA Wiki (synced across the team via Neon Postgres).</p>
+          </div>
+          <button type="button" class="ide-btn ide-btn--icon modal-close-btn" data-modal-close="new-project-backdrop" aria-label="Close modal" set:html={ICONS.close} />
+        </div>
+        <form id="new-project-form" class="modal-form">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-field"><label>Project Name</label><input class="ide-input" name="name" required maxlength="80" placeholder="e.g. Zenith-Oska" /></div>
+              <div class="form-field"><label>Sidebar Group</label><select class="ide-select" name="category" id="new-project-group-select"></select></div>
+            </div>
+            <div class="form-field"><label>Summary</label><textarea class="ide-textarea" name="summary" rows="2" maxlength="500" placeholder="One-line purpose of the project…"></textarea></div>
+            <div class="form-field"><label>GitHub Repository URL (optional)</label><input class="ide-input" name="repoUrl" type="url" placeholder="https://github.com/ZenOska/..." /></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Status</label>
+                <select class="ide-select" name="status">
+                  <option value="idea">Idea</option>
+                  <option value="research">Research</option>
+                  <option value="planned">Planned</option>
+                  <option value="active" selected>Active</option>
+                  <option value="paused">Paused</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Visibility</label>
+                <select class="ide-select" name="visibility">
+                  <option value="private" selected>Private / Team</option>
+                  <option value="public">Public</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label>Owner</label><input class="ide-input" name="owner" placeholder="@inkesk" maxlength="80" /></div>
+              <div class="form-field"><label>Primary Language</label><input class="ide-input" name="language" placeholder="TypeScript / Python" maxlength="40" /></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="new-project-cancel-btn" class="ide-btn ide-btn--ghost">Cancel</button>
+            <div class="modal-footer__right">
+              <button type="submit" id="new-project-submit-btn" class="ide-btn ide-btn--primary">Create Project</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
 

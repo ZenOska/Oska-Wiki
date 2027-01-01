@@ -12,6 +12,7 @@ import githubPat from './_handlers/github/pat.mjs';
 import health from './_handlers/health.mjs';
 import pages from './_handlers/pages.mjs';
 import pageById from './_handlers/pages/[id].mjs';
+import customProjects from './_handlers/projects/custom.mjs';
 import resources from './_handlers/resources.mjs';
 import tasks from './_handlers/tasks.mjs';
 import taxonomy from './_handlers/taxonomy.mjs';
@@ -34,6 +35,7 @@ const EXACT_ROUTES = {
   '/api/resources': resources,
   '/api/taxonomy': taxonomy,
   '/api/pages': pages,
+  '/api/projects/custom': customProjects,
 };
 
 export default async function handler(req, res) {

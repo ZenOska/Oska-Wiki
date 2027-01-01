@@ -2042,13 +2042,28 @@ export function bootIdeApp(bundle: IdeBundle) {
 
   async function hydrateFromServer() {
     try {
-      const [editsRes, taxRes, resLibRes, tasksRes, pagesRes] = await Promise.all([
+      const [editsRes, taxRes, resLibRes, tasksRes, pagesRes, customRes] = await Promise.all([
         fetch('/api/projects/edits').catch(() => null),
         fetch('/api/taxonomy').catch(() => null),
         fetch('/api/resources').catch(() => null),
         fetch('/api/tasks').catch(() => null),
         fetch('/api/pages').catch(() => null),
+        fetch('/api/projects/custom').catch(() => null),
       ]);
+      if (customRes && customRes.ok) {
+        const { projects: customList } = await customRes.json();
+        if (Array.isArray(customList)) {
+          const existingIds = new Set(bundle.projects.map((p) => p.id));
+          for (const cp of customList) {
+            if (cp && cp.id && !existingIds.has(cp.id)) {
+              bundle.projects.push(cp);
+              existingIds.add(cp.id);
+              detailCache.set(cp.id, cp);
+              detailStatus.set(cp.id, 'loaded');
+            }
+          }
+        }
+      }
       if (editsRes && editsRes.ok) {
         const { edits } = await editsRes.json();
         if (edits && typeof edits === 'object') {
@@ -4844,6 +4859,7 @@ export function bootIdeApp(bundle: IdeBundle) {
       });
       closeActiveSelect(false);
       elTaskEditorBackdrop.hidden = true;
+      if (elNewProjectBackdrop) elNewProjectBackdrop.hidden = true;
       commitTasksChange();
       showToast('Task created & synced with team');
       return;
@@ -4865,6 +4881,73 @@ export function bootIdeApp(bundle: IdeBundle) {
     elTaskEditorBackdrop.hidden = true;
     commitTasksChange();
     showToast('Task updated');
+  });
+
+  const elNewProjectBackdrop = document.getElementById('new-project-backdrop');
+  const elNewProjectForm = document.getElementById('new-project-form') as HTMLFormElement | null;
+  document.getElementById('ide-new-project-btn')?.addEventListener('click', () => {
+    if (!elNewProjectBackdrop || !elNewProjectForm) return;
+    elNewProjectForm.reset();
+    const grpSel = document.getElementById('new-project-group-select') as HTMLSelectElement | null;
+    if (grpSel) {
+      grpSel.innerHTML = state.taxonomy.groups.map((g) => `<option value="${esc(g.id)}">${esc(groupDisplayText(g))}</option>`).join('');
+      enhanceSelects(elNewProjectForm);
+      syncCustomSelect(grpSel);
+    }
+    elNewProjectBackdrop.hidden = false;
+    (elNewProjectForm.elements.namedItem('name') as HTMLInputElement | null)?.focus();
+  });
+  elNewProjectBackdrop?.addEventListener('click', (e) => {
+    if (e.target === elNewProjectBackdrop) { closeActiveSelect(false); elNewProjectBackdrop.hidden = true; }
+  });
+  document.getElementById('new-project-cancel-btn')?.addEventListener('click', () => {
+    closeActiveSelect(false);
+    if (elNewProjectBackdrop) elNewProjectBackdrop.hidden = true;
+  });
+  elNewProjectForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(elNewProjectForm);
+    const name = String(fd.get('name') || '').trim();
+    if (!name) return;
+    const category = String(fd.get('category') || state.taxonomy.groups[0]?.id || 'independent');
+    const summary = String(fd.get('summary') || '').trim();
+    const repoUrl = String(fd.get('repoUrl') || '').trim();
+    const status = String(fd.get('status') || 'active');
+    const visibility = String(fd.get('visibility') || 'private');
+    const owner = String(fd.get('owner') || '').trim();
+    const language = String(fd.get('language') || '').trim();
+    const submitBtn = document.getElementById('new-project-submit-btn') as HTMLButtonElement | null;
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const r = await fetch('/api/projects/custom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+        body: JSON.stringify({ name, category, summary, repoUrl, status, visibility, owner, language }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.project) {
+        showToast(d.error || `Failed to create project (${r.status})`);
+        return;
+      }
+      const p = d.project as IdeProject;
+      if (!bundle.projects.some((x) => x.id === p.id)) bundle.projects.push(p);
+      detailCache.set(p.id, p as any);
+      detailStatus.set(p.id, 'loaded');
+      const grp = state.taxonomy.groups.find((g) => g.id === category);
+      if (grp && !grp.projectIds.includes(p.id)) {
+        grp.projectIds.unshift(p.id);
+        syncTaxonomyToServer();
+      }
+      closeActiveSelect(false);
+      if (elNewProjectBackdrop) elNewProjectBackdrop.hidden = true;
+      renderSidebar();
+      openOrActivate('project', { projectId: p.id, projectSection: 'overview' });
+      showToast(`Created project "${p.name}"`);
+    } catch {
+      showToast('Failed to reach server to create project.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   elTaskListBackdrop.addEventListener('click', (e) => { if (e.target === elTaskListBackdrop) { closeActiveSelect(false); elTaskListBackdrop.hidden = true; } });
@@ -4938,6 +5021,7 @@ export function bootIdeApp(bundle: IdeBundle) {
       elResGroupBackdrop.hidden = true;
       elGhStarsBackdrop.hidden = true;
       elTaskEditorBackdrop.hidden = true;
+      if (elNewProjectBackdrop) elNewProjectBackdrop.hidden = true;
       elTaskListBackdrop.hidden = true;
       if (!authUser?.mustResetPasswordOnFirstLogin) elAuthBackdrop.hidden = true;
     }
