@@ -3592,6 +3592,50 @@ export function bootIdeApp(bundle: IdeBundle) {
     });
   }
 
+  let editInitialSig = '';
+  let lastCommittedPrSig = '';
+  let editPrInFlight = false;
+
+  function getEditFormSig(): string {
+    const fd = new FormData(elEditForm);
+    return [
+      String(fd.get('projectId') || ''),
+      String(fd.get('summary') || '').trim(),
+      String(fd.get('owner') || '').trim(),
+      String(fd.get('priority') || '').trim(),
+      String(fd.get('status') || '').trim(),
+      String(fd.get('stage') || '').trim(),
+    ].join('\u0000');
+  }
+
+  function syncEditPrButtonState() {
+    const prBtn = document.getElementById('edit-pr-btn') as HTMLButtonElement | null;
+    if (!prBtn) return;
+    if (editPrInFlight) {
+      prBtn.disabled = true;
+      prBtn.textContent = 'Opening PR…';
+      return;
+    }
+    const canAuth = Boolean(ghToken || serverGithubConfigured);
+    const sig = getEditFormSig();
+    if (!canAuth) {
+      prBtn.disabled = true;
+      prBtn.textContent = 'Commit & PR (Needs GitHub Auth)';
+      return;
+    }
+    if (lastCommittedPrSig && sig === lastCommittedPrSig) {
+      prBtn.disabled = true;
+      return;
+    }
+    const dirty = sig !== editInitialSig;
+    prBtn.disabled = !dirty;
+    prBtn.textContent = ghToken ? `Commit & Open PR (@${ghUser})` : 'Commit & Open PR (Server)';
+    prBtn.title = dirty ? 'Commit changes to a new branch and open a Pull Request' : 'Edit a field first to open a Pull Request';
+  }
+
+  elEditForm.addEventListener('input', () => syncEditPrButtonState());
+  elEditForm.addEventListener('change', () => syncEditPrButtonState());
+
   function openEditModal(projectId: string) {
     const p = getOrderedProjects(true).find((x) => x.id === projectId);
     if (!p) return;
@@ -3611,36 +3655,48 @@ export function bootIdeApp(bundle: IdeBundle) {
     (elEditForm.elements.namedItem('stage') as HTMLInputElement).value = p.stage;
     const srvBtn = document.getElementById('edit-server-btn') as HTMLButtonElement | null;
     if (srvBtn) srvBtn.disabled = !authUser;
-    const prBtn = document.getElementById('edit-pr-btn') as HTMLButtonElement;
-    prBtn.disabled = !ghToken && !serverGithubConfigured;
-    prBtn.textContent = ghToken ? `Commit & Open PR (@${ghUser})` : serverGithubConfigured ? 'Commit & Open PR (Server)' : 'Commit & PR (Needs GitHub Auth)';
+    editInitialSig = getEditFormSig();
+    lastCommittedPrSig = '';
+    editPrInFlight = false;
     elEditStatus.textContent = '';
     elEditBackdrop.hidden = false;
     enhanceSelects(elEditForm);
     if (grpSel) syncCustomSelect(grpSel);
     syncCustomSelect(statusSel);
+    syncEditPrButtonState();
   }
 
   async function commitEditAsPR(projectId: string, patch: Partial<IdeProject>) {
-    if (serverAvailable && (ghToken || serverGithubConfigured)) {
-      elEditStatus.textContent = 'Submitting branch, commit & PR via server…';
-      const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' };
-      if (ghToken) headers['X-GitHub-Token'] = ghToken;
-      const r = await fetch('/api/github/edit-pr', { method: 'POST', headers, body: JSON.stringify({ projectId, ...patch }) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) { elEditStatus.textContent = `Error: ${d.error || r.status}`; return; }
-      elEditStatus.innerHTML = `PR opened: <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">#${d.number}</a>`;
+    if (editPrInFlight) return;
+    const sig = getEditFormSig();
+    if (lastCommittedPrSig && sig === lastCommittedPrSig) {
+      elEditStatus.textContent = 'Already submitted — edit a field before opening another PR.';
       return;
     }
-    if (!ghToken) return;
-    elEditStatus.textContent = 'Creating branch and PR on ZenOska/Oska-Wiki…';
-    const headers = {
-      Authorization: `Bearer ${ghToken}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-    };
-    const repo = 'ZenOska/Oska-Wiki';
+    const prBtn = document.getElementById('edit-pr-btn') as HTMLButtonElement | null;
+    editPrInFlight = true;
+    syncEditPrButtonState();
     try {
+      if (serverAvailable && (ghToken || serverGithubConfigured)) {
+        elEditStatus.textContent = 'Submitting branch, commit & PR via server…';
+        const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' };
+        if (ghToken) headers['X-GitHub-Token'] = ghToken;
+        const r = await fetch('/api/github/edit-pr', { method: 'POST', headers, body: JSON.stringify({ projectId, ...patch }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { elEditStatus.textContent = `Error: ${d.error || r.status}`; return; }
+        lastCommittedPrSig = sig;
+        if (prBtn) prBtn.textContent = `PR #${d.number} Opened ✓`;
+        elEditStatus.innerHTML = `PR opened: <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">#${d.number}</a>`;
+        return;
+      }
+      if (!ghToken) return;
+      elEditStatus.textContent = 'Creating branch and PR on ZenOska/Oska-Wiki…';
+      const headers = {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      };
+      const repo = 'ZenOska/Oska-Wiki';
       const refRes = await fetch(`https://api.github.com/repos/${repo}/git/ref/heads/main`, { headers });
       if (!refRes.ok) throw new Error(`Failed to read main branch (${refRes.status})`);
       const refData = await refRes.json();
@@ -3696,9 +3752,14 @@ export function bootIdeApp(bundle: IdeBundle) {
       });
       if (!prRes.ok) throw new Error(`Failed to open PR (${prRes.status})`);
       const pr = await prRes.json();
+      lastCommittedPrSig = sig;
+      if (prBtn) prBtn.textContent = `PR #${pr.number} Opened ✓`;
       elEditStatus.innerHTML = `PR opened: <a href="${esc(pr.html_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">#${pr.number}</a>`;
     } catch (err) {
       elEditStatus.textContent = `Error: ${(err as Error).message}`;
+    } finally {
+      editPrInFlight = false;
+      syncEditPrButtonState();
     }
   }
 
