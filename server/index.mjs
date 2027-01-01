@@ -313,6 +313,9 @@ async function handleApi(req, res, urlObj) {
 
     let body;
     try { body = await readJsonBody(req); } catch { return sendJson(res, 400, { error: 'Invalid JSON body.' }); }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { error: 'Request body must be a JSON object.' });
+    }
 
     const validStatuses = new Set(['idea', 'research', 'planned', 'active', 'paused', 'blocked', 'maintenance', 'complete', 'archived']);
     const filePath = path.join(PROJECTS_DIR, `${projectId}.json`);
@@ -322,16 +325,29 @@ async function handleApi(req, res, urlObj) {
     const changed = [];
     if (typeof body.summary === 'string') { existing.summary = body.summary.trim().slice(0, 600); overrides.add('summary'); changed.push('summary'); }
     if (typeof body.owner === 'string') { existing.ownerRole = body.owner.trim().slice(0, 120); overrides.add('ownerRole'); changed.push('ownerRole'); }
+    else if (typeof body.ownerRole === 'string') { existing.ownerRole = body.ownerRole.trim().slice(0, 120); overrides.add('ownerRole'); changed.push('ownerRole'); }
     if (typeof body.priority === 'string') { existing.priority = body.priority.trim().slice(0, 60); overrides.add('priority'); changed.push('priority'); }
     if (typeof body.stage === 'string') { existing.stage = body.stage.trim().slice(0, 80); overrides.add('stage'); changed.push('stage'); }
-    if (typeof body.status === 'string' && validStatuses.has(body.status)) { existing.status = body.status; overrides.add('status'); changed.push('status'); }
+    if (typeof body.status === 'string') {
+      const normalizedStatus = body.status.trim().toLowerCase();
+      if (normalizedStatus !== '') {
+        if (!validStatuses.has(normalizedStatus)) {
+          return sendJson(res, 400, { error: `Invalid status "${body.status.trim()}".` });
+        }
+        existing.status = normalizedStatus;
+        overrides.add('status');
+        changed.push('status');
+      }
+    }
+    if (changed.length === 0) return sendJson(res, 400, { error: 'No valid editable fields provided.' });
     existing.manualOverrides = Array.from(overrides);
     existing.lastUpdatedBy = session.user.id;
     existing.lastUpdatedAt = new Date().toISOString();
 
     fs.writeFileSync(filePath, JSON.stringify(existing, null, 2) + '\n', 'utf8');
     auth.appendAudit(session.user.id, 'project.metadata.updated', { projectId, fields: changed.join(',') });
-    return sendJson(res, 200, { ok: true, projectId, changed, record: existing });
+    const record = { ...existing, owner: existing.ownerRole || '' };
+    return sendJson(res, 200, { ok: true, storage: 'local-json', projectId, changed, record });
   }
 
   // 4b. Research Papers API: list, upload (.pdf/.md/.txt), patch active/metadata, stream file, delete

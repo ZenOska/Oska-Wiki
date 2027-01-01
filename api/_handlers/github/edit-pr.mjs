@@ -48,7 +48,23 @@ export default async function handler(req, res) {
     const filePath = `src/data/projects/${projectId}.json`;
     const exRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${filePath}?ref=main`, { headers });
     let sha;
-    let exObj = { id: projectId };
+    let exObj = {
+      id: projectId,
+      name: String(body.name || projectId).trim().slice(0, 80),
+      category: ['oska', 'eozkahq', 'independent'].includes(body.category) ? body.category : 'oska',
+      sourceOrg: 'ZenOska',
+      repoFullName: `Custom/${projectId}`,
+      repoUrl: `https://github.com/${GITHUB_REPO}`,
+      visibility: body.visibility === 'public' ? 'public' : 'private',
+      provenance: {
+        sourceOrg: 'ZenOska',
+        sourceRepo: GITHUB_REPO,
+        sourceUrl: `https://github.com/${GITHUB_REPO}`,
+        sourceFile: 'OSKA Wiki custom project',
+        retrievedAt: new Date().toISOString().slice(0, 10),
+        confidence: 'verified',
+      },
+    };
     if (exRes.ok) {
       const ef = await exRes.json();
       sha = ef.sha;

@@ -44,6 +44,49 @@ export async function putWikiDoc(docKey, payload, updatedBy = 'team') {
   return payload;
 }
 
+/**
+ * Atomically merges a single project's metadata patch into the `project_edits` JSONB document.
+ * Prevents concurrent read-modify-write clobbering across users or parallel requests.
+ */
+export async function patchProjectEditDoc(projectId, patchObj, updatedBy = 'team') {
+  const sql = getSql();
+  const nowIso = new Date().toISOString();
+  const patchJson = JSON.stringify(patchObj);
+  const rows = await sql`
+    INSERT INTO wiki_documents (doc_key, payload, updated_by, updated_at)
+    VALUES (
+      'project_edits',
+      jsonb_build_object(
+        'edits', jsonb_build_object(${projectId}::text, ${patchJson}::jsonb),
+        'updatedAt', ${nowIso}::text
+      ),
+      ${String(updatedBy)},
+      NOW()
+    )
+    ON CONFLICT (doc_key) DO UPDATE SET
+      payload = jsonb_set(
+        jsonb_set(
+          COALESCE(wiki_documents.payload, '{"edits":{}}'::jsonb),
+          '{edits}',
+          COALESCE(wiki_documents.payload->'edits', '{}'::jsonb)
+            || jsonb_build_object(
+                 ${projectId}::text,
+                 COALESCE(wiki_documents.payload->'edits'->${projectId}::text, '{}'::jsonb)
+                   || ${patchJson}::jsonb
+               ),
+          true
+        ),
+        '{updatedAt}',
+        to_jsonb(${nowIso}::text),
+        true
+      ),
+      updated_by = EXCLUDED.updated_by,
+      updated_at = NOW()
+    RETURNING payload->'edits'->${projectId}::text AS record
+  `;
+  return rows[0]?.record || patchObj;
+}
+
 export function safePageId(raw) {
   const id = String(raw || '')
     .trim()

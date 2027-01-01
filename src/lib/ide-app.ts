@@ -2287,10 +2287,33 @@ export function bootIdeApp(bundle: IdeBundle) {
     return state.taxonomy.groups.find((g) => g.id === groupId);
   }
 
+  async function saveTaxonomyToServerNow(): Promise<{ ok: boolean; error?: string }> {
+    if (!serverAvailable) return { ok: false, error: 'Server is not available.' };
+    if (taxonomySyncTimer) {
+      window.clearTimeout(taxonomySyncTimer);
+      taxonomySyncTimer = null;
+    }
+    try {
+      const r = await fetch('/api/taxonomy', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+        body: JSON.stringify(state.taxonomy),
+      });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        return { ok: false, error: d.error || `HTTP ${r.status}` };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : 'Network error' };
+    }
+  }
+
   function syncTaxonomyToServer() {
     if (!serverAvailable) return;
     if (taxonomySyncTimer) window.clearTimeout(taxonomySyncTimer);
     taxonomySyncTimer = window.setTimeout(() => {
+      taxonomySyncTimer = null;
       fetch('/api/taxonomy', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
@@ -2300,7 +2323,7 @@ export function bootIdeApp(bundle: IdeBundle) {
   }
 
   /** Normalizes taxonomy, updates open tab titles/URLs, invalidates dynamic panes, saves & syncs to server */
-  function commitTaxonomyChange() {
+  function commitTaxonomyChange(opts?: { skipSync?: boolean }) {
     state.taxonomy = normalizeTaxonomy(state.taxonomy, bundle);
     const groupMap = new Map(state.taxonomy.groups.map((g) => [g.id, g]));
     const allProjs = getOrderedProjects(true);
@@ -2328,7 +2351,7 @@ export function bootIdeApp(bundle: IdeBundle) {
     }
 
     saveState(state);
-    syncTaxonomyToServer();
+    if (!opts?.skipSync) syncTaxonomyToServer();
     renderTabs();
     renderSidebar();
     showActivePane();
@@ -3595,6 +3618,24 @@ export function bootIdeApp(bundle: IdeBundle) {
   let editInitialSig = '';
   let lastCommittedPrSig = '';
   let editPrInFlight = false;
+  let editServerInFlight = false;
+
+  function syncEditServerButtonState() {
+    const srvBtn = document.getElementById('edit-server-btn') as HTMLButtonElement | null;
+    if (!srvBtn) return;
+    if (editServerInFlight) {
+      srvBtn.disabled = true;
+      srvBtn.textContent = 'Saving…';
+      return;
+    }
+    const canSave = Boolean(serverAvailable && authUser && !authUser.mustResetPasswordOnFirstLogin);
+    srvBtn.disabled = !canSave;
+    srvBtn.textContent = 'Save to Server';
+    if (!serverAvailable) srvBtn.title = 'Server API is unavailable';
+    else if (!authUser) srvBtn.title = 'Sign in first to save changes to the server';
+    else if (authUser.mustResetPasswordOnFirstLogin) srvBtn.title = 'Reset your temporary password first';
+    else srvBtn.title = 'Save metadata & group changes to the shared database and audit log';
+  }
 
   function getEditFormSig(): string {
     const fd = new FormData(elEditForm);
@@ -3653,16 +3694,16 @@ export function bootIdeApp(bundle: IdeBundle) {
     const statusSel = elEditForm.elements.namedItem('status') as HTMLSelectElement;
     statusSel.value = p.status;
     (elEditForm.elements.namedItem('stage') as HTMLInputElement).value = p.stage;
-    const srvBtn = document.getElementById('edit-server-btn') as HTMLButtonElement | null;
-    if (srvBtn) srvBtn.disabled = !authUser;
     editInitialSig = getEditFormSig();
     lastCommittedPrSig = '';
     editPrInFlight = false;
+    editServerInFlight = false;
     elEditStatus.textContent = '';
     elEditBackdrop.hidden = false;
     enhanceSelects(elEditForm);
     if (grpSel) syncCustomSelect(grpSel);
     syncCustomSelect(statusSel);
+    syncEditServerButtonState();
     syncEditPrButtonState();
   }
 
@@ -4549,7 +4590,7 @@ export function bootIdeApp(bundle: IdeBundle) {
     else if (e.key === 'Escape') elPaletteBackdrop.hidden = true;
   });
 
-  function applyProjectTaxonomyFromEditForm(id: string, fd: FormData) {
+  function applyProjectTaxonomyFromEditForm(id: string, fd: FormData, opts?: { skipSync?: boolean }): boolean {
     const nextDisplayName = String(fd.get('displayName') || '').trim();
     const nextGroupId = String(fd.get('groupId') || '').trim();
     const canonical = bundle.projects.find((p) => p.id === id)?.name;
@@ -4578,7 +4619,8 @@ export function bootIdeApp(bundle: IdeBundle) {
         taxDirty = true;
       }
     }
-    if (taxDirty) commitTaxonomyChange();
+    if (taxDirty) commitTaxonomyChange(opts);
+    return taxDirty;
   }
 
   elEditBackdrop.addEventListener('click', (e) => { if (e.target === elEditBackdrop) { closeActiveSelect(false); elEditBackdrop.hidden = true; } });
@@ -4620,28 +4662,88 @@ export function bootIdeApp(bundle: IdeBundle) {
   });
 
   document.getElementById('edit-server-btn')?.addEventListener('click', async () => {
+    if (editServerInFlight) return;
+    if (!serverAvailable || !authUser) {
+      elEditStatus.textContent = 'Sign in required to save edits to the server.';
+      return;
+    }
+    if (authUser.mustResetPasswordOnFirstLogin) {
+      elEditStatus.textContent = 'Reset your temporary password first.';
+      return;
+    }
     const fd = new FormData(elEditForm);
-    const id = String(fd.get('projectId'));
+    const id = String(fd.get('projectId') || '').trim();
+    if (!id) {
+      elEditStatus.textContent = 'Missing project ID.';
+      return;
+    }
     const patch = {
       summary: String(fd.get('summary') || '').trim(),
       owner: String(fd.get('owner') || '').trim(),
       priority: String(fd.get('priority') || '').trim(),
-      status: String(fd.get('status') || '').trim(),
+      status: String(fd.get('status') || '').trim().toLowerCase(),
       stage: String(fd.get('stage') || '').trim(),
     };
-    const r = await fetch(`/api/projects/${encodeURIComponent(id)}`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
-      body: JSON.stringify(patch),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) { elEditStatus.textContent = `Server error: ${d.error || r.status}`; return; }
-    state.localEdits[id] = patch;
-    applyProjectTaxonomyFromEditForm(id, fd);
-    saveState(state);
-    const t = findTab('project', undefined, id);
-    if (t) rebuildPane(t);
-    renderSidebar(); showActivePane(); renderInspector();
-    elEditStatus.textContent = `Saved to server (src/data/projects/${id}.json) & recorded in audit log.`;
+
+    editServerInFlight = true;
+    syncEditServerButtonState();
+    elEditStatus.textContent = 'Saving to server…';
+    try {
+      const r = await fetch(`/api/projects/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-OSKA-CSRF': '1' },
+        body: JSON.stringify(patch),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        elEditStatus.textContent = `Server error: ${d.error || `HTTP ${r.status}`}`;
+        return;
+      }
+
+      const savedRecord = d?.record && typeof d.record === 'object' ? d.record : {};
+      state.localEdits[id] = {
+        ...patch,
+        ...(typeof savedRecord.summary === 'string' ? { summary: savedRecord.summary } : {}),
+        ...(typeof savedRecord.owner === 'string' ? { owner: savedRecord.owner } : {}),
+        ...(typeof savedRecord.priority === 'string' ? { priority: savedRecord.priority } : {}),
+        ...(typeof savedRecord.status === 'string' ? { status: savedRecord.status } : {}),
+        ...(typeof savedRecord.stage === 'string' ? { stage: savedRecord.stage } : {}),
+      };
+
+      const taxDirty = applyProjectTaxonomyFromEditForm(id, fd, { skipSync: true });
+      let taxNote = '';
+      if (taxDirty) {
+        const taxRes = await saveTaxonomyToServerNow();
+        if (!taxRes.ok) {
+          saveState(state);
+          elEditStatus.textContent = `Metadata saved, but group/name update failed: ${taxRes.error || 'Unknown error'}`;
+          return;
+        }
+        taxNote = ' + sidebar/group updated';
+      }
+
+      saveState(state);
+      for (const tab of state.tabs) {
+        if (['feed', 'home', 'category', 'handoff-rollup', 'project', 'reference', 'resources'].includes(tab.kind)) {
+          const old = paneEls.get(tab.id);
+          if (old) { old.remove(); paneEls.delete(tab.id); }
+        }
+      }
+      renderSidebar();
+      showActivePane();
+      renderInspector();
+
+      const storageLabel = d.storage === 'neon-postgres'
+        ? 'Neon Postgres'
+        : `src/data/projects/${id}.json`;
+      elEditStatus.textContent = `Saved to server (${storageLabel})${taxNote} & recorded in audit log.`;
+      showToast('Saved to server');
+    } catch (err) {
+      elEditStatus.textContent = `Network error: ${err instanceof Error ? err.message : 'Unable to reach server.'}`;
+    } finally {
+      editServerInFlight = false;
+      syncEditServerButtonState();
+    }
   });
 
   elAuthBtn?.addEventListener('click', () => openAuthModal(false));

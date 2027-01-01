@@ -51,27 +51,45 @@ const EXACT_ROUTES = {
 };
 
 export default async function handler(req, res) {
-  const urlObj = new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
-  let apiPath = urlObj.pathname;
-  const qp = urlObj.searchParams.get('__path');
-  if (apiPath === '/api/index' && qp != null) {
-    apiPath = `/api/${qp}`.replace(/\/+/g, '/');
+  try {
+    const urlObj = new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
+    let apiPath = urlObj.pathname;
+    const qp = urlObj.searchParams.get('__path');
+    if (apiPath === '/api/index' && qp != null) {
+      apiPath = `/api/${qp}`.replace(/\/+/g, '/');
+    }
+    apiPath = apiPath.replace(/\/+$/, '') || '/api';
+
+    const exact = EXACT_ROUTES[apiPath];
+    if (exact) return await exact(req, res);
+
+    const pageMatch = /^\/api\/pages\/([^/]+)$/.exec(apiPath);
+    if (pageMatch) {
+      let decodedId;
+      try {
+        decodedId = decodeURIComponent(pageMatch[1]);
+      } catch {
+        return sendJson(res, 400, { error: 'Invalid page ID encoding.' });
+      }
+      req.query = { ...(req.query || {}), id: decodedId };
+      return await pageById(req, res);
+    }
+
+    const projMatch = /^\/api\/projects\/([^/]+)$/.exec(apiPath);
+    if (projMatch) {
+      let decodedId;
+      try {
+        decodedId = decodeURIComponent(projMatch[1]);
+      } catch {
+        return sendJson(res, 400, { error: 'Invalid project ID encoding.' });
+      }
+      return await handleProjectUpdatePut(req, res, decodedId);
+    }
+
+    return sendJson(res, 404, { error: `Unknown API route: ${apiPath}` });
+  } catch (err) {
+    console.error('[api/index] Unhandled error:', err?.message || err);
+    if (res.writableEnded || res.headersSent) return;
+    return sendJson(res, 500, { error: 'Internal server error.' });
   }
-  apiPath = apiPath.replace(/\/+$/, '') || '/api';
-
-  const exact = EXACT_ROUTES[apiPath];
-  if (exact) return exact(req, res);
-
-  const pageMatch = /^\/api\/pages\/([^/]+)$/.exec(apiPath);
-  if (pageMatch) {
-    req.query = { ...(req.query || {}), id: pageMatch[1] };
-    return pageById(req, res);
-  }
-
-  const projMatch = /^\/api\/projects\/([^/]+)$/.exec(apiPath);
-  if (projMatch) {
-    return handleProjectUpdatePut(req, res, projMatch[1]);
-  }
-
-  return sendJson(res, 404, { error: `Unknown API route: ${apiPath}` });
 }

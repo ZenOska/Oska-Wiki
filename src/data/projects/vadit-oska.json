@@ -1,10 +1,24 @@
 {
   "id": "vadit-oska",
+  "name": "VADIT Oska",
   "summary": "Vibrational Acoustic Dynamics and Information Transduction\nVADIT Oska is a small sensor system that listens to vibration in objects, machines, robots, and possibly the human body.\nIt turns hidden vibration into sound, data, or visual patterns.\nThese patterns can reveal damage, movement, structure, flow, or health changes without opening or harming the object.\nVADIT means Vibrational Awareness through Dynamic Information Translation.",
-  "ownerRole": "@inkesk",
-  "priority": "High",
+  "category": "oska",
+  "sourceOrg": "ZenOska",
+  "repoFullName": "Custom/vadit-oska",
+  "repoUrl": "https://github.com/ZenOska/Oska-Wiki",
+  "visibility": "private",
   "status": "active",
   "stage": "Early Concept",
+  "ownerRole": "@inkesk",
+  "priority": "High",
+  "provenance": {
+    "sourceOrg": "ZenOska",
+    "sourceRepo": "ZenOska/Oska-Wiki",
+    "sourceUrl": "https://github.com/ZenOska/Oska-Wiki",
+    "sourceFile": "OSKA Wiki custom project",
+    "retrievedAt": "2027-01-01",
+    "confidence": "verified"
+  },
   "manualOverrides": [
     "summary",
     "ownerRole",
