@@ -1,0 +1,15 @@
+{
+  "id": "vadit-oska",
+  "summary": "Vibrational Acoustic Dynamics and Information Transduction\nVADIT Oska is a small sensor system that listens to vibration in objects, machines, robots, and possibly the human body.\nIt turns hidden vibration into sound, data, or visual patterns.\nThese patterns can reveal damage, movement, structure, flow, or health changes without opening or harming the object.\nVADIT means Vibrational Awareness through Dynamic Information Translation.",
+  "ownerRole": "@inkesk",
+  "priority": "High",
+  "status": "active",
+  "stage": "Early Concept",
+  "manualOverrides": [
+    "summary",
+    "ownerRole",
+    "priority",
+    "status",
+    "stage"
+  ]
+}
